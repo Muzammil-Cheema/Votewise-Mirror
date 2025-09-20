@@ -25,14 +25,67 @@ const USMap: React.FC = () => {
 		);
 	}, []);
 
-	const width = 800;
-	const height = 500;
+	const width = 2000;
+	const height = 1000;
 
 	const projection = d3
 		.geoAlbersUsa()
-		.scale(1000)
+		.scale(2000)
 		.translate([width / 2, height / 2]);
 	const path = d3.geoPath().projection(projection);
+
+	const stateColors: Record<string, string> = {
+		Alabama: "red",
+		Arizona: "blue",
+		Arkansas: "red",
+		California: "blue",
+		Colorado: "blue",
+		Connecticut: "blue",
+		Delaware: "blue",
+		"District of Columbia": "blue",
+		Florida: "red",
+		Georgia: "red",
+		Idaho: "red",
+		Illinois: "red",
+		Indiana: "red",
+		Iowa: "red",
+		Kansas: "red",
+		Kentucky: "red",
+		Louisiana: "red",
+		Maine: "blue",
+		Maryland: "blue",
+		Massachusetts: "blue",
+		Michigan: "blue",
+		Minnesota: "blue",
+		Mississippi: "red",
+		Missouri: "red",
+		Montana: "red",
+		Nebraska: "red",
+		Nevada: "red",
+		"New Hampshire": "blue",
+		"New Jersey": "blue",
+		"New Mexico": "red",
+		"New York": "blue",
+		"North Carolina": "red",
+		"North Dakota": "red",
+		Ohio: "red",
+		Oklahoma: "red",
+		Oregon: "blue",
+		Pennsylvania: "red",
+		"Rhode Island": "blue",
+		"South Carolina": "red",
+		"South Dakota": "red",
+		Tennessee: "red",
+		Texas: "red",
+		Utah: "red",
+		Vermont: "blue",
+		Virginia: "red",
+		Washington: "blue",
+		"West Virginia": "red",
+		Wisconsin: "blue",
+		Wyoming: "red",
+	};
+
 
 	return (
 		<svg width={width} height={height}>
@@ -40,9 +93,9 @@ const USMap: React.FC = () => {
 				<path
 					key={index}
 					d={path(feature) || ""}
-					fill="#ccc"
+  					fill={stateColors[feature.properties.name] || "#ccc"}  // fallback gray
 					stroke="#333"
-					onClick={() => console.log("Clicked: ", feature)}
+					onClick={() => console.log("Clicked: ", feature.properties.name)}
 				/>
 			))}
 		</svg>
@@ -50,3 +103,6 @@ const USMap: React.FC = () => {
 };
 
 export default USMap;
+
+
+// GUI 2, 3, 4, 5, 6 are about state level data and provisional ballots
