@@ -8,6 +8,11 @@ const USMap: React.FC = () => {
 	const [states, setStates] = useState<
 		Feature<Geometry, GeoJsonProperties>[] | null
 	>(null);
+	const [counties, setCounties] = useState<
+		Feature<Geometry, GeoJsonProperties>[] | null
+	>(null);
+
+	const [showCounties, setShowCounties] = useState(false);
 
 	useEffect(() => {
 		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(
@@ -33,6 +38,23 @@ const USMap: React.FC = () => {
 				);
 			},
 		);
+
+		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json").then(
+			(rawData: unknown) => {
+				if (!rawData) {
+					console.error("Failed to load map data.");
+					return;
+				}
+				const data = rawData as Topology;
+				const countyData = topojson.feature(data, data.objects.counties);
+
+				if (countyData.type !== "FeatureCollection") {
+					console.error("Invalid county data format.");
+					return;
+				}
+				setCounties(countyData.features);
+			},
+		);
 	}, []);
 
 	const width = 800;
@@ -45,23 +67,28 @@ const USMap: React.FC = () => {
 	const path = d3.geoPath().projection(projection);
 
 	return (
-		<svg
-			width={width}
-			height={height}
-			role="img"
-			aria-label="Map of the United States"
-		>
-			{(states ?? []).map((feature) => (
-				// biome-ignore lint/a11y/noStaticElementInteractions: SVGs need to be interactive
-				<path
-					key={feature.id}
-					d={path(feature) || ""}
-					fill="#ccc"
-					stroke="#333"
-					onClick={() => console.log("Clicked: ", feature)}
-				/>
-			))}
-		</svg>
+		<>
+			<button type="button" onClick={() => setShowCounties(!showCounties)}>
+				{showCounties ? "Show States" : "Show Counties"}
+			</button>
+			<svg
+				width={width}
+				height={height}
+				role="img"
+				aria-label="Map of the United States"
+			>
+				{((showCounties ? counties : states) ?? []).map((feature) => (
+					// biome-ignore lint/a11y/noStaticElementInteractions: SVGs need to be interactive
+					<path
+						key={feature.id}
+						d={path(feature) || ""}
+						fill="#ccc"
+						stroke="#333"
+						onClick={() => console.log("Clicked: ", feature)}
+					/>
+				))}
+			</svg>
+		</>
 	);
 };
 
