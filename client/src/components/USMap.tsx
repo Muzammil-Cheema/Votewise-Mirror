@@ -4,6 +4,7 @@ import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { Feature, Geometry, GeoJsonProperties } from "geojson";
 import React from "react";
+import statesMetadata from "../data/statesMetadata.json";
 
 const USMap: React.FC = () => {
 	const [states, setStates] = useState<
@@ -24,15 +25,6 @@ const USMap: React.FC = () => {
 				}
 				const data = rawData as Topology;
 				const stateData = topojson.feature(data, data.objects.states);
-				const blacklistedStates = [
-					"Alaska",
-					"Hawaii",
-					"American Samoa",
-					"Guam",
-					"Commonwealth of the Northern Mariana Islands",
-					"Puerto Rico",
-					"United States Virgin Islands",
-				];
 
 				if (stateData.type !== "FeatureCollection") {
 					console.error("Invalid state data format.");
@@ -42,7 +34,7 @@ const USMap: React.FC = () => {
 					stateData.features.filter(
 						(f) =>
 							f.properties?.name &&
-							!blacklistedStates.includes(f.properties.name),
+							!statesMetadata.blacklist.includes(f.properties.name),
 					),
 				);
 			},
@@ -74,6 +66,9 @@ const USMap: React.FC = () => {
 		.scale(1000)
 		.translate([width / 2, height / 2]);
 	const path = d3.geoPath().projection(projection);
+
+	const getStateAbbreviation = (name: string) =>
+		(statesMetadata.abbreviations as Record<string, string>)[name] || name;
 
 	return (
 		<>
@@ -107,7 +102,7 @@ const USMap: React.FC = () => {
 									fill="black"
 									pointerEvents="none" // don’t block clicks on the state
 								>
-									{feature.properties?.name}
+									{getStateAbbreviation(feature.properties?.name)}
 								</text>
 							);
 						})()}
