@@ -3,22 +3,28 @@ import { useEffect, useState } from "react";
 import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { Feature, Geometry, GeoJsonProperties } from "geojson";
+import React from "react";
+import statesMetadata from "../data/statesMetadata.json";
 
 const USMap: React.FC = () => {
 	const [states, setStates] = useState<
 		Feature<Geometry, GeoJsonProperties>[] | null
 	>(null);
+	const [counties, setCounties] = useState<
+		Feature<Geometry, GeoJsonProperties>[] | null
+	>(null);
+
+	const [showCounties, setShowCounties] = useState(false);
 
 	useEffect(() => {
 		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(
 			(rawData: unknown) => {
 				if (!rawData) {
-					console.error("Failed to load map data.");
+					console.error("Failed to load state map data.");
 					return;
 				}
 				const data = rawData as Topology;
 				const stateData = topojson.feature(data, data.objects.states);
-				const blacklistedStates = ["Alaska", "Hawaii"];
 
 				if (stateData.type !== "FeatureCollection") {
 					console.error("Invalid state data format.");
@@ -28,9 +34,26 @@ const USMap: React.FC = () => {
 					stateData.features.filter(
 						(f) =>
 							f.properties?.name &&
-							!blacklistedStates.includes(f.properties.name),
+							!statesMetadata.blacklist.includes(f.properties.name),
 					),
 				);
+			},
+		);
+
+		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json").then(
+			(rawData: unknown) => {
+				if (!rawData) {
+					console.error("Failed to load county map data.");
+					return;
+				}
+				const data = rawData as Topology;
+				const countyData = topojson.feature(data, data.objects.counties);
+
+				if (countyData.type !== "FeatureCollection") {
+					console.error("Invalid county data format.");
+					return;
+				}
+				setCounties(countyData.features);
 			},
 		);
 	}, []);
@@ -44,24 +67,49 @@ const USMap: React.FC = () => {
 		.translate([width / 2, height / 2]);
 	const path = d3.geoPath().projection(projection);
 
+	const getStateAbbreviation = (name: string) =>
+		(statesMetadata.abbreviations as Record<string, string>)[name] || name;
+
 	return (
-		<svg
-			width={width}
-			height={height}
-			role="img"
-			aria-label="Map of the United States"
-		>
-			{(states ?? []).map((feature) => (
-				// biome-ignore lint/a11y/noStaticElementInteractions: SVGs need to be interactive
-				<path
-					key={feature.id}
-					d={path(feature) || ""}
-					fill="#ccc"
-					stroke="#333"
-					onClick={() => console.log("Clicked: ", feature)}
-				/>
-			))}
-		</svg>
+		<>
+			<button type="button" onClick={() => setShowCounties(!showCounties)}>
+				{showCounties ? "Show States" : "Show Counties"}
+			</button>
+			<svg
+				width={width}
+				height={height}
+				role="img"
+				aria-label="Map of the United States"
+			>
+				{((showCounties ? counties : states) ?? []).map((feature) => (
+					<React.Fragment key={feature.id}>
+						{/** biome-ignore lint/a11y/noStaticElementInteractions: SVGs must be interactable. */}
+						<path
+							d={path(feature) || ""}
+							fill="#ccc"
+							stroke="#333"
+							onClick={() => console.log("Clicked: ", feature)}
+						/>
+						{(() => {
+							const [x, y] = path.centroid(feature); // centroid of the polygon
+							return (
+								<text
+									x={x}
+									y={y}
+									textAnchor="middle"
+									alignmentBaseline="central"
+									fontSize="10"
+									fill="black"
+									pointerEvents="none" // don’t block clicks on the state
+								>
+									{getStateAbbreviation(feature.properties?.name)}
+								</text>
+							);
+						})()}
+					</React.Fragment>
+				))}
+			</svg>
+		</>
 	);
 };
 
