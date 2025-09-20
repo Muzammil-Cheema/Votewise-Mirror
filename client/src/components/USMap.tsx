@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
 import type { Feature, Geometry, GeoJsonProperties } from "geojson";
+import React from "react";
 
 const USMap: React.FC = () => {
 	const [states, setStates] = useState<
@@ -18,12 +19,20 @@ const USMap: React.FC = () => {
 		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(
 			(rawData: unknown) => {
 				if (!rawData) {
-					console.error("Failed to load map data.");
+					console.error("Failed to load state map data.");
 					return;
 				}
 				const data = rawData as Topology;
 				const stateData = topojson.feature(data, data.objects.states);
-				const blacklistedStates = ["Alaska", "Hawaii"];
+				const blacklistedStates = [
+					"Alaska",
+					"Hawaii",
+					"American Samoa",
+					"Guam",
+					"Commonwealth of the Northern Mariana Islands",
+					"Puerto Rico",
+					"United States Virgin Islands",
+				];
 
 				if (stateData.type !== "FeatureCollection") {
 					console.error("Invalid state data format.");
@@ -42,7 +51,7 @@ const USMap: React.FC = () => {
 		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json").then(
 			(rawData: unknown) => {
 				if (!rawData) {
-					console.error("Failed to load map data.");
+					console.error("Failed to load county map data.");
 					return;
 				}
 				const data = rawData as Topology;
@@ -78,14 +87,31 @@ const USMap: React.FC = () => {
 				aria-label="Map of the United States"
 			>
 				{((showCounties ? counties : states) ?? []).map((feature) => (
-					// biome-ignore lint/a11y/noStaticElementInteractions: SVGs need to be interactive
-					<path
-						key={feature.id}
-						d={path(feature) || ""}
-						fill="#ccc"
-						stroke="#333"
-						onClick={() => console.log("Clicked: ", feature)}
-					/>
+					<React.Fragment key={feature.id}>
+						{/** biome-ignore lint/a11y/noStaticElementInteractions: SVGs must be interactable. */}
+						<path
+							d={path(feature) || ""}
+							fill="#ccc"
+							stroke="#333"
+							onClick={() => console.log("Clicked: ", feature)}
+						/>
+						{(() => {
+							const [x, y] = path.centroid(feature); // centroid of the polygon
+							return (
+								<text
+									x={x}
+									y={y}
+									textAnchor="middle"
+									alignmentBaseline="central"
+									fontSize="10"
+									fill="black"
+									pointerEvents="none" // don’t block clicks on the state
+								>
+									{feature.properties?.name}
+								</text>
+							);
+						})()}
+					</React.Fragment>
 				))}
 			</svg>
 		</>
