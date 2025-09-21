@@ -8,7 +8,6 @@ const USMap: React.FC = () => {
   const [selectedState, setSelectedState] = useState<any | null>(null);
   const [delimiterX, setDelimiterX] = useState<number | null>(null);
 
-
   const svgRef = useRef<SVGSVGElement>(null);
   const statesGRef = useRef<SVGGElement>(null);
   const countiesGRef = useRef<SVGGElement>(null);
@@ -169,15 +168,15 @@ const USMap: React.FC = () => {
           .attr("stroke", "#000")
           .attr("stroke-width", 0.6);
 
-		// Set delimiter at right edge of zoomed state
-		const margin = 50;
-    	setDelimiterX(clampedScale * x1 + translate[0] + margin);
-        
-		// Update clip to end slightly past rightmost point of selected state
+        // Set delimiter at right edge of zoomed state
+        const margin = 50;
+        setDelimiterX(clampedScale * x1 + translate[0] + margin);
+
+        // Update clip to end slightly past rightmost point of selected state
         if (clipRef.current) {
           clipRef.current.setAttribute("x", "0");
           clipRef.current.setAttribute("y", "0");
-          clipRef.current.setAttribute("width", `${x1 + margin/clampedScale}`);
+          clipRef.current.setAttribute("width", `${x1 + margin / clampedScale}`);
           clipRef.current.setAttribute("height", `${height}`);
         }
       });
@@ -202,14 +201,22 @@ const USMap: React.FC = () => {
           clipPath={selectedState ? "url(#dynamic-clip)" : undefined}
         >
           {states.map((feature, i) => {
+            const isSelected = selectedState && feature.id === selectedState.id;
+            const isOther = selectedState && !isSelected;
 
             return (
               <path
                 key={i}
                 d={path(feature) || ""}
-                fill={stateColors[feature.properties.name] || "#eee"}
-                stroke={"#000"}
-                strokeWidth={1.2}
+                fill={
+                  isSelected
+                    ? stateColors[feature.properties.name] || "#ccc"
+                    : isOther
+                    ? "#eee"
+                    : stateColors[feature.properties.name] || "#ccc"
+                }
+                stroke={isSelected ? "#000" : "#666"}
+                strokeWidth={isSelected ? 1 : 0.5}
                 style={{ cursor: "pointer" }}
                 onClick={() => setSelectedState(feature)}
               />
@@ -220,15 +227,15 @@ const USMap: React.FC = () => {
 
         {/* Vertical delimiter */}
         {selectedState && delimiterX && (
-			<line
-				x1={delimiterX}
-				y1={0}
-				x2={delimiterX}
-				y2={dimensions.height}
-				stroke="#555"
-				strokeWidth={2}
-			/>
-			)}
+          <line
+            x1={delimiterX}
+            y1={0}
+            x2={delimiterX}
+            y2={dimensions.height}
+            stroke="#555"
+            strokeWidth={2}
+          />
+        )}
       </svg>
 
       <div style={{ position: "absolute", top: 20, right: 20 }}>
