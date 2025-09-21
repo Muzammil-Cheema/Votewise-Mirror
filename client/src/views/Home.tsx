@@ -1,7 +1,7 @@
 import MapExplorer from "../components/MapExplorer/MapExplorer";
 
-function Home() {
+const Home: React.FC = () => {
 	return <MapExplorer />;
-}
+};
 
 export default Home;

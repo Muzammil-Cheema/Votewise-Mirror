@@ -13,8 +13,8 @@
 }
 
 svg {
-    background-color: #78D5E9;
+	background-color: #78d5e9;
 }
 svg g {
-    transition: transform 500ms ease;
+	transition: transform 500ms ease;
 }
