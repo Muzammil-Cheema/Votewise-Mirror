@@ -1,8 +1,7 @@
-
-import Home from "../components/USMap";
+import Home from "../pages/home";
 
 function VoteWise() {
-	return <Home/>;
+	return <Home />;
 }
 
 export default VoteWise;

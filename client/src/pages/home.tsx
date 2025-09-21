@@ -1,8 +1,7 @@
-
-import USMap from "../components/USMap";
+import MapExplorer from "../components/MapExplorer/MapExplorer";
 
 function Home() {
-	return <USMap />;
+	return <MapExplorer />;
 }
 
 export default Home;

@@ -1,0 +1,17 @@
+.region-details-container {
+	width: 0;
+	padding: 0rem;
+	transform: translateX(-16rem);
+	transition: all 500ms ease;
+	white-space: nowrap;
+	flex-shrink: 0;
+
+	&.open {
+		width: 24rem;
+		transform: translateX(0);
+	}
+}
+
+.region-details {
+	padding: 1rem;
+}
