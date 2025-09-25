@@ -20,6 +20,7 @@ export interface BarChartProps {
 	width?: number;
 	height?: number;
 	showSubBars?: boolean;
+	style?: React.CSSProperties;
 }
 
 const BarChart: React.FC<BarChartProps> = ({
@@ -31,6 +32,7 @@ const BarChart: React.FC<BarChartProps> = ({
 	width = 600,
 	height = 400,
 	showSubBars = false,
+	style,
 }) => {
 	const svgRef = useRef<SVGSVGElement | null>(null);
 
@@ -143,6 +145,7 @@ const BarChart: React.FC<BarChartProps> = ({
 			height={height}
 			role="img"
 			aria-label="Bar Chart"
+			style={style}
 		></svg>
 	);
 };
