@@ -1,7 +1,7 @@
 import "./RegionDetails.css";
+import BarChart from "../../Visualizations/BarChart";
 import type { TableProps } from "../../Visualizations/Table";
 import Table from "../../Visualizations/Table";
-import BarChart from "../../Visualizations/BarChart";
 
 interface RegionDetailsProps {
 	selectedState: string | null;
@@ -20,24 +20,37 @@ const RegionDetails: React.FC<RegionDetailsProps> = ({
 					<li>Selected County: {selectedCounty}</li>
 				</ul>
 			</div>
-			<Table {...tableProps}/>
-			<BarChart title="Voter Registration by Party" xAxisLabel="Year" yAxisLabel="Number of Voters" data={data} showSubBars={true}
-/>
+			<Table {...tableProps} />
+			<BarChart
+				title="Voter Registration by Party"
+				xAxisLabel="Year"
+				yAxisLabel="Number of Voters"
+				data={data}
+				showSubBars={true}
+			/>
 		</div>
 	);
 };
 
 // Test Data
-const cells: number[][] = [[1, 2, 3, 4], [5, 6, 7, 8], [9, 10, 11, 12]];
-const tableProps : TableProps = {title: "Test Table", headers: [["Row 1", "Row 2", "Row 3"],["Col 1", "Col 2", "Col 3", "Col 4"]], cells: cells};
+const cells: number[][] = [
+	[1, 2, 3, 4],
+	[5, 6, 7, 8],
+	[9, 10, 11, 12],
+];
+const tableProps: TableProps = {
+	title: "Test Table",
+	headers: [
+		["Row 1", "Row 2", "Row 3"],
+		["Col 1", "Col 2", "Col 3", "Col 4"],
+	],
+	cells: cells,
+};
 
 const data = [
-  { label: "2018", values: [50, 30], subLabels: ["Dem", "Rep"] },
-  { label: "2019", values: [60, 25], subLabels: ["Dem", "Rep"] },
-  { label: "2020", values: [55, 35], subLabels: ["Dem", "Rep"] },
+	{ label: "2018", values: [50, 30], subLabels: ["Dem", "Rep"] },
+	{ label: "2019", values: [60, 25], subLabels: ["Dem", "Rep"] },
+	{ label: "2020", values: [55, 35], subLabels: ["Dem", "Rep"] },
 ];
-
-
-
 
 export default RegionDetails;

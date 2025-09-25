@@ -16,21 +16,22 @@
 	padding: 1rem;
 } */
 
-
 .region-details-container {
-  margin-right: 20px;
-  width: 0;               /* start collapsed */
-  min-width: 0;
-  overflow: hidden;       /* hide content while collapsed */
-  transition: width 500ms ease, padding 500ms ease;
-  padding: 0;
-  white-space: normal;    /* allow wrapping inside */
-  flex-shrink: 0;         /* don't let it shrink beyond width */
+	margin-right: 20px;
+	width: 0; /* start collapsed */
+	min-width: 0;
+	overflow: hidden; /* hide content while collapsed */
+	transition:
+		width 500ms ease,
+		padding 500ms ease;
+	padding: 0;
+	white-space: normal; /* allow wrapping inside */
+	flex-shrink: 0; /* don't let it shrink beyond width */
 }
 
 .region-details-container.open {
-  width: 30vw;            /* expands smoothly */
-  height: 100%;
-  padding: 1rem;
-  overflow: auto;
+	width: 30vw; /* expands smoothly */
+	height: 100%;
+	padding: 1rem;
+	overflow: auto;
 }
