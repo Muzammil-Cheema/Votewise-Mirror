@@ -1,11 +1,3 @@
-.table-container {
-	max-height: 400px;
-	max-width: 800px;
-	overflow: auto;
-	border: 1px solid #ccc;
-	border-radius: 6px;
-}
-
 .custom-table {
 	border-collapse: collapse;
 	font-family: Arial, sans-serif;

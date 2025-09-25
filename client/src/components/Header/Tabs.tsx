@@ -7,14 +7,14 @@ export type Tab = {
 
 function Tabs({ tabs, activeTab }: { tabs: Tab[]; activeTab: string }) {
 	return (
-		<div className="tabsRow">
+		<div className="tabs">
 			{tabs.map((tab) => (
 				<button
 					key={tab.label}
 					type="button"
 					onClick={tab.onClick}
-					className={`tabButton
-            ${activeTab === tab.label ? "tabActive" : "tabInactive"}`}
+					className={`tab-button
+            ${activeTab === tab.label ? "active" : ""}`}
 				>
 					{tab.label}
 				</button>

@@ -1,31 +1,24 @@
-.tabRow {
-	display: flex;
-	gap: 16px;
-	background: white;
-}
-
-.tabButton {
-	padding: 8px 16px;
-	font-weight: 500;
+.tab-button {
+	padding: 1rem;
+	padding-bottom: calc(1rem - 0.25rem);
 	border: 0;
-	background: transparent;
 	cursor: pointer;
 	transition:
-		color 0.2s,
-		border-color 0.2s;
-	border-bottom: 3px solid transparent;
+		color 200ms,
+		border-color 200ms;
+	border-bottom: 0.25rem solid transparent;
 }
 
-.tabActive {
+.tab-button.active {
 	border-bottom-color: #2563eb;
 	color: #2563eb;
 }
 
-.tabInactive {
-	border-bottom-color: transparent;
-	color: #6b7280;
-}
-
 .tabInactive:hover {
 	color: #3b82f6;
+}
+
+.tab-button:not(.active) {
+	border-bottom-color: transparent;
+	color: unset;
 }
