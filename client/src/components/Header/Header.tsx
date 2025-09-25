@@ -10,6 +10,7 @@ const Header: React.FC = () => {
 
 	const handleTabClick = (tabLabel: string) => {setActiveTab(tabLabel)}
 	const tabs: Tab[] = [
+	{label: "VoteWise", onClick: () => {}},
 	{label: "Home", onClick: () => {handleTabClick("Home")}},
 	{label: "State Voting Equipment", onClick: () => {handleTabClick("State Voting Equipment")}}, 
 	{label: "Detailed Voting Equipment", onClick: () => {handleTabClick("Detailed Voting Equipment")}},
@@ -18,8 +19,6 @@ const Header: React.FC = () => {
 	]
 	return (
 		<header className="header">
-			<span>VoteWise</span>
-			<span>Other Header Stuff</span>
 			<Tabs tabs={tabs} activeTab={activeTab} /> 
 		</header>
 	);

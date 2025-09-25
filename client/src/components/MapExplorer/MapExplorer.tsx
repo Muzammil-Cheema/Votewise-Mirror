@@ -3,6 +3,7 @@ import InteractiveMap from "./InteractiveMap/InteractiveMap";
 import RegionDetails from "./RegionDetails/RegionDetails";
 import "./MapExplorer.css";
 
+
 interface MapExplorerProps {
 	style?: React.CSSProperties;
 }
@@ -17,13 +18,17 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ style }) => {
 				selectedState={selectedState}
 				selectedCounty={selectedCounty}
 			/>
+
 			<InteractiveMap
 				selectedState={selectedState}
 				setSelectedState={setSelectedState}
 				selectedCounty={selectedCounty}
 				setSelectedCounty={setSelectedCounty}
 			/>
+
 		</div>
 	);
 };
+
+
 export default MapExplorer;
