@@ -1,37 +1,25 @@
-/* .region-details-container {
+.region-details-container {
+	overflow: hidden;
 	width: 0;
 	padding: 0rem;
-	transform: translateX(-16rem);
-	transition: all 500ms ease;
+	transition: width 500ms ease;
 	white-space: nowrap;
 	flex-shrink: 0;
 
 	&.open {
-		width: 24rem;
-		transform: translateX(0);
+		width: max-content;
 	}
 }
 
 .region-details {
+	overflow: hidden;
 	padding: 1rem;
-} */
+	width: max-content;
 
-.region-details-container {
-	margin-right: 20px;
-	width: 0; /* start collapsed */
-	min-width: 0;
-	overflow: hidden; /* hide content while collapsed */
-	transition:
-		width 500ms ease,
-		padding 500ms ease;
-	padding: 0;
-	white-space: normal; /* allow wrapping inside */
-	flex-shrink: 0; /* don't let it shrink beyond width */
+	transform: translateX(-100%);
+	transition: transform 500ms ease;
 }
 
-.region-details-container.open {
-	width: 30vw; /* expands smoothly */
-	height: 100%;
-	padding: 1rem;
-	overflow: auto;
+.region-details-container.open .region-details {
+	transform: translateX(0);
 }

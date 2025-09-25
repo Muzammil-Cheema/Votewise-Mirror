@@ -1,5 +1,8 @@
-* {
+:root {
+	
 	interpolate-size: allow-keywords;
+}
+* {
 	box-sizing: border-box;
 }
 body,

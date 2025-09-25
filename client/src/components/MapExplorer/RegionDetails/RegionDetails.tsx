@@ -19,15 +19,15 @@ const RegionDetails: React.FC<RegionDetailsProps> = ({
 					<li>Selected State: {selectedState}</li>
 					<li>Selected County: {selectedCounty}</li>
 				</ul>
+				<Table {...tableProps} />
+				<BarChart
+					title="Voter Registration by Party"
+					xAxisLabel="Year"
+					yAxisLabel="Number of Voters"
+					data={data}
+					showSubBars={true}
+				/>
 			</div>
-			<Table {...tableProps} />
-			<BarChart
-				title="Voter Registration by Party"
-				xAxisLabel="Year"
-				yAxisLabel="Number of Voters"
-				data={data}
-				showSubBars={true}
-			/>
 		</div>
 	);
 };
