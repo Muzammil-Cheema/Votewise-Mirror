@@ -1,7 +1,6 @@
 import { useState } from "react";
 import InteractiveMap from "./InteractiveMap/InteractiveMap";
 import RegionDetails from "./RegionDetails/RegionDetails";
-import "./MapExplorer.css";
 
 interface MapExplorerProps {
 	style?: React.CSSProperties;
@@ -12,7 +11,7 @@ const MapExplorer: React.FC<MapExplorerProps> = ({ style }) => {
 	const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
 
 	return (
-		<div className="map-explorer" style={style}>
+		<div className="flex" style={style}>
 			<RegionDetails
 				selectedState={selectedState}
 				selectedCounty={selectedCounty}

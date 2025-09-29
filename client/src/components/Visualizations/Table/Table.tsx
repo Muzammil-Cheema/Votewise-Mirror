@@ -12,28 +12,30 @@ const Table: React.FC<TableProps> = ({ title, headers, cells, style }) => {
 	const [rowHeaders, colHeaders] = headers;
 
 	return (
-		<table className="custom-table" style={style}>
-			<thead>
-				<tr>
-					<th className="sticky-corner">{title}</th>
-					{colHeaders.map((header) => (
-						<th key={header} className="sticky-header">
-							{header}
-						</th>
-					))}
-				</tr>
-			</thead>
-			<tbody>
-				{cells.map((row, i) => (
-					<tr key={rowHeaders[i]}>
-						<th className="sticky-column">{rowHeaders[i]}</th>
-						{row.map((cell, j) => (
-							<td key={`${rowHeaders[i]}:${j}`}>{cell}</td>
+		<div className="table-container" style={style}>
+			<table className="custom-table">
+				<thead>
+					<tr>
+						<th className="sticky-corner">{title}</th>
+						{colHeaders.map((header) => (
+							<th key={header} className="sticky-header">
+								{header}
+							</th>
 						))}
 					</tr>
-				))}
-			</tbody>
-		</table>
+				</thead>
+				<tbody>
+					{cells.map((row, i) => (
+						<tr key={rowHeaders[i]}>
+							<th className="sticky-column">{rowHeaders[i]}</th>
+							{row.map((cell, j) => (
+								<td key={`${rowHeaders[i]}:${j}`}>{cell}</td>
+							))}
+						</tr>
+					))}
+				</tbody>
+			</table>
+		</div>
 	);
 };
 

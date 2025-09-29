@@ -29,19 +29,23 @@ const BarChart: React.FC<BarChartProps> = ({
 	yAxisLabel,
 	data,
 	colors = ["#252febff", "#f93816ff", "#16a34a", "#db2777"],
-	width = 600,
-	height = 400,
+	width,
+	height,
 	showSubBars = false,
 	style,
 }) => {
 	const svgRef = useRef<SVGSVGElement | null>(null);
+	const containerRef = useRef<HTMLDivElement | null>(null);
 
 	useEffect(() => {
-		if (!data || !svgRef.current) return;
+		if (!data || !svgRef.current || !containerRef.current) return;
+
+		const containerWidth = width || containerRef.current.clientWidth;
+		const containerHeight = height || 400;
 
 		const margin = { top: 50, right: 20, bottom: 50, left: 60 };
-		const chartWidth = width - margin.left - margin.right;
-		const chartHeight = height - margin.top - margin.bottom;
+		const chartWidth = containerWidth - margin.left - margin.right;
+		const chartHeight = containerHeight - margin.top - margin.bottom;
 
 		const svg = d3.select(svgRef.current);
 		svg.selectAll("*").remove(); // Clear previous content
@@ -107,7 +111,7 @@ const BarChart: React.FC<BarChartProps> = ({
 		if (title) {
 			svg
 				.append("text")
-				.attr("x", width / 2)
+				.attr("x", containerWidth / 2)
 				.attr("y", margin.top / 2)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
@@ -119,7 +123,7 @@ const BarChart: React.FC<BarChartProps> = ({
 			svg
 				.append("text")
 				.attr("x", margin.left + chartWidth / 2)
-				.attr("y", height - 5)
+				.attr("y", containerHeight - 5)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
 				.text(xAxisLabel);
@@ -129,24 +133,26 @@ const BarChart: React.FC<BarChartProps> = ({
 			svg
 				.append("text")
 				.attr("transform", `rotate(-90)`)
-				.attr("x", -height / 2)
+				.attr("x", -containerHeight / 2)
 				.attr("y", 15)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
 				.text(yAxisLabel);
 		}
+
+		// Set SVG dimensions
+		svg.attr("width", containerWidth).attr("height", containerHeight);
 	}, [data, width, height, colors, showSubBars, title, xAxisLabel, yAxisLabel]);
 
 	return (
-		<svg
-			className="bar-chart"
-			ref={svgRef}
-			width={width}
-			height={height}
-			role="img"
-			aria-label="Bar Chart"
-			style={style}
-		></svg>
+		<div ref={containerRef} style={{ width: "100%", ...style }}>
+			<svg
+				className="bar-chart"
+				ref={svgRef}
+				role="img"
+				aria-label="Bar Chart"
+			></svg>
+		</div>
 	);
 };
 

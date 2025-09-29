@@ -1,8 +1,12 @@
+.table-container {
+	width: 100%;
+	overflow-x: auto;
+}
+
 .custom-table {
 	border-collapse: collapse;
 	font-family: Arial, sans-serif;
 	font-size: 14px;
-	min-width: 600px;
 	width: 100%;
 }
 
