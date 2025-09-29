@@ -1,6 +1,6 @@
 import { Moon, Sun } from "lucide-react";
 import type React from "react";
-import { useTheme } from "../../../contexts/darkMode";
+import { useTheme } from "../../../contexts/ThemeContext";
 import "./ThemeSelector.css";
 
 const ThemeSelector: React.FC = () => {

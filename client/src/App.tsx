@@ -1,5 +1,5 @@
 import { RouterProvider } from "react-router-dom";
-import { ThemeProvider } from "./contexts/darkMode";
+import { ThemeProvider } from "./contexts/ThemeContext";
 import { router } from "./routes";
 
 function MainApp() {
