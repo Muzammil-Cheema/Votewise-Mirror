@@ -4,21 +4,22 @@ import ThemeSelector from "./ThemeSelector/ThemeSelector";
 
 import "./Header.css";
 import { Scale } from "lucide-react";
+import { Link } from "react-router";
 
 const Header: React.FC = () => {
 	return (
 		<div className="Header">
 			<div className="logo">
-				<a href="/">
+				<Link to="/">
 					<Scale />
 					VoteWise
-				</a>
+				</Link>
 			</div>
 			<div className="links">
-				<a href="/">Home</a>
-				<a href="/state-comparisons">State Comparison</a>
-				<a href="/voters">Voters</a>
-				<a href="/voting-trends">Voting Trends</a>
+				<Link to="/">Home</Link>
+				<Link to="/state-comparisons">State Comparisons</Link>
+				<Link to="/voters">Voters</Link>
+				<Link to="/voting-trends">Voting Trends</Link>
 			</div>
 			<div className="theme-selector">
 				<ThemeSelector />
