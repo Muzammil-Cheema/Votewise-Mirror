@@ -111,6 +111,8 @@
 	animation: moveRightFade 1s ease-out forwards;
 	animation-delay: 1.8s;
 	z-index: 1;
+	font-size: xx-large;
+	font-weight: bold;
 }
 
 .intro-container .logo.mobile {
@@ -126,14 +128,14 @@
 	opacity: 0;
 }
 
-.intro-container .glass.retro {
+.intro-container .glass.HandFist {
 	animation: showRetro 0.8s linear 0s 2 forwards;
 }
 
-.intro-container .glass.aviation {
+.intro-container .glass.Flame {
 	animation: showAviation 0.8s linear 0s 2 forwards;
 }
 
-.intro-container .glass.round {
+.intro-container .glass.Scale {
 	animation: showRound 0.8s linear 0s 2 forwards;
 }

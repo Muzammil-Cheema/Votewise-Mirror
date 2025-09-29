@@ -24,9 +24,9 @@ const Intro: React.FC = () => {
 			className={`intro-container ${isDarkMode ? "dark" : "light"} fade-out`}
 		>
 			<div className={`glass-wrapper ${isMobile ? "mobile" : ""}`}>
-				<HandFist className="glass retro" />
-				<Flame className="glass aviation" />
-				<Scale className="glass round" />
+				<HandFist className="glass HandFist" />
+				<Flame className="glass Flame" />
+				<Scale className="glass Scale" />
 			</div>
 
 			<div className={`logo ${isMobile ? "mobile" : ""}`}>VoteWise</div>
