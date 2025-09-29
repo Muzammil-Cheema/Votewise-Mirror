@@ -15,3 +15,8 @@ html,
 	width: 100%;
 	font-family: Arial, sans-serif;
 }
+
+button {
+	all: unset;
+	cursor: pointer;
+}

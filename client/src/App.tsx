@@ -1,14 +1,13 @@
-import React from "react";
 import { RouterProvider } from "react-router-dom";
 import { createGlobalStyle } from "styled-components";
-import { ColorBlindProvider } from "../contexts/colorBlind";
-import { DarkModeProvider } from "../contexts/darkMode";
+import { ColorBlindProvider } from "./contexts/colorBlind";
+import { DarkModeProvider } from "./contexts/darkMode";
 import {
 	ReducedMotionProvider,
 	useReducedMotion,
-} from "../contexts/reducedMotion";
-import { ScrollProvider } from "../contexts/scroll";
-import { SidebarProvider } from "../contexts/sidebar";
+} from "./contexts/reducedMotion";
+import { ScrollProvider } from "./contexts/scroll";
+import { SidebarProvider } from "./contexts/sidebar";
 import { router } from "./routes";
 
 const GlobalStyle = createGlobalStyle<{
@@ -33,7 +32,6 @@ const GlobalStyle = createGlobalStyle<{
   }
   a { color: ${({ theme }) => theme.otherColor}; }
   ::selection { background: ${({ theme }) => theme.otherColor}; color: ${({ theme }) => theme.bodyBackgroundColor}; }
-  button { border: 1px solid ${({ theme }) => theme.otherColor}; color: ${({ theme }) => theme.textColor}; }
 `;
 
 function MainApp() {

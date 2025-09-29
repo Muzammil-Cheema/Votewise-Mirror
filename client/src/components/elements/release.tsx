@@ -3,13 +3,14 @@ import styled from "styled-components";
 import { useDarkMode } from "../../contexts/darkMode";
 
 import Text from "./text";
+import pkg from "../../../package.json";
 
 const Release: React.FC = () => {
 	const { isDarkMode } = useDarkMode();
 	return (
 		<CopyRightText $isDarkMode={isDarkMode}>
 			<Text size="0.7" variant="transparent" fontWeight="200">
-				Pre Beta – Version 0.0.1
+				Pre Beta - Version {pkg.version}
 			</Text>
 		</CopyRightText>
 	);

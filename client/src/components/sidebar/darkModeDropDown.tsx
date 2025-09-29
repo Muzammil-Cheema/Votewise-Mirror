@@ -29,7 +29,6 @@ const DarkModeDropDown: React.FC = () => {
 					label: "Light",
 					icon: isDarkMode ? SunDark : SunLight,
 				};
-			case "system":
 			default:
 				return {
 					label: "System",
@@ -66,7 +65,6 @@ const Icon = styled.img`
     @media (max-width: 768px) {
     width: 1rem;
     height: 1rem;
-
   }
 `;
 

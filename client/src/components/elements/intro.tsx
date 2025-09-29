@@ -1,11 +1,5 @@
 import type React from "react";
 import styled, { keyframes } from "styled-components";
-import FireDark from "../../../assets/fireDark.png";
-import FireLight from "../../../assets/fireLight.png";
-import StrengthDark from "../../../assets/strengthDark.png";
-import StrengthLight from "../../../assets/strengthLight.png";
-import VoteWiseDark from "../../../assets/voteWiseDark.png";
-import VoteWiseLight from "../../../assets/voteWiseLight.png";
 import { useDarkMode } from "../../contexts/darkMode";
 
 import Text from "./text";
@@ -18,12 +12,15 @@ const Intro: React.FC = () => {
 		<Container $isDarkMode={isDarkMode}>
 			<GlassWrapper $isMobile={isMobile}>
 				<Glass
-					src={isDarkMode ? StrengthDark : StrengthLight}
+					src={isDarkMode ? "strengthDark.png" : "strengthLight.png"}
 					className="retro"
 				/>
-				<Glass src={isDarkMode ? FireDark : FireLight} className="aviation" />
 				<Glass
-					src={isDarkMode ? VoteWiseDark : VoteWiseLight}
+					src={isDarkMode ? "fireDark.png" : "fireLight.png"}
+					className="aviation"
+				/>
+				<Glass
+					src={isDarkMode ? "voteWiseDark.png" : "voteWiseLight.png"}
 					className="round"
 				/>
 			</GlassWrapper>

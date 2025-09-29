@@ -1,11 +1,11 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect } from "react";
 import { Outlet } from "react-router-dom";
 import styled, { keyframes } from "styled-components";
-import Intro from "../components/elements/intro";
-import Release from "../components/elements/release";
-import Header from "../components/header";
-import Sidebar from "../components/sidebar/sidebarMain";
-import { useSidebar } from "../contexts/sidebar";
+import Intro from "./components/elements/intro";
+import Release from "./components/elements/release";
+import Header from "./components/header";
+import Sidebar from "./components/sidebar/sidebarMain";
+import { useSidebar } from "./contexts/sidebar";
 
 export default function Layout() {
 	const [isIntroducing, setIsIntroducing] = React.useState(true);
@@ -72,15 +72,6 @@ const MainPageContainer = styled.div<{ $show: boolean }>`
   flex-direction: column;
   position: relative;
   /* background-color: pink; */
-`;
-
-const LayoutContainer = styled.div`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-  min-height: 100vh;
-  width: 100%;
 `;
 
 const fadeIn = keyframes`

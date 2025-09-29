@@ -1,9 +1,6 @@
 import type React from "react";
-import { useEffect, useRef } from "react";
-import styled, { css } from "styled-components";
-import Moon from "../../../assets/moon.webp";
-
-import Sun from "../../../assets/sun.webp";
+import { useRef } from "react";
+import styled from "styled-components";
 import { useDarkMode } from "../../contexts/darkMode";
 
 const DarkLightToggle: React.FC = () => {
@@ -16,9 +13,9 @@ const DarkLightToggle: React.FC = () => {
 			$darkMode={isDarkMode}
 			ref={darkLightToggleRef}
 		>
-			<SunIcon src={Sun} $darkMode={isDarkMode} />
+			<SunIcon src="sun.webp" $darkMode={isDarkMode} />
 			<ToggleCircle $darkMode={isDarkMode}></ToggleCircle>
-			<MoonIcon src={Moon} $darkMode={isDarkMode} />
+			<MoonIcon src="moon.webp" $darkMode={isDarkMode} />
 		</ToggleContainer>
 	);
 };

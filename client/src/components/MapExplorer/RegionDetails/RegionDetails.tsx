@@ -1,7 +1,7 @@
 import "./RegionDetails.css";
-import BarChart from "../../Visualizations/BarChart";
-import type { TableProps } from "../../Visualizations/Table";
-import Table from "../../Visualizations/Table";
+import BarChart from "../../Visualizations/BarChart/BarChart";
+import type { TableProps } from "../../Visualizations/Table/Table";
+import Table from "../../Visualizations/Table/Table";
 
 interface RegionDetailsProps {
 	selectedState: string | null;

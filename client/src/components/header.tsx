@@ -1,5 +1,4 @@
 import type React from "react";
-import { useEffect, useRef } from "react";
 
 import styled from "styled-components";
 import { useDarkMode } from "../contexts/darkMode";
@@ -12,12 +11,6 @@ import OptionButton from "./elements/optionButton";
 const HeaderLogin: React.FC = () => {
 	const { isDarkMode } = useDarkMode();
 	const { scrollTo, homeRef } = useScroll();
-
-	// const LinkedinDark = "https://zohebhasan.com/assets/linkedinDark.webp";
-	// const LinkedinLight = "https://zohebhasan.com/assets/linkedinLight.webp";
-
-	// const GithubDark = "https://zohebhasan.com/assets/githubDark.webp";
-	// const GithubLight = "https://zohebhasan.com/assets/githubLight.webp";
 
 	return (
 		<HeaderContainer $variant={"hidden"} $isDarkMode={isDarkMode}>
@@ -32,14 +25,6 @@ const HeaderLogin: React.FC = () => {
 				</StickyButtonsWrapper>
 			</FirstHalf>
 			<SecondHalf>
-				{/* <LinkButtonContainer>
-                    <IconLink href="https://github.com/ZohebHasan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-                        <ClickableButtonIcon src={isDarkMode ? GithubDark : GithubLight} size={1.6} />
-                    </IconLink>
-                    <IconLink href="https://linkedin.com/in/zoheb-hasan-456110220/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-                        <ClickableButtonIcon src={isDarkMode ? LinkedinDark : LinkedinLight} size={1.6} />
-                    </IconLink>
-                </LinkButtonContainer> */}
 				<DarkLightToggleContainer>
 					<DarkLightToggle />
 				</DarkLightToggleContainer>

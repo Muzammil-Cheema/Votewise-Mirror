@@ -1,7 +1,5 @@
 import type React from "react";
 import styled from "styled-components";
-import MainLogoDark from "../../../assets/voteWiseDark.png";
-import MainLogoLight from "../../../assets/voteWiseLight.png";
 import { useDarkMode } from "../../contexts/darkMode";
 import Text from "./text";
 
@@ -11,7 +9,10 @@ const Logo: React.FC<{ size?: number }> = () => {
 
 	return (
 		<LogoContainer>
-			<StyledLogo src={isDarkMode ? MainLogoDark : MainLogoLight} alt="Logo" />
+			<StyledLogo
+				src={isDarkMode ? "voteWiseDark.png" : "voteWiseLight.png"}
+				alt="Logo"
+			/>
 			<Text size="1rem" variant="normal" fontWeight="100">
 				VoteWise
 			</Text>
