@@ -1,5 +1,5 @@
 import type React from "react";
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useDarkMode } from "../../contexts/darkMode";
 import "./Intro.css";
 import { Flame, HandFist, Scale } from "lucide-react";
