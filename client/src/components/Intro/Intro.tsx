@@ -1,11 +1,9 @@
 import type React from "react";
 import { useEffect, useState } from "react";
-import { useDarkMode } from "../../contexts/darkMode";
 import "./Intro.css";
 import { Flame, HandFist, Scale } from "lucide-react";
 
 const Intro: React.FC = () => {
-	const { isDarkMode } = useDarkMode();
 	const isMobile = window.innerWidth <= 768;
 	const [isVisible, setIsVisible] = useState(true);
 
@@ -20,9 +18,7 @@ const Intro: React.FC = () => {
 	if (!isVisible) return null;
 
 	return (
-		<div
-			className={`intro-container ${isDarkMode ? "dark" : "light"} fade-out`}
-		>
+		<div className="intro-container fade-out bg-white text-black dark:bg-gray-900 dark:text-white">
 			<div className={`glass-wrapper ${isMobile ? "mobile" : ""}`}>
 				<HandFist className="glass HandFist" />
 				<Flame className="glass Flame" />

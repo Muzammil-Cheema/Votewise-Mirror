@@ -1,8 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
 
-:root {
-	interpolate-size: allow-keywords;
-}
+@custom-variant dark (&:where(.dark, .dark *));
 
 * {
 	box-sizing: border-box;
@@ -26,5 +25,6 @@ button {
 .outlet-container {
 	width: 100%;
 	margin-top: 56px;
-	overflow: auto;
+	height: calc(100vh - 56px);
+	overflow: hidden;
 }
