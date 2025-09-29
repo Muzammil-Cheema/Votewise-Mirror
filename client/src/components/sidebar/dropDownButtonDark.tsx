@@ -1,5 +1,5 @@
 import type React from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import styled from "styled-components";
 import { useDarkMode } from "../../contexts/darkMode";
 
@@ -32,7 +32,7 @@ const AccessibilityDropDownButton: React.FC = () => {
 				removeProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
 			}
 		};
-	}, [optionBtnRef, addProtectedRef, removeProtectedRef]);
+	}, [addProtectedRef, removeProtectedRef]);
 
 	return (
 		<AccessibilityButtonContainer

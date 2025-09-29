@@ -2,7 +2,6 @@ import type React from "react";
 import styled from "styled-components";
 import type { ColorMode } from "../../contexts/colorBlind";
 
-import { useColorBlind } from "../../contexts/colorBlind";
 import { useDarkMode } from "../../contexts/darkMode";
 import Text from "../elements/text";
 

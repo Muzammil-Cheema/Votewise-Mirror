@@ -137,48 +137,6 @@ const StickyButtonsWrapper = styled.div`
   }
 `;
 
-const LinkButtonContainer = styled.div`
-    /* flex: 2; */
-    display: flex;
-    padding-right: 5rem;
-    margin-right: 1rem;
-    gap: 1rem;
-    flex-direction: row;
-    /* background-color: green; */
-    @media (max-width: 768px) {
-      padding-right: 0.3rem;
-      /* margin-right: 1rem; */
-  }
-`;
-
-const IconLink = styled.a`
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-`;
-
-const ClickableButtonIcon = styled.img<{ size: number }>`
-    width: 1.5rem;
-    height: auto;
-    object-fit: contain;
-    display: block;
-    opacity: 0.7;
-    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
-    @media (max-width: 768px) {
-          width: 1.1rem;
-    }
-    &:hover {
-        opacity: 1;
-        transform: scale(1.08);
-        transform-origin: center;
-    }
-
-    &:active {
-        transform: scale(0.98);
-    }
-`;
-
 const DarkLightToggleContainer = styled.div`
     /* position: absolute; */
     opacity: 0.8;

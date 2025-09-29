@@ -3,7 +3,6 @@ import { useEffect, useState } from "react";
 import styled from "styled-components";
 import { useDarkMode } from "../../contexts/darkMode";
 import { useReducedMotion } from "../../contexts/reducedMotion";
-import { useScroll } from "../../contexts/scroll";
 import Text from "../elements/text";
 import Toggle from "../elements/toggle";
 import ColorBlindnessDropDown from "./colorBlindnessDropDown";
@@ -305,25 +304,6 @@ const Sidebar: React.FC = () => {
 
 export default Sidebar;
 
-const StyledLink = styled.div<{ $isDarkMode: boolean }>`
-  cursor: pointer;
-  /* color: ${({ $isDarkMode }) => ($isDarkMode ? "#bbbbbb" : "#555555")}; */
-  /* font-size: 0.9rem;
-  font-weight: 400; */
-  transition: transform 0.2s, color 0.2s;
-  margin-bottom: 1rem;
-
-
-  &:hover {
-    transform: scale(1.05);
-    /* color: ${({ $isDarkMode }) => ($isDarkMode ? "#ffffff" : "#000000")}; */
-  }
-
-  &:active {
-    transform: scale(0.95);
-  }
-`;
-
 const ResetButtonWrapper = styled.div`
     display: flex;
 `;
@@ -423,8 +403,6 @@ const ButtonContainer = styled.div`
   }
   /* background-color: blue; */
 `;
-
-const Right = styled.div``;
 
 const Left = styled.div`
   display: flex;

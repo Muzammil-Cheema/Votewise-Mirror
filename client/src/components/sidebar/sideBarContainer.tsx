@@ -1,5 +1,5 @@
 import type React from "react";
-import styled, { css, keyframes } from "styled-components";
+import styled from "styled-components";
 import { useDarkMode } from "../../contexts/darkMode";
 import { useSidebar } from "../../contexts/sidebar";
 
