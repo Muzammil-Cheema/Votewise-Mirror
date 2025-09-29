@@ -60,7 +60,7 @@ interface DarkModeContextType {
 	isDarkMode: boolean;
 	toggleDarkMode: () => void;
 	isDarkModePannelOpen: boolean;
-	toggleDarkModePannel: () => void;
+	setDarkModePannelOpen: React.Dispatch<React.SetStateAction<boolean>>;
 	addProtectedRef: (ref: RefObject<HTMLElement>) => void;
 	removeProtectedRef: (ref: RefObject<HTMLElement>) => void;
 	activeMode: ColorScheme;
@@ -108,8 +108,6 @@ export const DarkModeProvider: React.FC<DarkModeProviderProps> = ({
 		});
 	};
 
-	const toggleDarkModePannel = () => setDarkModePannelOpen((prev) => !prev);
-
 	const toggleContrast = () => {
 		setIsHighContrast((prev) => !prev);
 		setActiveMode("dark");
@@ -146,7 +144,7 @@ export const DarkModeProvider: React.FC<DarkModeProviderProps> = ({
 				const isClickOutsideProtectedRefs = !protectedRefs.current.some((ref) =>
 					ref.current?.contains(event.target as Node),
 				);
-				if (isClickOutsideProtectedRefs) toggleDarkModePannel();
+				if (isClickOutsideProtectedRefs) setDarkModePannelOpen((prev) => !prev);
 			}
 		};
 
@@ -182,7 +180,7 @@ export const DarkModeProvider: React.FC<DarkModeProviderProps> = ({
 					isDarkMode,
 					toggleDarkMode,
 					isDarkModePannelOpen,
-					toggleDarkModePannel,
+					setDarkModePannelOpen,
 					addProtectedRef,
 					removeProtectedRef,
 					activeMode,

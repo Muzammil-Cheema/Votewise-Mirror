@@ -1,12 +1,10 @@
 import * as d3 from "d3";
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import React, { type Dispatch, useEffect, useState } from "react";
-import styled from "styled-components";
 import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
 import statesMetadata from "../../../data/statesMetadata.json";
 import "./InteractiveMap.css";
-import Text from "../../elements/text";
 
 interface InteractiveMapProps {
 	selectedState: string | null;
@@ -118,34 +116,11 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
 
 	return (
 		<div className="svg-container">
-			{/* {selectedState && (
+			{selectedState && (
 				<button type="button" onClick={resetZoom}>
 					Back
 				</button>
-			)} */}
-
-			<Top>
-				<TitleContainer>
-					<Text size="1.5rem" variant="transparent" fontWeight="100">
-						Please select by
-					</Text>
-					<Text size="1.5rem" variant="school" fontWeight="100">
-						States
-					</Text>
-				</TitleContainer>
-				<Status>
-					<Country>
-						<Text size="1rem" variant="transparent" fontWeight="100">
-							Country:
-						</Text>
-						<Text size="1rem" variant="normal" fontWeight="100">
-							USA
-						</Text>
-					</Country>
-					<State></State>
-					<County></County>
-				</Status>
-			</Top>
+			)}
 
 			<svg
 				viewBox={`0 0 ${width} ${height}`}
@@ -214,44 +189,3 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
 };
 
 export default InteractiveMap;
-
-const County = styled.div`
-	
-`;
-
-const State = styled.div`
-	
-`;
-
-const Country = styled.div`
-	display: flex;
-	gap: 0.3rem;
-	margin-top: 5%;
-
-	padding-right: 1rem;
-`;
-
-const Status = styled.div`
-	display: flex;
-	flex-direction: column;
-	padding-left: 1rem;
-`;
-
-const Top = styled.div`
-	display: flex;
-	flex-direction: row;
-	margin-bottom: 1rem;
-`;
-
-const TitleContainer = styled.div`
-  display: flex;
-  flex-direction: row;
-  margin: 0;
-  padding: 0;
-  gap: 0.5rem; 
-  margin-top: 0.5rem;
-  width: 100%;
-
-
-
-`;

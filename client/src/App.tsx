@@ -1,13 +1,6 @@
 import { RouterProvider } from "react-router-dom";
 import { createGlobalStyle } from "styled-components";
-import { ColorBlindProvider } from "./contexts/colorBlind";
 import { DarkModeProvider } from "./contexts/darkMode";
-import {
-	ReducedMotionProvider,
-	useReducedMotion,
-} from "./contexts/reducedMotion";
-import { ScrollProvider } from "./contexts/scroll";
-import { SidebarProvider } from "./contexts/sidebar";
 import { router } from "./routes";
 
 const GlobalStyle = createGlobalStyle<{
@@ -35,13 +28,9 @@ const GlobalStyle = createGlobalStyle<{
 `;
 
 function MainApp() {
-	const { isReducedMotion, isReadableFont } = useReducedMotion();
 	return (
 		<>
-			<GlobalStyle
-				$isReducedMotion={isReducedMotion}
-				$isReadableFont={isReadableFont}
-			/>
+			<GlobalStyle $isReducedMotion={false} $isReadableFont={false} />
 			<RouterProvider router={router} />
 		</>
 	);
@@ -49,16 +38,8 @@ function MainApp() {
 
 export default function App() {
 	return (
-		<ReducedMotionProvider>
-			<ColorBlindProvider>
-				<DarkModeProvider>
-					<ScrollProvider>
-						<SidebarProvider>
-							<MainApp />
-						</SidebarProvider>
-					</ScrollProvider>
-				</DarkModeProvider>
-			</ColorBlindProvider>
-		</ReducedMotionProvider>
+		<DarkModeProvider>
+			<MainApp />
+		</DarkModeProvider>
 	);
 }

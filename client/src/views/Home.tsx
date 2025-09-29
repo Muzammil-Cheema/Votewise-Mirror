@@ -1,7 +1,7 @@
 import MapExplorer from "../components/MapExplorer/MapExplorer";
 
 const Home: React.FC = () => {
-	return <MapExplorer style={{ height: "100%" }} />;
+	return <MapExplorer />;
 };
 
 export default Home;

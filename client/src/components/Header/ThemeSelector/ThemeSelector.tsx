@@ -1,9 +1,10 @@
+import { Moon, Sun } from "lucide-react";
 import type React from "react";
 import { useRef } from "react";
 import styled from "styled-components";
-import { useDarkMode } from "../../contexts/darkMode";
+import { useDarkMode } from "../../../contexts/darkMode";
 
-const DarkLightToggle: React.FC = () => {
+const ThemeSelector: React.FC = () => {
 	const { isDarkMode, toggleDarkMode } = useDarkMode();
 	const darkLightToggleRef = useRef<HTMLDivElement>(null);
 
@@ -13,14 +14,18 @@ const DarkLightToggle: React.FC = () => {
 			$darkMode={isDarkMode}
 			ref={darkLightToggleRef}
 		>
-			<SunIcon src="sun.webp" $darkMode={isDarkMode} />
+			<SunIcon $darkMode={isDarkMode}>
+				<Sun size={20} />
+			</SunIcon>
 			<ToggleCircle $darkMode={isDarkMode}></ToggleCircle>
-			<MoonIcon src="moon.webp" $darkMode={isDarkMode} />
+			<MoonIcon $darkMode={isDarkMode}>
+				<Moon size={17} />
+			</MoonIcon>
 		</ToggleContainer>
 	);
 };
 
-export default DarkLightToggle;
+export default ThemeSelector;
 
 const ToggleCircle = styled.div<{ $darkMode?: boolean }>`
   position: absolute;
@@ -73,34 +78,50 @@ const ToggleContainer = styled.div<{ $darkMode?: boolean }>`
   }
 `;
 
-const SunIcon = styled.img<{ $darkMode?: boolean }>`
-  width: 1.25rem;
-  height: 1.25rem;
-  background-size: cover;
+const SunIcon = styled.div<{ $darkMode?: boolean }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
-  right:  auto;
+  right: auto;
   left: 0.3125rem;
-  // top: 0.3rem;
+  filter: invert(1);
+  color: ${({ $darkMode }) => ($darkMode ? "white" : "black")};
   transition: opacity 0.3s ease-in-out;
 
+  svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+
   @media (max-width: 1280px) {
-    width: 1.1rem;
-    height: 1.1rem;
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
   }
 `;
 
-const MoonIcon = styled.img<{ $darkMode?: boolean }>`
-  width: 1.03rem;
-  height: 1.03rem;
-  background-size: cover;
+const MoonIcon = styled.div<{ $darkMode?: boolean }>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
   position: absolute;
   right: 0.4375rem;
   left: auto;
-  // top: 0.3rem;
+  filter: invert(1);
+  color: ${({ $darkMode }) => ($darkMode ? "white" : "black")};
   transition: opacity 0.3s ease-in-out;
 
+  svg {
+    width: 1.03rem;
+    height: 1.03rem;
+  }
+
   @media (max-width: 1280px) {
-    width: 1.1rem;
-    height: 1.1rem;
+    svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
   }
 `;
