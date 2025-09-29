@@ -1,61 +1,59 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
-import Text from '../elements/text';
-
+import type React from "react";
+import styled from "styled-components";
+import { useDarkMode } from "../../contexts/darkMode";
+import Text from "../elements/text";
+import DarkModeBar from "./darkModeOptionBar";
 import DropDownButton from "./dropDownButtonDark";
-import DarkModeBar from './darkModeOptionBar';
-
 
 const DarkModeDropDown: React.FC = () => {
-    const { isDarkMode, activeMode } = useDarkMode();
+	const { isDarkMode, activeMode } = useDarkMode();
 
-    const SystemDark = "https://zohebhasan.com/assets/settingDark.webp";
-    const SystemLight = "https://zohebhasan.com/assets/settingLight.webp";
+	const SystemDark = "https://zohebhasan.com/assets/settingDark.webp";
+	const SystemLight = "https://zohebhasan.com/assets/settingLight.webp";
 
-    const SunDark = "https://zohebhasan.com/assets/sunDark.webp";
-    const SunLight = "https://zohebhasan.com/assets/sunLight.webp";
+	const SunDark = "https://zohebhasan.com/assets/sunDark.webp";
+	const SunLight = "https://zohebhasan.com/assets/sunLight.webp";
 
-    const MoonDark = "https://zohebhasan.com/assets/moonDark.webp";
-    const MoonLight = "https://zohebhasan.com/assets/moonLight.webp";
+	const MoonDark = "https://zohebhasan.com/assets/moonDark.webp";
+	const MoonLight = "https://zohebhasan.com/assets/moonLight.webp";
 
-    const getLabelAndIcon = (): { label: string; icon: string } => {
-        switch (activeMode) {
-            case 'dark':
-                return {
-                    label: 'Dark',
-                    icon: isDarkMode ? MoonDark : MoonLight,
-                };
-            case 'light':
-                return {
-                    label: 'Light',
-                    icon: isDarkMode ? SunDark : SunLight,
-                };
-            case 'system':
-            default:
-                return {
-                    label: 'System',
-                    icon: isDarkMode ? SystemDark : SystemLight,
-                };
-        }
-    };
+	const getLabelAndIcon = (): { label: string; icon: string } => {
+		switch (activeMode) {
+			case "dark":
+				return {
+					label: "Dark",
+					icon: isDarkMode ? MoonDark : MoonLight,
+				};
+			case "light":
+				return {
+					label: "Light",
+					icon: isDarkMode ? SunDark : SunLight,
+				};
+			case "system":
+			default:
+				return {
+					label: "System",
+					icon: isDarkMode ? SystemDark : SystemLight,
+				};
+		}
+	};
 
-    const { label, icon } = getLabelAndIcon();
+	const { label, icon } = getLabelAndIcon();
 
-    return (
-        <UserProfileContainer>
-            <DarkModeBar />
-            <ProfilesContainer $isDarkMode={isDarkMode}>
-                <OptionContainer>
-                    <Text size={"0.8rem"} variant={"transparent"} fontWeight="500">
-                        {label}
-                    </Text>
-                    <Icon src={icon} />
-                </OptionContainer>
-                <DropDownButton />
-            </ProfilesContainer>
-        </UserProfileContainer>
-    );
+	return (
+		<UserProfileContainer>
+			<DarkModeBar />
+			<ProfilesContainer $isDarkMode={isDarkMode}>
+				<OptionContainer>
+					<Text size={"0.8rem"} variant={"transparent"} fontWeight="500">
+						{label}
+					</Text>
+					<Icon src={icon} />
+				</OptionContainer>
+				<DropDownButton />
+			</ProfilesContainer>
+		</UserProfileContainer>
+	);
 };
 
 export default DarkModeDropDown;
@@ -103,7 +101,7 @@ const ProfilesContainer = styled.div<{ $isDarkMode: boolean }>`
     gap: 0.8rem;
     border-radius: 0.5rem;
     background-color: ${({ $isDarkMode }) =>
-        $isDarkMode ? 'rgba(33, 33, 33, 0.9)' : 'rgba(255, 255, 255, 0.9)'};
+			$isDarkMode ? "rgba(33, 33, 33, 0.9)" : "rgba(255, 255, 255, 0.9)"};
 
         /* background-color: red;; */
 `;

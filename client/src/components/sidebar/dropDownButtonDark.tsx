@@ -1,57 +1,57 @@
-import React, { useState, useEffect, useRef } from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
+import type React from "react";
+import { useEffect, useRef, useState } from "react";
+import styled from "styled-components";
+import { useDarkMode } from "../../contexts/darkMode";
 
-
-
-import AccessibilityListButton from './buttonLogo';
-
+import AccessibilityListButton from "./buttonLogo";
 
 const AccessibilityDropDownButton: React.FC = () => {
-    const { isDarkMode,
-        isDarkModePannelOpen,
-        toggleDarkModePannel,
-        addProtectedRef,
-        removeProtectedRef } = useDarkMode();
+	const {
+		isDarkMode,
+		isDarkModePannelOpen,
+		toggleDarkModePannel,
+		addProtectedRef,
+		removeProtectedRef,
+	} = useDarkMode();
 
-    const CloseLight = "https://zohebhasan.com/assets/closeColorblindLight.webp";
-    const CloseDark = "https://zohebhasan.com/assets/closeColorblindDark.webp";
+	const CloseLight = "https://zohebhasan.com/assets/closeColorblindLight.webp";
+	const CloseDark = "https://zohebhasan.com/assets/closeColorblindDark.webp";
 
-    const OpenLight = "https://zohebhasan.com/assets/openLight.webp";
-    const OpenDark = "https://zohebhasan.com/assets/openDark.webp";
+	const OpenLight = "https://zohebhasan.com/assets/openLight.webp";
+	const OpenDark = "https://zohebhasan.com/assets/openDark.webp";
 
-    const optionBtnRef = useRef<HTMLDivElement>(null);
+	const optionBtnRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        if (optionBtnRef.current) {
-            addProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
-        }
+	useEffect(() => {
+		if (optionBtnRef.current) {
+			addProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
+		}
 
-        return () => {
-            if (optionBtnRef.current) {
-                removeProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
-            }
-        };
-    }, [optionBtnRef, addProtectedRef, removeProtectedRef]);
+		return () => {
+			if (optionBtnRef.current) {
+				removeProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
+			}
+		};
+	}, [optionBtnRef, addProtectedRef, removeProtectedRef]);
 
-    return (
-        <AccessibilityButtonContainer
-            $isDarkMode={isDarkMode}
-            onClick={toggleDarkModePannel}
-            ref={optionBtnRef}
-        >
-            <ButtonWrapper>
-                <AccessibilityListButton
-                    darkModeLogo={CloseDark}
-                    lightModeLogo={CloseLight}
-                    activeDarkLogo={OpenDark}
-                    activeLightLogo={OpenLight}
-                    isActive={isDarkModePannelOpen}
-                    size={1.2}
-                />
-            </ButtonWrapper>
-        </AccessibilityButtonContainer>
-    );
+	return (
+		<AccessibilityButtonContainer
+			$isDarkMode={isDarkMode}
+			onClick={toggleDarkModePannel}
+			ref={optionBtnRef}
+		>
+			<ButtonWrapper>
+				<AccessibilityListButton
+					darkModeLogo={CloseDark}
+					lightModeLogo={CloseLight}
+					activeDarkLogo={OpenDark}
+					activeLightLogo={OpenLight}
+					isActive={isDarkModePannelOpen}
+					size={1.2}
+				/>
+			</ButtonWrapper>
+		</AccessibilityButtonContainer>
+	);
 };
 
 export default AccessibilityDropDownButton;
@@ -67,14 +67,14 @@ const AccessibilityButtonContainer = styled.div<{ $isDarkMode: boolean }>`
 
 
     &:hover {
-        color: ${({ $isDarkMode }) => ($isDarkMode ? 'white' : 'black')};
-        background-color: ${({ $isDarkMode }) => ($isDarkMode ? '#3b3b3b' : '#c3c3c3')};
+        color: ${({ $isDarkMode }) => ($isDarkMode ? "white" : "black")};
+        background-color: ${({ $isDarkMode }) => ($isDarkMode ? "#3b3b3b" : "#c3c3c3")};
         opacity: 0.7;
         transform: scale(1.05);
     }
 
     &:active {
-        background-color: ${({ $isDarkMode }) => ($isDarkMode ? '#919191' : '#595858')};
+        background-color: ${({ $isDarkMode }) => ($isDarkMode ? "#919191" : "#595858")};
         transform: scale(1.0);
     }
 

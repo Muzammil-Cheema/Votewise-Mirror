@@ -1,37 +1,33 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
-
-
-
+import type React from "react";
+import styled from "styled-components";
+import { useDarkMode } from "../../contexts/darkMode";
 
 const NavigationButtons: React.FC = () => {
-  const { isDarkMode } = useDarkMode();
+	const { isDarkMode } = useDarkMode();
 
+	const handleClick = (label: string) => {
+		switch (label) {
+			case "Home":
+				break;
+			default:
+				break;
+		}
+	};
 
-  const handleClick = (label: string) => {
-    switch (label) {
-      case 'Home':
-        break;
-      default:
-        break;
-    }
-  };
-
-  return (
-    <ButtonsContainer>
-      {["Home", "State Comparison", "Voters", "Voting Trends"].map((label) => (
-        <ButtonContainer key={label}>
-          <StyledLink
-            $isDarkMode={isDarkMode}
-            onClick={() => handleClick(label)}
-          >
-            {label}
-          </StyledLink>
-        </ButtonContainer>
-      ))}
-    </ButtonsContainer>
-  );
+	return (
+		<ButtonsContainer>
+			{["Home", "State Comparison", "Voters", "Voting Trends"].map((label) => (
+				<ButtonContainer key={label}>
+					<StyledLink
+						$isDarkMode={isDarkMode}
+						onClick={() => handleClick(label)}
+					>
+						{label}
+					</StyledLink>
+				</ButtonContainer>
+			))}
+		</ButtonsContainer>
+	);
 };
 
 export default NavigationButtons;
@@ -54,14 +50,14 @@ const ButtonContainer = styled.div`
 
 const StyledLink = styled.p<{ $isDarkMode: boolean }>`
   cursor: pointer;
-  color: ${({ $isDarkMode }) => ($isDarkMode ? '#bbbbbb' : '#555555')};
+  color: ${({ $isDarkMode }) => ($isDarkMode ? "#bbbbbb" : "#555555")};
   font-size: 0.9rem;
   font-weight: 400;
   transition: transform 0.2s, color 0.2s;
 
   &:hover {
     transform: scale(1.05);
-    color: ${({ $isDarkMode }) => ($isDarkMode ? '#ffffff' : '#000000')};
+    color: ${({ $isDarkMode }) => ($isDarkMode ? "#ffffff" : "#000000")};
   }
 
   &:active {

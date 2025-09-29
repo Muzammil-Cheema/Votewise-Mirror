@@ -1,46 +1,38 @@
-import React, { useRef, useEffect } from 'react';
+import type React from "react";
+import { useEffect, useRef } from "react";
 
-import styled from 'styled-components';
-
-
-import DarkLightToggle from './elements/darkLightToggle';
-import Logo from './elements/logo';
-import OptionButton from './elements/optionButton';
-
-
-
-import NavigationButtons from './elements/navButtons';
-
-import { useDarkMode } from '../contexts/darkMode';
-import { useScroll } from '../contexts/scroll';
+import styled from "styled-components";
+import { useDarkMode } from "../contexts/darkMode";
+import { useScroll } from "../contexts/scroll";
+import DarkLightToggle from "./elements/darkLightToggle";
+import Logo from "./elements/logo";
+import NavigationButtons from "./elements/navButtons";
+import OptionButton from "./elements/optionButton";
 
 const HeaderLogin: React.FC = () => {
-    const { isDarkMode } = useDarkMode();
-    const {  scrollTo, homeRef } = useScroll();
+	const { isDarkMode } = useDarkMode();
+	const { scrollTo, homeRef } = useScroll();
 
+	// const LinkedinDark = "https://zohebhasan.com/assets/linkedinDark.webp";
+	// const LinkedinLight = "https://zohebhasan.com/assets/linkedinLight.webp";
 
-    // const LinkedinDark = "https://zohebhasan.com/assets/linkedinDark.webp";
-    // const LinkedinLight = "https://zohebhasan.com/assets/linkedinLight.webp";
+	// const GithubDark = "https://zohebhasan.com/assets/githubDark.webp";
+	// const GithubLight = "https://zohebhasan.com/assets/githubLight.webp";
 
-    // const GithubDark = "https://zohebhasan.com/assets/githubDark.webp";
-    // const GithubLight = "https://zohebhasan.com/assets/githubLight.webp";
-
-
-    return (
-        <HeaderContainer $variant={"hidden"} $isDarkMode = {isDarkMode}>
-            <FirstHalf>
-                <LogoContainer>
-                    <LogoWrapper onClick={() => scrollTo(homeRef)}>
-                        <Logo />
-                    </LogoWrapper>
-                </LogoContainer>
-                <StickyButtonsWrapper>
-                    <NavigationButtons />
-                </StickyButtonsWrapper>
-
-            </FirstHalf>
-            <SecondHalf>
-                {/* <LinkButtonContainer>
+	return (
+		<HeaderContainer $variant={"hidden"} $isDarkMode={isDarkMode}>
+			<FirstHalf>
+				<LogoContainer>
+					<LogoWrapper onClick={() => scrollTo(homeRef)}>
+						<Logo />
+					</LogoWrapper>
+				</LogoContainer>
+				<StickyButtonsWrapper>
+					<NavigationButtons />
+				</StickyButtonsWrapper>
+			</FirstHalf>
+			<SecondHalf>
+				{/* <LinkButtonContainer>
                     <IconLink href="https://github.com/ZohebHasan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
                         <ClickableButtonIcon src={isDarkMode ? GithubDark : GithubLight} size={1.6} />
                     </IconLink>
@@ -48,23 +40,23 @@ const HeaderLogin: React.FC = () => {
                         <ClickableButtonIcon src={isDarkMode ? LinkedinDark : LinkedinLight} size={1.6} />
                     </IconLink>
                 </LinkButtonContainer> */}
-                <DarkLightToggleContainer>
-                    <DarkLightToggle />
-                </DarkLightToggleContainer>
-                <OptionButtonWrapper>
-                    <OptionButton />
-                </OptionButtonWrapper>
-            </SecondHalf>
-        </HeaderContainer>
-    );
+				<DarkLightToggleContainer>
+					<DarkLightToggle />
+				</DarkLightToggleContainer>
+				<OptionButtonWrapper>
+					<OptionButton />
+				</OptionButtonWrapper>
+			</SecondHalf>
+		</HeaderContainer>
+	);
 };
 
 export default HeaderLogin;
 
-
-
-
-const HeaderContainer = styled.div<{ $isDarkMode: boolean; $variant: "visible" | "hidden" }>`
+const HeaderContainer = styled.div<{
+	$isDarkMode: boolean;
+	$variant: "visible" | "hidden";
+}>`
     width: 95%;
     height: 3.125rem; 
     display: flex;
@@ -88,14 +80,15 @@ const HeaderContainer = styled.div<{ $isDarkMode: boolean; $variant: "visible" |
     }
   `;
 
-
-const getBackgroundColor = ($isDarkMode: boolean, $variant: "visible" | "hidden"): string => {
-  if ($variant === "hidden") {
-    return "transparent";
-  }
-  return $isDarkMode ? "rgba(52, 52, 52, 0.4)" : "rgba(221, 221, 221, 0.5)";
+const getBackgroundColor = (
+	$isDarkMode: boolean,
+	$variant: "visible" | "hidden",
+): string => {
+	if ($variant === "hidden") {
+		return "transparent";
+	}
+	return $isDarkMode ? "rgba(52, 52, 52, 0.4)" : "rgba(221, 221, 221, 0.5)";
 };
-
 
 const LogoWrapper = styled.div`
   transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
@@ -128,13 +121,12 @@ const LogoContainer = styled.div`
     /* padding-right: 6rem; */
 `;
 
-
 const FirstHalf = styled.div`
     display: flex;
     flex-direction: row;
     flex: 1;
     /* background-color: pink; */
-`
+`;
 
 const SecondHalf = styled.div`
     display: flex;
@@ -143,7 +135,7 @@ const SecondHalf = styled.div`
     /* background-color: green; */
     align-items: center;
     justify-content: flex-end;
-`
+`;
 
 const StickyButtonsWrapper = styled.div`
   display: flex;
@@ -223,4 +215,3 @@ const OptionButtonWrapper = styled.div`
   justify-content: flex-end;
   /* background-color: orange; */
 `;
-

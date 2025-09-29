@@ -1,26 +1,23 @@
-import React from "react";
+import type React from "react";
 import styled from "styled-components";
-
+import MainLogoDark from "../../../assets/voteWiseDark.png";
+import MainLogoLight from "../../../assets/voteWiseLight.png";
+import { useDarkMode } from "../../contexts/darkMode";
 import Text from "./text";
 
-import MainLogoDark from "../../../assets/voteWiseDark.png"
-import MainLogoLight from "../../../assets/voteWiseLight.png"
+const Logo: React.FC<{ size?: number }> = () => {
+	// Set default size
+	const { isDarkMode } = useDarkMode();
 
-import { useDarkMode } from "../../contexts/darkMode";
-
-const Logo: React.FC<{ size?: number }> = () => {  // Set default size
-    const { isDarkMode } = useDarkMode();
-
-
-    return (
-        <LogoContainer>
-            <StyledLogo src={isDarkMode ? MainLogoDark : MainLogoLight} alt="Logo" />
-            <Text size="1rem" variant="normal" fontWeight="100">
-                VoteWise
-            </Text>
-        </LogoContainer>
-    );
-}
+	return (
+		<LogoContainer>
+			<StyledLogo src={isDarkMode ? MainLogoDark : MainLogoLight} alt="Logo" />
+			<Text size="1rem" variant="normal" fontWeight="100">
+				VoteWise
+			</Text>
+		</LogoContainer>
+	);
+};
 
 export default Logo;
 

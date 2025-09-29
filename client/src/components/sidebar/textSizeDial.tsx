@@ -1,45 +1,40 @@
-import React from 'react';
-import styled from 'styled-components';
+import type React from "react";
+import styled from "styled-components";
 
-import { useDarkMode } from '../../contexts/darkMode';
-import { useReducedMotion } from '../../contexts/reducedMotion';
-
+import { useDarkMode } from "../../contexts/darkMode";
+import { useReducedMotion } from "../../contexts/reducedMotion";
 
 const TextSizeDial: React.FC = () => {
-  const { isDarkMode } = useDarkMode();
-  const {
-    dialValue,
-    setDialValue,
-    increaseDial,
-    decreaseDial,
-  } = useReducedMotion();
+	const { isDarkMode } = useDarkMode();
+	const { dialValue, setDialValue, increaseDial, decreaseDial } =
+		useReducedMotion();
 
-  const PlusDark = "https://zohebhasan.com/assets/plusDark.webp";
-  const PlusLight = "https://zohebhasan.com/assets/plusLight.webp";
+	const PlusDark = "https://zohebhasan.com/assets/plusDark.webp";
+	const PlusLight = "https://zohebhasan.com/assets/plusLight.webp";
 
-  const MinusDark = "https://zohebhasan.com/assets/minusDark.webp";
-  const MinusLight = "https://zohebhasan.com/assets/minusLight.webp";
+	const MinusDark = "https://zohebhasan.com/assets/minusDark.webp";
+	const MinusLight = "https://zohebhasan.com/assets/minusLight.webp";
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const val = parseFloat(e.target.value);
-    setDialValue(Number.isNaN(val) ? 0 : val);
-  };
+	const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+		const val = parseFloat(e.target.value);
+		setDialValue(Number.isNaN(val) ? 0 : val);
+	};
 
-  return (
-    <Container>
-      <Icon src={isDarkMode ? MinusDark : MinusLight} onClick={decreaseDial} />
-      <Slider
-        $isDarkMode={isDarkMode}
-        type="range"
-        min={-0.1}
-        max={0.1}
-        step={0.01}
-        value={dialValue}
-        onChange={handleChange}
-      />
-      <Icon src={isDarkMode ? PlusDark : PlusLight} onClick={increaseDial} />
-    </Container>
-  );
+	return (
+		<Container>
+			<Icon src={isDarkMode ? MinusDark : MinusLight} onClick={decreaseDial} />
+			<Slider
+				$isDarkMode={isDarkMode}
+				type="range"
+				min={-0.1}
+				max={0.1}
+				step={0.01}
+				value={dialValue}
+				onChange={handleChange}
+			/>
+			<Icon src={isDarkMode ? PlusDark : PlusLight} onClick={increaseDial} />
+		</Container>
+	);
 };
 
 export default TextSizeDial;
@@ -77,14 +72,14 @@ const Slider = styled.input<{ $isDarkMode: boolean }>`
   appearance: none;
   height: 0.3125rem;
   width: 10rem; /* ✅ Desktop width */
-  background: ${({ $isDarkMode }) => ($isDarkMode ? '#444' : '#848484')};
+  background: ${({ $isDarkMode }) => ($isDarkMode ? "#444" : "#848484")};
   border-radius: 0.3125rem;
 
   &::-webkit-slider-thumb {
     appearance: none;
     width: 1.25rem;
     height: 1.25rem;
-    background: ${({ $isDarkMode }) => ($isDarkMode ? '#a6a6a6' : '#252525')};
+    background: ${({ $isDarkMode }) => ($isDarkMode ? "#a6a6a6" : "#252525")};
     border-radius: 50%;
     cursor: pointer;
   }

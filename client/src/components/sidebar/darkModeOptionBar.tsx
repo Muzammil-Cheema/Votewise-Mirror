@@ -1,57 +1,67 @@
-import React, { useRef, useEffect } from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
+import type React from "react";
+import { useEffect, useRef } from "react";
+import styled from "styled-components";
+import { useDarkMode } from "../../contexts/darkMode";
 
-import DarkModeOptions from './darkModeOptions';
+import DarkModeOptions from "./darkModeOptions";
 
-const DarkModeBar: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
+const DarkModeBar: React.FC<{ children?: React.ReactNode }> = ({
+	children,
+}) => {
+	const {
+		isDarkMode,
+		isDarkModePannelOpen,
+		addProtectedRef,
+		removeProtectedRef,
+	} = useDarkMode();
+	const colorBlindBarRef = useRef<HTMLDivElement>(null);
 
-    const { isDarkMode,  isDarkModePannelOpen, addProtectedRef, removeProtectedRef } = useDarkMode();
-    const colorBlindBarRef = useRef<HTMLDivElement>(null);
+	useEffect(() => {
+		const ref = colorBlindBarRef as React.RefObject<HTMLElement>;
+		if (ref.current) {
+			addProtectedRef(ref);
+		}
 
-    useEffect(() => {
-        const ref = colorBlindBarRef as React.RefObject<HTMLElement>;
-        if (ref.current) {
-            addProtectedRef(ref);
-        }
+		return () => {
+			if (ref.current) {
+				removeProtectedRef(ref);
+			}
+		};
+	}, [addProtectedRef, removeProtectedRef]);
 
-        return () => {
-            if (ref.current) {
-                removeProtectedRef(ref);
-            }
-        };
-    }, [addProtectedRef, removeProtectedRef]);
+	const handlePanelClick = (event: React.MouseEvent) => {
+		event.stopPropagation();
+	};
 
-    const handlePanelClick = (event: React.MouseEvent) => {
-        event.stopPropagation();
-    };
-
-    return (
-        <StyledColorBlindBar
-            ref={colorBlindBarRef}
-            $isProfileBarOpen={isDarkModePannelOpen}
-            $isDarkMode={isDarkMode}
-            onClick={handlePanelClick}
-        >
-            <LinksContainer $isProfileBarOpen={isDarkModePannelOpen}>
-                <DarkModeOptions/>
-            </LinksContainer>
-        </StyledColorBlindBar>
-    );
+	return (
+		<StyledColorBlindBar
+			ref={colorBlindBarRef}
+			$isProfileBarOpen={isDarkModePannelOpen}
+			$isDarkMode={isDarkMode}
+			onClick={handlePanelClick}
+		>
+			<LinksContainer $isProfileBarOpen={isDarkModePannelOpen}>
+				<DarkModeOptions />
+			</LinksContainer>
+		</StyledColorBlindBar>
+	);
 };
 
 export default DarkModeBar;
 
-const StyledColorBlindBar = styled.div<{ $isProfileBarOpen?: boolean; $isDarkMode?: boolean }>`
+const StyledColorBlindBar = styled.div<{
+	$isProfileBarOpen?: boolean;
+	$isDarkMode?: boolean;
+}>`
   ${({ $isProfileBarOpen, $isDarkMode }) => `
     // padding-right: 1rem;
     // padding-left: 1rem;
-    // height: ${$isProfileBarOpen ? '50%' : '0'};
-    border-bottom-right-radius: ${$isProfileBarOpen ? '15px' : '50%'};
-    border-bottom-left-radius: ${$isProfileBarOpen ? '15px' : '50%'};
-    transform: scaleY(${$isProfileBarOpen ? '1' : '0'});
-    opacity: ${$isProfileBarOpen ? '1' : '0'};
-    background-color: ${$isDarkMode ? 'rgba(33, 33, 33, 0.9)' : 'rgba(255, 255, 255, 0.9)'};
+    // height: ${$isProfileBarOpen ? "50%" : "0"};
+    border-bottom-right-radius: ${$isProfileBarOpen ? "15px" : "50%"};
+    border-bottom-left-radius: ${$isProfileBarOpen ? "15px" : "50%"};
+    transform: scaleY(${$isProfileBarOpen ? "1" : "0"});
+    opacity: ${$isProfileBarOpen ? "1" : "0"};
+    background-color: ${$isDarkMode ? "rgba(33, 33, 33, 0.9)" : "rgba(255, 255, 255, 0.9)"};
   `}
   border-radius: 0.5rem;
   min-width: 8.4rem;
@@ -74,7 +84,7 @@ const StyledColorBlindBar = styled.div<{ $isProfileBarOpen?: boolean; $isDarkMod
 `;
 
 const LinksContainer = styled.div<{ $isProfileBarOpen?: boolean }>`
-  opacity: ${({ $isProfileBarOpen }) => $isProfileBarOpen ? 1 : 0};
+  opacity: ${({ $isProfileBarOpen }) => ($isProfileBarOpen ? 1 : 0)};
   transition: opacity 0.3s ease-in-out;
   display: flex;
   flex-direction: column;

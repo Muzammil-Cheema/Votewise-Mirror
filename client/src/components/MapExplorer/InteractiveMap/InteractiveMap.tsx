@@ -1,8 +1,7 @@
 import * as d3 from "d3";
-import styled from 'styled-components';
-
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import React, { type Dispatch, useEffect, useState } from "react";
+import styled from "styled-components";
 import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
 import statesMetadata from "../../../data/statesMetadata.json";
@@ -143,15 +142,10 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
 							USA
 						</Text>
 					</Country>
-					<State>
-
-					</State>
-					<County>
-
-					</County>
+					<State></State>
+					<County></County>
 				</Status>
 			</Top>
-
 
 			<svg
 				viewBox={`0 0 ${width} ${height}`}
@@ -223,11 +217,11 @@ export default InteractiveMap;
 
 const County = styled.div`
 	
-`
+`;
 
 const State = styled.div`
 	
-`
+`;
 
 const Country = styled.div`
 	display: flex;
@@ -235,20 +229,19 @@ const Country = styled.div`
 	margin-top: 5%;
 
 	padding-right: 1rem;
-`
+`;
 
 const Status = styled.div`
 	display: flex;
 	flex-direction: column;
 	padding-left: 1rem;
-`
+`;
 
 const Top = styled.div`
 	display: flex;
 	flex-direction: row;
 	margin-bottom: 1rem;
-`
-
+`;
 
 const TitleContainer = styled.div`
   display: flex;

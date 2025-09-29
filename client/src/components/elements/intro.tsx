@@ -1,43 +1,43 @@
-import React from "react";
+import type React from "react";
 import styled, { keyframes } from "styled-components";
+import FireDark from "../../../assets/fireDark.png";
+import FireLight from "../../../assets/fireLight.png";
+import StrengthDark from "../../../assets/strengthDark.png";
+import StrengthLight from "../../../assets/strengthLight.png";
+import VoteWiseDark from "../../../assets/voteWiseDark.png";
+import VoteWiseLight from "../../../assets/voteWiseLight.png";
 import { useDarkMode } from "../../contexts/darkMode";
-
-import VoteWiseDark from "../../../assets/voteWiseDark.png"
-import VoteWiseLight from "../../../assets/voteWiseLight.png"
-
-import FireDark from "../../../assets/fireDark.png"
-import FireLight from "../../../assets/fireLight.png"
-
-import StrengthDark from "../../../assets/strengthDark.png"
-import StrengthLight from "../../../assets/strengthLight.png"
 
 import Text from "./text";
 
-
 const Intro: React.FC = () => {
-    const { isDarkMode } = useDarkMode();
-    const isMobile = window.innerWidth <= 768; // or use a hook if needed
+	const { isDarkMode } = useDarkMode();
+	const isMobile = window.innerWidth <= 768; // or use a hook if needed
 
-    return (
-        <Container $isDarkMode={isDarkMode}>
-            <GlassWrapper $isMobile={isMobile}>
-                <Glass src={isDarkMode ? StrengthDark : StrengthLight} className="retro" />
-                <Glass src={isDarkMode ? FireDark : FireLight} className="aviation" />
-                <Glass src={isDarkMode ? VoteWiseDark : VoteWiseLight} className="round" />
+	return (
+		<Container $isDarkMode={isDarkMode}>
+			<GlassWrapper $isMobile={isMobile}>
+				<Glass
+					src={isDarkMode ? StrengthDark : StrengthLight}
+					className="retro"
+				/>
+				<Glass src={isDarkMode ? FireDark : FireLight} className="aviation" />
+				<Glass
+					src={isDarkMode ? VoteWiseDark : VoteWiseLight}
+					className="round"
+				/>
+			</GlassWrapper>
 
-            </GlassWrapper>
-
-            <Logo $isMobile = {isMobile}> 
-                <Text size="2" variant="normal" fontWeight="200">
-                    VoteWise
-                </Text>
-            </Logo>
-        </Container>
-    );
+			<Logo $isMobile={isMobile}>
+				<Text size="2" variant="normal" fontWeight="200">
+					VoteWise
+				</Text>
+			</Logo>
+		</Container>
+	);
 };
 
 export default Intro;
-
 
 const showRetro = keyframes`
   0%, 33%   { opacity: 1; }
@@ -70,7 +70,7 @@ const Container = styled.div<{ $isDarkMode: boolean }>`
 
 const GlassWrapper = styled.div<{ $isMobile: boolean }>`
   position: absolute;
-  width: ${({ $isMobile }) => ($isMobile ? '4.5rem' : '7rem')};
+  width: ${({ $isMobile }) => ($isMobile ? "4.5rem" : "7rem")};
   animation: ${({ $isMobile }) => ($isMobile ? moveLeftMobile : moveLeft)} 1s ease-out forwards;
   animation-delay: 1.8s;
   z-index: 2;
@@ -80,13 +80,12 @@ const GlassWrapper = styled.div<{ $isMobile: boolean }>`
 
 const Logo = styled.div<{ $isMobile: boolean }>`
   position: absolute;
-  width: ${({ $isMobile }) => ($isMobile ? '4.5rem' : '7rem')};
+  width: ${({ $isMobile }) => ($isMobile ? "4.5rem" : "7rem")};
   opacity: 0;
   animation: ${({ $isMobile }) => ($isMobile ? moveRightFadeMobile : moveRightFade)} 1s ease-out forwards;
   animation-delay: 1.8s;
   z-index: 1;
 `;
-
 
 const Glass = styled.img`
   position: absolute;
@@ -99,4 +98,3 @@ const Glass = styled.img`
   &.aviation { animation: ${showAviation} 0.8s linear 0s 2 forwards; }
   &.round    { animation: ${showRound}    0.8s linear 0s 2 forwards; }
 `;
-

@@ -1,50 +1,50 @@
-import React, { useRef, useEffect } from 'react';
-import styled from 'styled-components';
-
-import { useDarkMode } from '../../contexts/darkMode';
-import { useSidebar } from '../../contexts/sidebar';
-
-
-import CloseLight from "../../../assets/closeLight.webp";
+import type React from "react";
+import { useEffect, useRef } from "react";
+import styled from "styled-components";
 import CloseDark from "../../../assets/closeDark.webp";
-import OptionLight from "../../../assets/optionLight.webp"
-import OptionDark from "../../../assets/optionDark.webp"
-
+import CloseLight from "../../../assets/closeLight.webp";
+import OptionDark from "../../../assets/optionDark.webp";
+import OptionLight from "../../../assets/optionLight.webp";
+import { useDarkMode } from "../../contexts/darkMode";
+import { useSidebar } from "../../contexts/sidebar";
 
 const OptionButton: React.FC = () => {
-  const { isDarkMode } = useDarkMode();
-  const { isSidebarOpen, toggleSidebar, addProtectedRef, removeProtectedRef } = useSidebar();
+	const { isDarkMode } = useDarkMode();
+	const { isSidebarOpen, toggleSidebar, addProtectedRef, removeProtectedRef } =
+		useSidebar();
 
-  const optionBtnRef = useRef<HTMLImageElement>(null);
+	const optionBtnRef = useRef<HTMLImageElement>(null);
 
+	useEffect(() => {
+		if (optionBtnRef.current) {
+			addProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
+		}
 
+		return () => {
+			if (optionBtnRef.current) {
+				removeProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
+			}
+		};
+	}, [optionBtnRef, addProtectedRef, removeProtectedRef]);
 
-  useEffect(() => {
-    if (optionBtnRef.current) {
-      addProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
-    }
+	const iconSrc = isSidebarOpen
+		? isDarkMode
+			? CloseDark
+			: CloseLight
+		: isDarkMode
+			? OptionDark
+			: OptionLight;
 
-    return () => {
-      if (optionBtnRef.current) {
-        removeProtectedRef(optionBtnRef as React.RefObject<HTMLElement>);
-      }
-    };
-  }, [optionBtnRef, addProtectedRef, removeProtectedRef]);
+	const altText = isSidebarOpen ? "Close" : "Open";
 
-  const iconSrc = isSidebarOpen
-    ? (isDarkMode ? CloseDark : CloseLight)
-    : (isDarkMode ? OptionDark : OptionLight);
-
-  const altText = isSidebarOpen ? 'Close' : 'Open';
-
-  return (
-    <StyledIcon
-      onClick={toggleSidebar}
-      src={iconSrc}
-      alt={altText}
-      ref={optionBtnRef}
-    />
-  );
+	return (
+		<StyledIcon
+			onClick={toggleSidebar}
+			src={iconSrc}
+			alt={altText}
+			ref={optionBtnRef}
+		/>
+	);
 };
 
 export default OptionButton;
@@ -73,4 +73,3 @@ const StyledIcon = styled.img`
     transform: scale(0.98);
   }
 `;
-

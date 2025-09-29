@@ -1,57 +1,64 @@
-import React, { useRef, useEffect } from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
-import { useColorBlind} from '../../contexts/colorBlind';
-import Options from "./colorOptions"
+import type React from "react";
+import { useEffect, useRef } from "react";
+import styled from "styled-components";
+import { useColorBlind } from "../../contexts/colorBlind";
+import { useDarkMode } from "../../contexts/darkMode";
+import Options from "./colorOptions";
 
-const ColorBlindBar: React.FC<{ children?: React.ReactNode }> = ({ children }) => {
-    const { isColorBlindPannelOpen, addProtectedRef, removeProtectedRef } = useColorBlind();
-    const { isDarkMode } = useDarkMode();
-    const colorBlindBarRef = useRef<HTMLDivElement>(null);
+const ColorBlindBar: React.FC<{ children?: React.ReactNode }> = ({
+	children,
+}) => {
+	const { isColorBlindPannelOpen, addProtectedRef, removeProtectedRef } =
+		useColorBlind();
+	const { isDarkMode } = useDarkMode();
+	const colorBlindBarRef = useRef<HTMLDivElement>(null);
 
-    useEffect(() => {
-        const ref = colorBlindBarRef as React.RefObject<HTMLElement>;
-        if (ref.current) {
-            addProtectedRef(ref);
-        }
+	useEffect(() => {
+		const ref = colorBlindBarRef as React.RefObject<HTMLElement>;
+		if (ref.current) {
+			addProtectedRef(ref);
+		}
 
-        return () => {
-            if (ref.current) {
-                removeProtectedRef(ref);
-            }
-        };
-    }, [addProtectedRef, removeProtectedRef]);
+		return () => {
+			if (ref.current) {
+				removeProtectedRef(ref);
+			}
+		};
+	}, [addProtectedRef, removeProtectedRef]);
 
-    const handlePanelClick = (event: React.MouseEvent) => {
-        event.stopPropagation();
-    };
+	const handlePanelClick = (event: React.MouseEvent) => {
+		event.stopPropagation();
+	};
 
-    return (
-        <StyledColorBlindBar
-            ref={colorBlindBarRef}
-            $isProfileBarOpen={isColorBlindPannelOpen}
-            $isDarkMode={isDarkMode}
-            onClick={handlePanelClick}
-        >
-            <LinksContainer $isProfileBarOpen={isColorBlindPannelOpen}>
-                <Options />
-            </LinksContainer>
-        </StyledColorBlindBar>
-    );
+	return (
+		<StyledColorBlindBar
+			ref={colorBlindBarRef}
+			$isProfileBarOpen={isColorBlindPannelOpen}
+			$isDarkMode={isDarkMode}
+			onClick={handlePanelClick}
+		>
+			<LinksContainer $isProfileBarOpen={isColorBlindPannelOpen}>
+				<Options />
+			</LinksContainer>
+		</StyledColorBlindBar>
+	);
 };
 
 export default ColorBlindBar;
 
-const StyledColorBlindBar = styled.div<{ $isProfileBarOpen?: boolean; $isDarkMode?: boolean }>`
+const StyledColorBlindBar = styled.div<{
+	$isProfileBarOpen?: boolean;
+	$isDarkMode?: boolean;
+}>`
   ${({ $isProfileBarOpen, $isDarkMode }) => `
     // padding-right: 1rem;
     // padding-left: 1rem;
-    // height: ${$isProfileBarOpen ? '50%' : '0'};
-    border-bottom-right-radius: ${$isProfileBarOpen ? '15px' : '50%'};
-    border-bottom-left-radius: ${$isProfileBarOpen ? '15px' : '50%'};
-    transform: scaleY(${$isProfileBarOpen ? '1' : '0'});
-    opacity: ${$isProfileBarOpen ? '1' : '0'};
-    background-color: ${$isDarkMode ? 'rgba(33, 33, 33, 0.9)' : 'rgba(255, 255, 255, 0.9)'};
+    // height: ${$isProfileBarOpen ? "50%" : "0"};
+    border-bottom-right-radius: ${$isProfileBarOpen ? "15px" : "50%"};
+    border-bottom-left-radius: ${$isProfileBarOpen ? "15px" : "50%"};
+    transform: scaleY(${$isProfileBarOpen ? "1" : "0"});
+    opacity: ${$isProfileBarOpen ? "1" : "0"};
+    background-color: ${$isDarkMode ? "rgba(33, 33, 33, 0.9)" : "rgba(255, 255, 255, 0.9)"};
   `}
   border-radius: 0.5rem;
   min-width: 10.5rem;
@@ -74,7 +81,7 @@ const StyledColorBlindBar = styled.div<{ $isProfileBarOpen?: boolean; $isDarkMod
 `;
 
 const LinksContainer = styled.div<{ $isProfileBarOpen?: boolean }>`
-  opacity: ${({ $isProfileBarOpen }) => $isProfileBarOpen ? 1 : 0};
+  opacity: ${({ $isProfileBarOpen }) => ($isProfileBarOpen ? 1 : 0)};
   transition: opacity 0.3s ease-in-out;
   display: flex;
   flex-direction: column;

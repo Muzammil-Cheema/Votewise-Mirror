@@ -1,57 +1,53 @@
-import React from 'react';
-import styled from 'styled-components';
-import { useDarkMode } from '../../contexts/darkMode';
-
+import type React from "react";
+import styled from "styled-components";
+import { useDarkMode } from "../../contexts/darkMode";
+import Text from "../elements/text";
+import ColorOptionBar from "./colorOptionBar";
 import DropDownButton from "./dropDownButton";
-import Text from '../elements/text';
-import ColorOptionBar from './colorOptionBar';
-
-
 
 const ColorBlindnessDropDown: React.FC = () => {
-  const { isDarkMode ,activeColor } = useDarkMode();
+	const { isDarkMode, activeColor } = useDarkMode();
 
+	const getLabel = (): string => {
+		switch (activeColor) {
+			case "protanopia":
+				return "Protanopia";
+			case "deuteranopia":
+				return "Deuteranopia";
+			case "tritanopia":
+				return "Tritanopia";
+			default:
+				return "Default";
+		}
+	};
 
-  const getLabel = (): string => {
-    switch (activeColor) {
-      case 'protanopia':
-        return 'Protanopia';
-      case 'deuteranopia':
-        return 'Deuteranopia';
-      case 'tritanopia':
-        return 'Tritanopia';
-      default:
-        return 'Default';
-    }
-  };
+	const getBoxColor = (): string => {
+		switch (activeColor) {
+			case "protanopia":
+				return "#FF9999"; // reddish-safe
+			case "deuteranopia":
+				return "#66CC99"; // green-safe
+			case "tritanopia":
+				return "#6699FF"; // blue-safe
+			default:
+				return "#999999"; // neutral gray
+		}
+	};
 
-  const getBoxColor = (): string => {
-    switch (activeColor) {
-      case 'protanopia':
-        return '#FF9999'; // reddish-safe
-      case 'deuteranopia':
-        return '#66CC99'; // green-safe
-      case 'tritanopia':
-        return '#6699FF'; // blue-safe
-      default:
-        return '#999999'; // neutral gray
-    }
-  };
-
-  return (
-    <UserProfileContainer>
-      <ColorOptionBar />
-      <ProfilesContainer $isDarkMode={isDarkMode}>
-        <OptionContainer>
-          <Text size="0.8rem" variant="transparent" fontWeight="500">
-            {getLabel()}
-          </Text>
-          <ColorBox color={getBoxColor()} />
-        </OptionContainer>
-        <DropDownButton />
-      </ProfilesContainer>
-    </UserProfileContainer>
-  );
+	return (
+		<UserProfileContainer>
+			<ColorOptionBar />
+			<ProfilesContainer $isDarkMode={isDarkMode}>
+				<OptionContainer>
+					<Text size="0.8rem" variant="transparent" fontWeight="500">
+						{getLabel()}
+					</Text>
+					<ColorBox color={getBoxColor()} />
+				</OptionContainer>
+				<DropDownButton />
+			</ProfilesContainer>
+		</UserProfileContainer>
+	);
 };
 
 export default ColorBlindnessDropDown;
@@ -96,5 +92,5 @@ const ProfilesContainer = styled.div<{ $isDarkMode: boolean }>`
   gap: 0.5rem;
   border-radius: 0.5rem;
   background-color: ${({ $isDarkMode }) =>
-    $isDarkMode ? 'rgba(33, 33, 33, 0.9)' : 'rgba(255, 255, 255, 0.9)'};
+		$isDarkMode ? "rgba(33, 33, 33, 0.9)" : "rgba(255, 255, 255, 0.9)"};
 `;

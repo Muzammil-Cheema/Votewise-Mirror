@@ -1,24 +1,17 @@
-import React, { useRef } from 'react';
-import styled, { keyframes } from 'styled-components';
-import MapExplorer from '../MapExplorer/MapExplorer';
-
-
+import type React from "react";
+import { useRef } from "react";
+import styled, { keyframes } from "styled-components";
+import MapExplorer from "../MapExplorer/MapExplorer";
 
 const HomeBody: React.FC = () => {
-
-
-
-  return (
-
-    <HomepageContainer >
-      {/* <DevelopersNoteZoheb /> */}
-      <MapExplorer/>
-    </HomepageContainer>
-
-  );
+	return (
+		<HomepageContainer>
+			{/* <DevelopersNoteZoheb /> */}
+			<MapExplorer />
+		</HomepageContainer>
+	);
 };
 export default HomeBody;
-
 
 const HomepageContainer = styled.div`
   position: relative;
