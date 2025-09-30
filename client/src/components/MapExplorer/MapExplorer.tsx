@@ -1,5 +1,5 @@
 import { useState } from "react";
-import InteractiveMap from "./InteractiveMap/InteractiveMap";
+import InteractiveMap from "./InteractiveMap";
 import RegionDetails from "./RegionDetails/RegionDetails";
 
 interface MapExplorerProps {

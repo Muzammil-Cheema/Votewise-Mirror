@@ -9,17 +9,13 @@ interface ThemeContextType {
 	setTheme: (theme: ThemeMode) => void;
 }
 
-const ThemeContext = createContext<ThemeContextType | undefined>(
-	undefined,
-);
+const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 interface ThemeProviderProps {
 	children: ReactNode;
 }
 
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({
-	children,
-}) => {
+export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
 	const [theme, setTheme] = useState<ThemeMode>(() => {
 		const saved = localStorage.getItem("theme") as ThemeMode | null;
 		if (saved) return saved;
@@ -56,7 +52,6 @@ export const ThemeProvider: React.FC<ThemeProviderProps> = ({
 
 export const useTheme = (): ThemeContextType => {
 	const context = useContext(ThemeContext);
-	if (!context)
-		throw new Error("useTheme must be used within a ThemeProvider");
+	if (!context) throw new Error("useTheme must be used within a ThemeProvider");
 	return context;
 };

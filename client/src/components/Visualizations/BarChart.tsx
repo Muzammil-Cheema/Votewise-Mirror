@@ -1,9 +1,6 @@
-// UNFINISHED
-
 import * as d3 from "d3";
 import type React from "react";
 import { useEffect, useRef } from "react";
-import "./BarChart.css";
 
 export type BarData = {
 	label: string; // X-axis category
@@ -115,6 +112,7 @@ const BarChart: React.FC<BarChartProps> = ({
 				.attr("y", margin.top / 2)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
+				.attr("fill", "currentColor")
 				.text(title);
 		}
 
@@ -126,6 +124,7 @@ const BarChart: React.FC<BarChartProps> = ({
 				.attr("y", containerHeight - 5)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
+				.attr("fill", "currentColor")
 				.text(xAxisLabel);
 		}
 
@@ -137,6 +136,7 @@ const BarChart: React.FC<BarChartProps> = ({
 				.attr("y", 15)
 				.attr("text-anchor", "middle")
 				.attr("font-weight", "bold")
+				.attr("fill", "currentColor")
 				.text(yAxisLabel);
 		}
 
@@ -146,12 +146,7 @@ const BarChart: React.FC<BarChartProps> = ({
 
 	return (
 		<div ref={containerRef} style={{ width: "100%", ...style }}>
-			<svg
-				className="bar-chart"
-				ref={svgRef}
-				role="img"
-				aria-label="Bar Chart"
-			></svg>
+			<svg ref={svgRef} role="img" aria-label="Bar Chart"></svg>
 		</div>
 	);
 };

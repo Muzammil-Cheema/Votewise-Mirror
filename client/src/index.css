@@ -1,6 +1,7 @@
-@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 
+/** biome-ignore lint/suspicious/noUnknownAtRules: Rule needed for tailwind dark mode. */
 @custom-variant dark (&:where(.dark, .dark *));
 
 * {
@@ -15,11 +16,6 @@ html,
 	padding: 0;
 	width: 100%;
 	font-family: Arial, sans-serif;
-}
-
-button {
-	all: unset;
-	cursor: pointer;
 }
 
 .outlet-container {

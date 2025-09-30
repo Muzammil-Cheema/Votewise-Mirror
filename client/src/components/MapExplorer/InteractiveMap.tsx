@@ -3,8 +3,7 @@ import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import React, { type Dispatch, useEffect, useState } from "react";
 import * as topojson from "topojson-client";
 import type { Topology } from "topojson-specification";
-import statesMetadata from "../../../data/statesMetadata.json";
-import "./InteractiveMap.css";
+import statesMetadata from "../../data/statesMetadata.json";
 
 interface InteractiveMapProps {
 	selectedState: string | null;
@@ -115,9 +114,13 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
 		});
 
 	return (
-		<div className="svg-container">
+		<div className="overflow-hidden h-full flex-1 relative">
 			{selectedState && (
-				<button type="button" onClick={resetZoom}>
+				<button
+					type="button"
+					className="absolute top-4 left-4"
+					onClick={resetZoom}
+				>
 					Back
 				</button>
 			)}
@@ -127,8 +130,10 @@ const InteractiveMap: React.FC<InteractiveMapProps> = ({
 				preserveAspectRatio="xMidYMid meet"
 				role="img"
 				aria-label="Map of the United States"
+				className="block w-full h-full"
 			>
 				<g
+					className="transition-transform duration-500 ease-in-out"
 					transform={`translate(${transform.x},${transform.y}) scale(${transform.k})`}
 				>
 					{states.map((feature) => (

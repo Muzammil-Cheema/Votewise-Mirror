@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
 import Header from "./components/Header/Header";
 import Intro from "./components/Intro/Intro";
-import Release from "./components/Release/Release";
+import Release from "./components/Release";
 
 export default function Layout() {
 	return (
