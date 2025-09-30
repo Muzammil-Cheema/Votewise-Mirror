@@ -10,10 +10,10 @@ interface RegionDetailsProps {
 	selectedCounty: string | null;
 }
 
-const RegionDetails: React.FC<RegionDetailsProps> = ({
+const RegionDetails = ({
 	selectedState,
 	selectedCounty,
-}) => {
+}: RegionDetailsProps) => {
 	const [selectedTab, setSelectedTab] = useState<string>("demographics");
 
 	return (

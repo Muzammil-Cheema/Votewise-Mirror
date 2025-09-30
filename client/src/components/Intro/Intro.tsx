@@ -1,9 +1,8 @@
-import type React from "react";
 import { useEffect, useState } from "react";
 import "./Intro.css";
 import { Flame, HandFist, Scale } from "lucide-react";
 
-const Intro: React.FC = () => {
+const Intro = () => {
 	const isMobile = window.innerWidth <= 768;
 	const [isVisible, setIsVisible] = useState(true);
 

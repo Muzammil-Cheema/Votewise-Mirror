@@ -6,7 +6,7 @@ interface MapExplorerProps {
 	style?: React.CSSProperties;
 }
 
-const MapExplorer: React.FC<MapExplorerProps> = ({ style }) => {
+const MapExplorer = ({ style }: MapExplorerProps) => {
 	const [selectedState, setSelectedState] = useState<string | null>(null);
 	const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
 

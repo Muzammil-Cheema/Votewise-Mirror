@@ -1,4 +1,3 @@
-import type React from "react";
 import type { ReactNode } from "react";
 import { createContext, useContext, useEffect, useState } from "react";
 
@@ -15,7 +14,7 @@ interface ThemeProviderProps {
 	children: ReactNode;
 }
 
-export const ThemeProvider: React.FC<ThemeProviderProps> = ({ children }) => {
+export const ThemeProvider = ({ children }: ThemeProviderProps) => {
 	const [theme, setTheme] = useState<ThemeMode>(() => {
 		const saved = localStorage.getItem("theme") as ThemeMode | null;
 		if (saved) return saved;

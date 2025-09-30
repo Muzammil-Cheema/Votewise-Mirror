@@ -4,11 +4,7 @@ interface TabsProps {
 	setSelectedTabKey: React.Dispatch<React.SetStateAction<string>>;
 }
 
-const Tabs: React.FC<TabsProps> = ({
-	children,
-	selectedTabKey,
-	setSelectedTabKey,
-}) => {
+const Tabs = ({ children, selectedTabKey, setSelectedTabKey }: TabsProps) => {
 	return (
 		<div className="flex items-start">
 			{children?.map((tab) => {

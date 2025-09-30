@@ -12,12 +12,12 @@ interface InteractiveMapProps {
 	setSelectedCounty: Dispatch<React.SetStateAction<string | null>>;
 }
 
-const InteractiveMap: React.FC<InteractiveMapProps> = ({
+const InteractiveMap = ({
 	selectedState,
 	setSelectedState,
 	selectedCounty,
 	setSelectedCounty,
-}) => {
+}: InteractiveMapProps) => {
 	const [states, setStates] = useState<Feature<Geometry, GeoJsonProperties>[]>(
 		[],
 	);

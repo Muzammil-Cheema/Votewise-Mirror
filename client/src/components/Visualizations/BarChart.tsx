@@ -1,5 +1,4 @@
 import * as d3 from "d3";
-import type React from "react";
 import { useEffect, useRef } from "react";
 
 export type BarData = {
@@ -20,7 +19,7 @@ export interface BarChartProps {
 	style?: React.CSSProperties;
 }
 
-const BarChart: React.FC<BarChartProps> = ({
+const BarChart = ({
 	title,
 	xAxisLabel,
 	yAxisLabel,
@@ -30,7 +29,7 @@ const BarChart: React.FC<BarChartProps> = ({
 	height,
 	showSubBars = false,
 	style,
-}) => {
+}: BarChartProps) => {
 	const svgRef = useRef<SVGSVGElement | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
