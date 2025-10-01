@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 
-interface ProvisionalBallotField {
+interface ProvisionalBallotChartField {
 	label: string;
 	description: string | null;
 	value: number;
@@ -13,7 +13,7 @@ const fakeValues = Array.from({ length: 10 }, () =>
 
 // Use case: GUI-3. Provisional ballot bar chart (required)
 const ProvisionalBallotChart = () => {
-	const fields: ProvisionalBallotField[] = [
+	const fields: ProvisionalBallotChartField[] = [
 		{
 			label: "Voter Not on List",
 			description:
@@ -76,7 +76,7 @@ const ProvisionalBallotChart = () => {
 	];
 
 	const [hoveredField, setHoveredField] =
-		useState<ProvisionalBallotField | null>(null);
+		useState<ProvisionalBallotChartField | null>(null);
 
 	return (
 		<div className="card bg-base-200 shadow-sm">
@@ -95,18 +95,21 @@ const ProvisionalBallotChart = () => {
 						responsive: true,
 						maintainAspectRatio: false,
 						onHover: (_event, chartElement) => {
-							setHoveredField(null);
 							if (chartElement.length > 0) {
 								const index = chartElement[0].index;
-								if (index === undefined || !fields[index]?.description) return;
-								setHoveredField(fields[index]);
-							}
+								if (index === undefined || !fields[index]?.description) {
+									setHoveredField(null);
+									return;
+								}
+								if (hoveredField?.label !== fields[index].label)
+									setHoveredField(fields[index]);
+							} else setHoveredField(null);
 						},
 					}}
 				/>
 			</figure>
 			<div className="card-body">
-				<h2 className="card-title">Provisional Ballots Cast</h2>
+				<h2 className="card-title">Provisional Ballots Cast by Type</h2>
 				<p>
 					{!hoveredField ? (
 						"Hover over a quantity to see its description."
