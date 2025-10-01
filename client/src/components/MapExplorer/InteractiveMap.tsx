@@ -72,10 +72,13 @@ const StateGeoJSON = ({
 				fillColor: "transparent",
 				fillOpacity: 0,
 				weight:
-					feature?.properties?.STATE === selectedState?.properties?.STATE
-						? 8
-						: 2,
-				color: "#333",
+					feature?.properties?.STATE === selectedState?.properties?.STATE ||
+					statesMetadata.detailedStates.includes(
+						feature?.properties?.NAME || "",
+					)
+						? 5
+						: 1,
+				color: "#666",
 			})}
 		/>
 	);

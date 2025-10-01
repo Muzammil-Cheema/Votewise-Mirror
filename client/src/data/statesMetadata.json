@@ -1,5 +1,5 @@
 {
-	"blacklist": ["Alaska", "Hawaii"],
+	"blacklist": ["Alaska", "Hawaii", "Puerto Rico"],
 	"detailedStates": ["Massachusetts", "Michigan"],
 	"voterRegistrationState": "Oklahoma",
 	"votingAnalysisRepublican": "Oklahoma",
