@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import {
 	BarElement,
+	BubbleController,
 	CategoryScale,
 	Chart as ChartJS,
 	Legend,
@@ -19,6 +20,7 @@ ChartJS.register(
 	Title,
 	Tooltip,
 	Legend,
+	BubbleController,
 );
 
 const root = document.querySelector("#root");

@@ -1,11 +1,8 @@
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import "./RegionDetails.css";
 import { Undo2 } from "lucide-react";
-import { useMemo, useState } from "react";
 import { Bar } from "react-chartjs-2";
-import Tabs from "../../Tabs";
-import type { TableProps } from "../../Visualizations/Table";
-import Table from "../../Visualizations/Table";
+import { Link } from "react-router";
 
 interface RegionDetailsProps {
 	selectedState: Feature<Geometry, GeoJsonProperties> | null;
@@ -24,27 +21,6 @@ const RegionDetails = ({
 	setSelectedState,
 	setSelectedCounty,
 }: RegionDetailsProps) => {
-	const [selectedTab, setSelectedTab] = useState<string>("demographics");
-
-	const data = useMemo(
-		() => ({
-			labels: ["2018", "2019", "2020"],
-			datasets: [
-				{
-					label: "Dem",
-					data: [50, 60, 55],
-					backgroundColor: "rgba(54, 162, 235, 0.7)",
-				},
-				{
-					label: "Rep",
-					data: [30, 25, 35],
-					backgroundColor: "rgba(255, 99, 132, 0.7)",
-				},
-			],
-		}),
-		[],
-	);
-
 	const exitRegionDetails = () => {
 		setSelectedState(null);
 		setSelectedCounty(null);
@@ -52,7 +28,7 @@ const RegionDetails = ({
 
 	return (
 		<div
-			className={`region-details ${selectedState ? "open" : ""} bg-white dark:bg-gray-800`}
+			className={`region-details ${selectedState ? "open" : ""} bg-white dark:bg-gray-800 flex flex-col gap-4`}
 		>
 			<div className="w-full font-bold flex items-center">
 				<div className="flex-1 text-start">
@@ -64,53 +40,75 @@ const RegionDetails = ({
 				</div>
 				<div className="flex-1 text-end"></div>
 			</div>
-			<Tabs selectedTabKey={selectedTab} setSelectedTabKey={setSelectedTab}>
-				<div key="demographics">Demographics</div>
-				<div key="voter-registration">Voter Registration</div>
-				<div key="election-results">Election Results</div>
-			</Tabs>
-			{selectedTab === "demographics" && (
-				<>
-					<Table {...tableProps} />
-					<Bar data={data} options={{ responsive: true }} />
-				</>
-			)}
+
+			<div className="flex flex-col gap-2">
+				<h3 className="font-bold">Voting History</h3>
+				<Bar
+					style={{ minWidth: "512px" }}
+					data={{
+						labels: ["2016", "2020", "2024"],
+						datasets: [
+							{
+								label: "Dem",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
+								],
+								backgroundColor: "rgba(54, 162, 235, 0.7)",
+							},
+							{
+								label: "Rep",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
+								],
+								backgroundColor: "rgba(255, 99, 132, 0.7)",
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						scales: { y: { beginAtZero: true, max: 100 } },
+					}}
+				/>
+			</div>
+			<div className="flex flex-col gap-2">
+				<h3 className="font-bold">Turnout History</h3>
+				<Bar
+					style={{ minWidth: "512px" }}
+					data={{
+						labels: ["2016", "2020", "2024"],
+						datasets: [
+							{
+								label: "Turnout %",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
+								],
+								backgroundColor: "rgba(150, 150, 150, 0.7)",
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						scales: { y: { beginAtZero: true, max: 100 } },
+					}}
+				/>
+			</div>
+
+			<Link
+				to={`/state/${encodeURIComponent(selectedState?.properties?.NAME)}`}
+				className="mt-auto"
+			>
+				<button type="button" className="w-full">
+					Full {selectedState?.properties?.NAME} Report
+				</button>
+			</Link>
 		</div>
 	);
-};
-
-// Test Data
-
-interface Test {
-	ID: number;
-	"Row 1": number;
-	"Row 2": number;
-	"Row 3": number;
-}
-const testObjects: Test[] = [
-	{
-		ID: 1,
-		"Row 1": 1,
-		"Row 2": 2,
-		"Row 3": 3,
-	},
-	{
-		ID: 2,
-		"Row 1": 4,
-		"Row 2": 5,
-		"Row 3": 6,
-	},
-	{
-		ID: 3,
-		"Row 1": 7,
-		"Row 2": 8,
-		"Row 3": 9,
-	},
-];
-const tableProps: TableProps<Test> = {
-	fields: ["ID", "Row 1", "Row 2", "Row 3"],
-	rowKey: "ID",
-	data: testObjects,
 };
 
 export default RegionDetails;

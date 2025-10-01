@@ -8,6 +8,7 @@ import type L from "leaflet";
 import { useEffect, useState } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { useTheme } from "../../contexts/ThemeContext";
+import statesMetadata from "../../data/statesMetadata.json";
 
 interface InteractiveMapProps {
 	selectedState: Feature<Geometry, GeoJsonProperties> | null;
@@ -111,7 +112,12 @@ const CountyGeoJSON = ({
 			key={selectedState?.properties?.STATE}
 			data={countyData}
 			filter={(feature) => {
-				return feature.properties?.STATE === selectedState?.properties?.STATE;
+				return (
+					feature.properties?.STATE === selectedState?.properties?.STATE &&
+					statesMetadata.detailedStates.includes(
+						selectedState?.properties?.NAME || "",
+					)
+				);
 			}}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
@@ -151,13 +157,19 @@ const InteractiveMap = ({
 		fetch("/geojson/gz_2010_us_500k_states.json")
 			.then((response) => response.json())
 			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
-				setStateData(data);
+				setStateData({
+					...data,
+					features: data.features.filter(
+						(feature) =>
+							!statesMetadata.blacklist.includes(feature.properties?.NAME),
+					),
+				}); // Exclude Puerto Rico
 			})
 			.catch((error) => {
 				console.error("Failed to load states GeoJSON data:", error);
 			});
 
-		fetch("/geojson/gz_2010_500k_counties.json")
+		fetch("/geojson/gz_2010_us_500k_counties.json")
 			.then((response) => response.json())
 			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
 				setCountyData(data);
