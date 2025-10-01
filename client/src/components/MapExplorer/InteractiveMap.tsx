@@ -11,15 +11,17 @@ import { useTheme } from "../../contexts/ThemeContext";
 import statesMetadata from "../../data/statesMetadata.json";
 
 interface InteractiveMapProps {
-	selectedState: Feature<Geometry, GeoJsonProperties> | null;
-	setSelectedState: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
-	selectedCounty: Feature<Geometry, GeoJsonProperties> | null;
-	setSelectedCounty: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
+	selectedState: string | null;
+	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
+	selectedCounty: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
 }
+
+const getStateFeature = (
+	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null,
+	stateName: string,
+) =>
+	stateData?.features.find((feature) => feature.properties?.NAME === stateName);
 
 const StateGeoJSON = ({
 	stateData,
@@ -28,13 +30,9 @@ const StateGeoJSON = ({
 	setSelectedCounty,
 }: {
 	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
-	setSelectedState: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
-	selectedState: Feature<Geometry, GeoJsonProperties> | null;
-	setSelectedCounty: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
+	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
+	selectedState: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
 }) => {
 	const map = useMap();
 
@@ -42,15 +40,27 @@ const StateGeoJSON = ({
 		feature: Feature<Geometry, GeoJsonProperties>,
 		layer: L.Layer,
 	) => {
+		if (feature.properties?.NAME === selectedState) {
+			const geoJsonLayer = layer as L.GeoJSON;
+
+			map.fitBounds(geoJsonLayer.getBounds(), {
+				paddingTopLeft: [50, 50],
+				paddingBottomRight: [50, 50],
+				duration: 0.5,
+				animate: true,
+				easeLinearity: 0.5,
+			});
+		}
+
 		layer.on({
 			click: () => {
 				const stateName = feature.properties?.NAME;
 				if (stateName) {
-					setSelectedCounty(null);
-					setSelectedState(feature);
+					setSelectedCounty?.(null);
+					setSelectedState?.(feature.properties?.NAME ?? null);
 
 					const geoJsonLayer = layer as L.GeoJSON;
-					if (geoJsonLayer.getBounds) {
+					if (geoJsonLayer.getBounds && setSelectedState) {
 						map.fitBounds(geoJsonLayer.getBounds(), {
 							paddingTopLeft: [650, 50],
 							paddingBottomRight: [50, 50],
@@ -72,7 +82,9 @@ const StateGeoJSON = ({
 				fillColor: "transparent",
 				fillOpacity: 0,
 				weight:
-					feature?.properties?.STATE === selectedState?.properties?.STATE ||
+					(selectedState &&
+						feature?.properties?.STATE ===
+							getStateFeature(stateData, selectedState)?.properties?.STATE) ||
 					statesMetadata.detailedStates.includes(
 						feature?.properties?.NAME || "",
 					)
@@ -85,17 +97,17 @@ const StateGeoJSON = ({
 };
 
 const CountyGeoJSON = ({
+	stateData,
 	countyData,
 	selectedState,
 	selectedCounty,
 	setSelectedCounty,
 }: {
+	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
 	countyData: FeatureCollection<Geometry, GeoJsonProperties>;
-	selectedState: Feature<Geometry, GeoJsonProperties> | null;
-	selectedCounty: Feature<Geometry, GeoJsonProperties> | null;
-	setSelectedCounty: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
+	selectedState: string | null;
+	selectedCounty: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
 }) => {
 	const { theme } = useTheme();
 
@@ -105,27 +117,35 @@ const CountyGeoJSON = ({
 	) => {
 		layer.on({
 			click: () => {
-				setSelectedCounty(feature);
+				setSelectedCounty?.(feature.properties?.NAME ?? null);
 			},
 		});
 	};
 
 	return (
 		<GeoJSON
-			key={selectedState?.properties?.STATE}
+			key={selectedState}
 			data={countyData}
 			filter={(feature) => {
 				return (
-					feature.properties?.STATE === selectedState?.properties?.STATE &&
-					statesMetadata.detailedStates.includes(
-						selectedState?.properties?.NAME || "",
-					)
+					!!selectedState &&
+					feature.properties?.STATE ===
+						getStateFeature(stateData, selectedState)?.properties?.STATE &&
+					statesMetadata.detailedStates.includes(selectedState ?? "")
 				);
 			}}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
+				const getCountyFeature = (county: string) =>
+					countyData.features.find(
+						(f) =>
+							f.properties?.NAME === county &&
+							f.properties?.STATE === feature?.properties?.STATE,
+					);
 				const isSelected =
-					feature?.properties?.GEO_ID === selectedCounty?.properties?.GEO_ID;
+					!!selectedCounty &&
+					feature?.properties?.GEO_ID ===
+						getCountyFeature(selectedCounty)?.properties?.GEO_ID;
 				return {
 					fillColor: isSelected
 						? theme === "light"
@@ -209,8 +229,9 @@ const InteractiveMap = ({
 						setSelectedCounty={setSelectedCounty}
 					/>
 				)}
-				{countyData && selectedState && (
+				{countyData && stateData && selectedState && (
 					<CountyGeoJSON
+						stateData={stateData}
 						countyData={countyData}
 						selectedState={selectedState}
 						selectedCounty={selectedCounty}

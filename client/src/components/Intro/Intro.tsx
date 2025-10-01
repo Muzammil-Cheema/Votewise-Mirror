@@ -14,14 +14,14 @@ const Intro = () => {
 		return () => clearTimeout(timer);
 	}, []);
 
-	if (!isVisible) return null;
+	//if (!isVisible) return null;
 
 	return (
 		<div className="intro-container fade-out bg-white text-black dark:bg-gray-800 dark:text-white">
 			<div className={`glass-wrapper ${isMobile ? "mobile" : ""}`}>
-				<HandFist className="glass HandFist" />
-				<Flame className="glass Flame" />
-				<Scale className="glass Scale" />
+				<HandFist className="HandFist shadow-none" />
+				<Flame className="Flame shadow-none" />
+				<Scale className="Scale shadow-none" />
 			</div>
 
 			<div className={`logo ${isMobile ? "mobile" : ""}`}>VoteWise</div>

@@ -1,4 +1,3 @@
-import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import { useState } from "react";
 import InteractiveMap from "./InteractiveMap";
 import RegionDetails from "./RegionDetails/RegionDetails";
@@ -8,14 +7,8 @@ interface MapExplorerProps {
 }
 
 const MapExplorer = ({ style }: MapExplorerProps) => {
-	const [selectedState, setSelectedState] = useState<Feature<
-		Geometry,
-		GeoJsonProperties
-	> | null>(null);
-	const [selectedCounty, setSelectedCounty] = useState<Feature<
-		Geometry,
-		GeoJsonProperties
-	> | null>(null);
+	const [selectedState, setSelectedState] = useState<string | null>(null);
+	const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
 
 	return (
 		<div className="relative" style={style}>

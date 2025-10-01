@@ -120,21 +120,21 @@
 	animation-delay: 1.8s;
 }
 
-.intro-container .glass {
+.intro-container .glass-wrapper > * {
 	position: absolute;
 	width: 4rem;
 	height: auto;
 	opacity: 0;
 }
 
-.intro-container .glass.HandFist {
+.intro-container .HandFist {
 	animation: showRetro 0.8s linear 0s 2 forwards;
 }
 
-.intro-container .glass.Flame {
+.intro-container .Flame {
 	animation: showAviation 0.8s linear 0s 2 forwards;
 }
 
-.intro-container .glass.Scale {
+.intro-container .Scale {
 	animation: showRound 0.8s linear 0s 2 forwards;
 }

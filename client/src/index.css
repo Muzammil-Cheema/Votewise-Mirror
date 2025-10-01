@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
 @import "leaflet/dist/leaflet.css";
-@reference "tailwindcss";
+@plugin "daisyui";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -24,8 +24,4 @@ html,
 	margin-top: 56px;
 	height: calc(100vh - 56px);
 	overflow: hidden;
-}
-
-button {
-	@apply p-2 bg-blue-500 text-white rounded cursor-pointer hover:bg-blue-400 transition;
 }

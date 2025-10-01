@@ -5,7 +5,7 @@ import { Scale } from "lucide-react";
 import { Link } from "react-router";
 
 const Header = () => (
-	<div className="Header">
+	<div className="Header bg-white dark:bg-gray-800">
 		<div className="logo">
 			<Link to="/">
 				<Scale />

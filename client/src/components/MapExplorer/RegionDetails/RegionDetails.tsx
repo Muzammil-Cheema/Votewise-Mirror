@@ -1,18 +1,13 @@
-import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import "./RegionDetails.css";
 import { Undo2 } from "lucide-react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router";
 
 interface RegionDetailsProps {
-	selectedState: Feature<Geometry, GeoJsonProperties> | null;
-	selectedCounty: Feature<Geometry, GeoJsonProperties> | null;
-	setSelectedState: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
-	setSelectedCounty: React.Dispatch<
-		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
-	>;
+	selectedState: string | null;
+	selectedCounty: string | null;
+	setSelectedState: React.Dispatch<React.SetStateAction<string | null>>;
+	setSelectedCounty: React.Dispatch<React.SetStateAction<string | null>>;
 }
 
 const RegionDetails = ({
@@ -35,8 +30,8 @@ const RegionDetails = ({
 					<Undo2 className="cursor-pointer" onClick={exitRegionDetails} />
 				</div>
 				<div className="flex-1 text-center whitespace-nowrap">
-					{selectedCounty ? `${selectedCounty.properties?.NAME} County, ` : ""}
-					{selectedState?.properties?.NAME}
+					{selectedCounty ? `${selectedCounty} County, ` : ""}
+					{selectedState}
 				</div>
 				<div className="flex-1 text-end"></div>
 			</div>
@@ -99,14 +94,16 @@ const RegionDetails = ({
 				/>
 			</div>
 
-			<Link
-				to={`/state/${encodeURIComponent(selectedState?.properties?.NAME)}`}
-				className="mt-auto"
-			>
-				<button type="button" className="w-full">
-					Full {selectedState?.properties?.NAME} Report
-				</button>
-			</Link>
+			{selectedState && (
+				<Link
+					to={`/state/${encodeURIComponent(selectedState)}`}
+					className="mt-auto"
+				>
+					<button type="button" className="btn btn-primary w-full">
+						Full {selectedState} Report
+					</button>
+				</Link>
+			)}
 		</div>
 	);
 };
