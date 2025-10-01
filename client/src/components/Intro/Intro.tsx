@@ -14,7 +14,7 @@ const Intro = () => {
 		return () => clearTimeout(timer);
 	}, []);
 
-	//if (!isVisible) return null;
+	if (!isVisible) return null;
 
 	return (
 		<div className="intro-container fade-out bg-white text-black dark:bg-gray-800 dark:text-white">
