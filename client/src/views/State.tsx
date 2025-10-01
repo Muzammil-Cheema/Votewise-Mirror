@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { useParams } from "react-router";
+import InteractiveMap from "../components/MapExplorer/InteractiveMap";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 
@@ -46,9 +47,12 @@ const StateView = () => {
 					<>
 						<ProvisionalBallotChart />
 						<ProvisionalBallotTable />
+						<InteractiveMap
+							selectedCounty={null}
+							selectedState={selectedState}
+						/>
 					</>
 				)}
-				{/* <InteractiveMap selectedCounty={null} selectedState={selectedState} /> */}
 			</div>
 		</div>
 	);

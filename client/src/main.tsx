@@ -11,7 +11,10 @@ import {
 	Title,
 	Tooltip,
 } from "chart.js";
-import App from "./App";
+import { RouterProvider } from "react-router-dom";
+import { GeoJSONProvider } from "./contexts/GeoJSONContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import { router } from "./routes";
 
 ChartJS.register(
 	CategoryScale,
@@ -27,7 +30,11 @@ const root = document.querySelector("#root");
 if (root) {
 	createRoot(root).render(
 		<StrictMode>
-			<App />
+			<GeoJSONProvider>
+				<ThemeProvider>
+					<RouterProvider router={router} />
+				</ThemeProvider>
+			</GeoJSONProvider>
 		</StrictMode>,
 	);
 }
