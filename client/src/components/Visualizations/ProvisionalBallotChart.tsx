@@ -1,0 +1,125 @@
+import { useState } from "react";
+import { Bar } from "react-chartjs-2";
+
+interface ProvisionalBallotField {
+	label: string;
+	description: string | null;
+	value: number;
+}
+
+const fakeValues = Array.from({ length: 10 }, () =>
+	Math.floor(Math.random() * 1000),
+);
+
+// Use case: GUI-3. Provisional ballot bar chart (required)
+const ProvisionalBallotChart = () => {
+	const fields: ProvisionalBallotField[] = [
+		{
+			label: "Voter Not on List",
+			description:
+				"Total number of provisional ballots that were cast because a voter did not appear on the list of eligible voters in the general election.",
+			value: fakeValues[0],
+		},
+		{
+			label: "Voter Lacked ID",
+			description:
+				"Total number of provisional ballots that were cast because a voter did not have proper identification (as defined by state law) in the general election.",
+			value: fakeValues[1],
+		},
+		{
+			label: "Election Official Challenged Eligibility",
+			description:
+				"Total number of provisional ballots that were cast because an election official asserted that the voter was not eligible to vote in the general election.",
+			value: fakeValues[2],
+		},
+		{
+			label: "Another Person Challenged Eligibility",
+			description:
+				"Total number of provisional ballots that were cast because another person (not an election official) challenged the voter's qualifications and poll workers were not able to resolve the challenge in the general election.",
+			value: fakeValues[3],
+		},
+		{
+			label: "Voter Not Resident",
+			description:
+				"Total number of provisional ballots that were cast because a voter was not a resident of the precinct in which they were attempting to vote in person in the general election.",
+			value: fakeValues[4],
+		},
+		{
+			label: "Voter Registration Not Updated",
+			description:
+				"Total number of provisional ballots that were cast because a voter's registration was not updated with their current name or address in the general election.",
+			value: fakeValues[5],
+		},
+		{
+			label: "Voter Did Not Surrender Mail Ballot",
+			description:
+				"Total number of provisional ballots that were cast because a voter was issued a mail ballot but did not surrender the ballot to poll workers when they came to vote in person in the general election.",
+			value: fakeValues[6],
+		},
+		{
+			label: "Judge Extended Voting Hours",
+			description:
+				"Total number of provisional ballots that were cast because a federal or state judge extended the polling place hours for the election in the general election.",
+			value: fakeValues[7],
+		},
+		{
+			label: "Voter Used SDR",
+			description:
+				"Total number of provisional ballots that were cast because a voter used same-day registration (SDR) to register and vote in the general election.",
+			value: fakeValues[8],
+		},
+		{
+			label: "Other",
+			description: null,
+			value: fakeValues[9],
+		},
+	];
+
+	const [hoveredField, setHoveredField] =
+		useState<ProvisionalBallotField | null>(null);
+
+	return (
+		<div className="card bg-base-200 shadow-sm">
+			<figure className="min-h-80 p-4 pb-0">
+				<Bar
+					data={{
+						labels: fields.map((field) => field.label),
+						datasets: [
+							{
+								label: "Provisional Ballots",
+								data: fields.map((field) => field.value),
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						onHover: (_event, chartElement) => {
+							setHoveredField(null);
+							if (chartElement.length > 0) {
+								const index = chartElement[0].index;
+								if (index === undefined || !fields[index]?.description) return;
+								setHoveredField(fields[index]);
+							}
+						},
+					}}
+				/>
+			</figure>
+			<div className="card-body">
+				<h2 className="card-title">Provisional Ballots Cast</h2>
+				<p>
+					{!hoveredField ? (
+						"Hover over a quantity to see its description."
+					) : (
+						<>
+							<span className="font-bold">{hoveredField.label}</span>:{" "}
+							{hoveredField.description}
+						</>
+					)}
+				</p>
+			</div>
+		</div>
+	);
+};
+
+export default ProvisionalBallotChart;
