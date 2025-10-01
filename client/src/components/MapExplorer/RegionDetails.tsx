@@ -1,4 +1,3 @@
-import "./RegionDetails.css";
 import { Undo2 } from "lucide-react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router";
@@ -23,7 +22,7 @@ const RegionDetails = ({
 
 	return (
 		<div
-			className={`region-details ${selectedState ? "open" : ""} flex flex-col gap-4 bg-base-100`}
+			className={`${selectedState ? "" : "-translate-x-full"} transition-transform duration-500 ease-in-out absolute top-0 left-0 w-auto h-full z-[450] p-4 bg-base-300 flex flex-col gap-4`}
 		>
 			<div className="w-full font-bold flex items-center">
 				<div className="flex-1 text-start">

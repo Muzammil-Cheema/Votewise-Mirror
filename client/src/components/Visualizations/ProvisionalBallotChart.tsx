@@ -88,6 +88,7 @@ const ProvisionalBallotChart = () => {
 							{
 								label: "Provisional Ballots",
 								data: fields.map((field) => field.value),
+								backgroundColor: "rgba(150, 150, 150, 0.7)",
 							},
 						],
 					}}
