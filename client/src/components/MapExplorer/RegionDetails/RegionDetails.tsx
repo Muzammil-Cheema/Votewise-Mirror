@@ -1,11 +1,11 @@
 import type { Feature, GeoJsonProperties, Geometry } from "geojson";
 import "./RegionDetails.css";
-import { useState } from "react";
+import { Undo2 } from "lucide-react";
+import { useMemo, useState } from "react";
+import { Bar } from "react-chartjs-2";
 import Tabs from "../../Tabs";
-import BarChart from "../../Visualizations/BarChart";
 import type { TableProps } from "../../Visualizations/Table";
 import Table from "../../Visualizations/Table";
-import { Undo2 } from "lucide-react";
 
 interface RegionDetailsProps {
 	selectedState: Feature<Geometry, GeoJsonProperties> | null;
@@ -25,6 +25,25 @@ const RegionDetails = ({
 	setSelectedCounty,
 }: RegionDetailsProps) => {
 	const [selectedTab, setSelectedTab] = useState<string>("demographics");
+
+	const data = useMemo(
+		() => ({
+			labels: ["2018", "2019", "2020"],
+			datasets: [
+				{
+					label: "Dem",
+					data: [50, 60, 55],
+					backgroundColor: "rgba(54, 162, 235, 0.7)",
+				},
+				{
+					label: "Rep",
+					data: [30, 25, 35],
+					backgroundColor: "rgba(255, 99, 132, 0.7)",
+				},
+			],
+		}),
+		[],
+	);
 
 	const exitRegionDetails = () => {
 		setSelectedState(null);
@@ -53,13 +72,7 @@ const RegionDetails = ({
 			{selectedTab === "demographics" && (
 				<>
 					<Table {...tableProps} />
-					<BarChart
-						title="Voter Registration by Party"
-						xAxisLabel="Year"
-						yAxisLabel="Number of Voters"
-						data={data}
-						showSubBars={true}
-					/>
+					<Bar data={data} options={{ responsive: true }} />
 				</>
 			)}
 		</div>
@@ -99,11 +112,5 @@ const tableProps: TableProps<Test> = {
 	rowKey: "ID",
 	data: testObjects,
 };
-
-const data = [
-	{ label: "2018", values: [50, 30], subLabels: ["Dem", "Rep"] },
-	{ label: "2019", values: [60, 25], subLabels: ["Dem", "Rep"] },
-	{ label: "2020", values: [55, 35], subLabels: ["Dem", "Rep"] },
-];
 
 export default RegionDetails;

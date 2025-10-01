@@ -115,9 +115,14 @@ const CountyGeoJSON = ({
 			}}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
-				const isSelected = feature?.properties?.GEO_ID === selectedCounty?.properties?.GEO_ID;
+				const isSelected =
+					feature?.properties?.GEO_ID === selectedCounty?.properties?.GEO_ID;
 				return {
-					fillColor: isSelected ? (theme === "light" ? "#000000" : "#ffffff") : "transparent",
+					fillColor: isSelected
+						? theme === "light"
+							? "#000000"
+							: "#ffffff"
+						: "transparent",
 					fillOpacity: isSelected ? 0.3 : 0,
 					weight: 1,
 					color: "#666",
@@ -143,7 +148,7 @@ const InteractiveMap = ({
 	> | null>(null);
 
 	useEffect(() => {
-		fetch("/gz_2010_us_040_00_500k.json")
+		fetch("/geojson/gz_2010_us_500k_states.json")
 			.then((response) => response.json())
 			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
 				setStateData(data);
@@ -152,7 +157,7 @@ const InteractiveMap = ({
 				console.error("Failed to load states GeoJSON data:", error);
 			});
 
-		fetch("/gz_2010_us_050_00_500k.json")
+		fetch("/geojson/gz_2010_500k_counties.json")
 			.then((response) => response.json())
 			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
 				setCountyData(data);
