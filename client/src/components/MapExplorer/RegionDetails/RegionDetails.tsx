@@ -23,7 +23,7 @@ const RegionDetails = ({
 
 	return (
 		<div
-			className={`region-details ${selectedState ? "open" : ""} bg-white dark:bg-gray-800 flex flex-col gap-4`}
+			className={`region-details ${selectedState ? "open" : ""} flex flex-col gap-4 bg-base-100`}
 		>
 			<div className="w-full font-bold flex items-center">
 				<div className="flex-1 text-start">

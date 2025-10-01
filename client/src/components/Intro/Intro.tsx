@@ -17,7 +17,7 @@ const Intro = () => {
 	if (!isVisible) return null;
 
 	return (
-		<div className="intro-container fade-out bg-white text-black dark:bg-gray-800 dark:text-white">
+		<div className="intro-container fade-out bg-base-100">
 			<div className={`glass-wrapper ${isMobile ? "mobile" : ""}`}>
 				<HandFist className="HandFist shadow-none" />
 				<Flame className="Flame shadow-none" />
