@@ -1,28 +1,17 @@
-.region-details-container {
-	overflow: hidden;
-	width: 0;
-	transition: width 500ms ease;
-
-	flex-shrink: 0;
-}
-.region-details-container.open {
-	width: 600px; /* Adjust to your desired width */
-}
-
 .region-details {
+	transition: 500ms ease-in-out;
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: auto;
 	height: 100%;
-	width: 600px; /* Match the open width */
 
+	z-index: 450;
 	padding: 1rem;
+
 	transform: translateX(-100%);
-	transition: transform 500ms ease;
 }
 
-.region-details-container.open .region-details {
+.region-details.open {
 	transform: translateX(0);
-}
-
-.region-details > * {
-	width: 100%;
-	box-sizing: border-box;
 }

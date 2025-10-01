@@ -1,16 +1,131 @@
-import * as d3 from "d3";
-import type { Feature, GeoJsonProperties, Geometry } from "geojson";
-import React, { type Dispatch, useEffect, useState } from "react";
-import * as topojson from "topojson-client";
-import type { Topology } from "topojson-specification";
-import statesMetadata from "../../data/statesMetadata.json";
+import type {
+	Feature,
+	FeatureCollection,
+	GeoJsonProperties,
+	Geometry,
+} from "geojson";
+import type L from "leaflet";
+import { useEffect, useState } from "react";
+import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
+import { useTheme } from "../../contexts/ThemeContext";
 
 interface InteractiveMapProps {
-	selectedState: string | null;
-	setSelectedState: Dispatch<React.SetStateAction<string | null>>;
-	selectedCounty: string | null;
-	setSelectedCounty: Dispatch<React.SetStateAction<string | null>>;
+	selectedState: Feature<Geometry, GeoJsonProperties> | null;
+	setSelectedState: React.Dispatch<
+		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
+	>;
+	selectedCounty: Feature<Geometry, GeoJsonProperties> | null;
+	setSelectedCounty: React.Dispatch<
+		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
+	>;
 }
+
+const StateGeoJSON = ({
+	stateData,
+	setSelectedState,
+	selectedState,
+	setSelectedCounty,
+}: {
+	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
+	setSelectedState: React.Dispatch<
+		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
+	>;
+	selectedState: Feature<Geometry, GeoJsonProperties> | null;
+	setSelectedCounty: React.Dispatch<
+		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
+	>;
+}) => {
+	const map = useMap();
+
+	const onEachFeature = (
+		feature: Feature<Geometry, GeoJsonProperties>,
+		layer: L.Layer,
+	) => {
+		layer.on({
+			click: () => {
+				const stateName = feature.properties?.NAME;
+				if (stateName) {
+					setSelectedCounty(null);
+					setSelectedState(feature);
+
+					const geoJsonLayer = layer as L.GeoJSON;
+					if (geoJsonLayer.getBounds) {
+						map.fitBounds(geoJsonLayer.getBounds(), {
+							paddingTopLeft: [650, 50],
+							paddingBottomRight: [50, 50],
+							duration: 0.5,
+							animate: true,
+							easeLinearity: 0.5,
+						});
+					}
+				}
+			},
+		});
+	};
+
+	return (
+		<GeoJSON
+			data={stateData}
+			onEachFeature={onEachFeature}
+			style={(feature) => ({
+				fillColor: "transparent",
+				fillOpacity: 0,
+				weight:
+					feature?.properties?.STATE === selectedState?.properties?.STATE
+						? 8
+						: 2,
+				color: "#333",
+			})}
+		/>
+	);
+};
+
+const CountyGeoJSON = ({
+	countyData,
+	selectedState,
+	selectedCounty,
+	setSelectedCounty,
+}: {
+	countyData: FeatureCollection<Geometry, GeoJsonProperties>;
+	selectedState: Feature<Geometry, GeoJsonProperties> | null;
+	selectedCounty: Feature<Geometry, GeoJsonProperties> | null;
+	setSelectedCounty: React.Dispatch<
+		React.SetStateAction<Feature<Geometry, GeoJsonProperties> | null>
+	>;
+}) => {
+	const { theme } = useTheme();
+
+	const onEachFeature = (
+		feature: Feature<Geometry, GeoJsonProperties>,
+		layer: L.Layer,
+	) => {
+		layer.on({
+			click: () => {
+				setSelectedCounty(feature);
+			},
+		});
+	};
+
+	return (
+		<GeoJSON
+			key={selectedState?.properties?.STATE}
+			data={countyData}
+			filter={(feature) => {
+				return feature.properties?.STATE === selectedState?.properties?.STATE;
+			}}
+			onEachFeature={onEachFeature}
+			style={(feature) => {
+				const isSelected = feature?.properties?.GEO_ID === selectedCounty?.properties?.GEO_ID;
+				return {
+					fillColor: isSelected ? (theme === "light" ? "#000000" : "#ffffff") : "transparent",
+					fillOpacity: isSelected ? 0.3 : 0,
+					weight: 1,
+					color: "#666",
+				};
+			}}
+		/>
+	);
+};
 
 const InteractiveMap = ({
 	selectedState,
@@ -18,177 +133,71 @@ const InteractiveMap = ({
 	selectedCounty,
 	setSelectedCounty,
 }: InteractiveMapProps) => {
-	const [states, setStates] = useState<Feature<Geometry, GeoJsonProperties>[]>(
-		[],
-	);
-	const [counties, setCounties] = useState<
-		Feature<Geometry, GeoJsonProperties>[]
-	>([]);
-
-	const [transform, setTransform] = useState({ x: 0, y: 0, k: 1 });
+	const [stateData, setStateData] = useState<FeatureCollection<
+		Geometry,
+		GeoJsonProperties
+	> | null>(null);
+	const [countyData, setCountyData] = useState<FeatureCollection<
+		Geometry,
+		GeoJsonProperties
+	> | null>(null);
 
 	useEffect(() => {
-		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json").then(
-			(rawData: unknown) => {
-				if (!rawData) {
-					console.error("Failed to load state map data.");
-					return;
-				}
-				const data = rawData as Topology;
-				const stateData = topojson.feature(data, data.objects.states);
+		fetch("/gz_2010_us_040_00_500k.json")
+			.then((response) => response.json())
+			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
+				setStateData(data);
+			})
+			.catch((error) => {
+				console.error("Failed to load states GeoJSON data:", error);
+			});
 
-				if (stateData.type !== "FeatureCollection") {
-					console.error("Invalid state data format.");
-					return;
-				}
-				setStates(
-					stateData.features.filter(
-						(f) =>
-							f.properties?.name &&
-							!statesMetadata.blacklist.includes(f.properties.name),
-					),
-				);
-			},
-		);
-
-		d3.json("https://cdn.jsdelivr.net/npm/us-atlas@3/counties-10m.json").then(
-			(rawData: unknown) => {
-				if (!rawData) {
-					console.error("Failed to load county map data.");
-					return;
-				}
-				const data = rawData as Topology;
-				const countyData = topojson.feature(data, data.objects.counties);
-
-				if (countyData.type !== "FeatureCollection") {
-					console.error("Invalid county data format.");
-					return;
-				}
-				setCounties(countyData.features);
-			},
-		);
+		fetch("/gz_2010_us_050_00_500k.json")
+			.then((response) => response.json())
+			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) => {
+				setCountyData(data);
+			})
+			.catch((error) => {
+				console.error("Failed to load counties GeoJSON data:", error);
+			});
 	}, []);
 
-	const width = 1000;
-	const height = 700;
-
-	const projection = d3
-		.geoAlbersUsa()
-		.scale(1300)
-		.translate([width / 2, height / 2]);
-	const path = d3.geoPath().projection(projection);
-
-	const getStateAbbreviation = (name: string) =>
-		(statesMetadata.abbreviations as Record<string, string>)[name] || name;
-
-	const zoomToFeature = (feature: Feature<Geometry, GeoJsonProperties>) => {
-		const bounds = path.bounds(feature);
-		const [[x0, y0], [x1, y1]] = bounds;
-
-		const dx = x1 - x0;
-		const dy = y1 - y0;
-		const x = (x0 + x1) / 2;
-		const y = (y0 + y1) / 2;
-		const scale = Math.min(8, 0.9 / Math.max(dx / width, dy / height));
-		const translate = [width / 2 - scale * x, height / 2 - scale * y];
-
-		setTransform({ x: translate[0], y: translate[1], k: scale });
-	};
-
-	const resetZoom = () => {
-		setTransform({ x: 0, y: 0, k: 1 });
-		setSelectedState(null);
-		setSelectedCounty(null);
-	};
-
-	const getCountiesForState = (state: string | number) =>
-		counties.filter((county) => {
-			// Counties have a state FIPS code in their ID (first 2 digits)
-			const countyId = county.id?.toString();
-			const stateIdStr = states
-				.find((s) => s.properties?.name === state)
-				?.id?.toString();
-			return stateIdStr
-				? countyId?.startsWith(stateIdStr.padStart(2, "0"))
-				: false;
-		});
+	const { theme } = useTheme();
 
 	return (
 		<div className="overflow-hidden h-full flex-1 relative">
-			{selectedState && (
-				<button
-					type="button"
-					className="absolute top-4 left-4"
-					onClick={resetZoom}
-				>
-					Back
-				</button>
-			)}
-
-			<svg
-				viewBox={`0 0 ${width} ${height}`}
-				preserveAspectRatio="xMidYMid meet"
-				role="img"
-				aria-label="Map of the United States"
-				className="block w-full h-full"
+			<MapContainer
+				center={[39.8283, -98.5795]}
+				zoom={4}
+				style={{ height: "100%", width: "100%" }}
+				zoomControl={false}
+				attributionControl={false}
 			>
-				<g
-					className="transition-transform duration-500 ease-in-out"
-					transform={`translate(${transform.x},${transform.y}) scale(${transform.k})`}
-				>
-					{states.map((feature) => (
-						<React.Fragment key={feature.id}>
-							{/** biome-ignore lint/a11y/noStaticElementInteractions: SVGs must be interactable. */}
-							<path
-								d={path(feature) || ""}
-								fill="#ccc"
-								stroke="#333"
-								onClick={() => {
-									zoomToFeature(feature);
-									setSelectedCounty(null);
-									setSelectedState(feature.properties?.name ?? null);
-								}}
-							/>
-							{selectedState !== feature.properties?.name &&
-								(() => {
-									const [x, y] = path.centroid(feature); // centroid of the polygon
-									return (
-										<text
-											x={x}
-											y={y}
-											textAnchor="middle"
-											alignmentBaseline="central"
-											fontSize="10"
-											fill="black"
-											pointerEvents="none" // don't block clicks on the state
-										>
-											{getStateAbbreviation(feature.properties?.name)}
-										</text>
-									);
-								})()}
-						</React.Fragment>
-					))}
-
-					{selectedState &&
-						getCountiesForState(selectedState).map((county) => (
-							// biome-ignore lint/a11y/noStaticElementInteractions: SVGs must be interactable.
-							<path
-								key={county.id}
-								d={path(county) || ""}
-								fill={
-									selectedCounty === county.properties?.name
-										? "#ff8b94"
-										: "#eee"
-								}
-								stroke="#666"
-								strokeWidth="0.5"
-								onClick={() => {
-									setSelectedCounty(county.properties?.name ?? null);
-								}}
-							/>
-						))}
-				</g>
-			</svg>
+				<TileLayer
+					url={
+						theme === "light"
+							? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+							: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+					}
+					attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+				/>
+				{stateData && (
+					<StateGeoJSON
+						stateData={stateData}
+						setSelectedState={setSelectedState}
+						selectedState={selectedState}
+						setSelectedCounty={setSelectedCounty}
+					/>
+				)}
+				{countyData && selectedState && (
+					<CountyGeoJSON
+						countyData={countyData}
+						selectedState={selectedState}
+						selectedCounty={selectedCounty}
+						setSelectedCounty={setSelectedCounty}
+					/>
+				)}
+			</MapContainer>
 		</div>
 	);
 };

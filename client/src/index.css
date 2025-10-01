@@ -1,5 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
 @import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
 
 /** biome-ignore lint/suspicious/noUnknownAtRules: Rule needed for tailwind dark mode. */
 @custom-variant dark (&:where(.dark, .dark *));
