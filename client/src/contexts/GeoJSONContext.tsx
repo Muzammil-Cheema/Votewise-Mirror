@@ -5,6 +5,10 @@ import statesMetadata from "../data/statesMetadata.json";
 interface GeoJSONContextType {
 	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null;
 	countyData: FeatureCollection<Geometry, GeoJsonProperties> | null;
+	getStateFIPSCode: (state: string) => string | null;
+	getCountiesInState: (
+		state: string,
+	) => FeatureCollection<Geometry, GeoJsonProperties> | null;
 }
 
 const GeoJSONContext = createContext<GeoJSONContextType | undefined>(undefined);
@@ -43,8 +47,28 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 			.catch((error) => console.error("Error fetching county data:", error));
 	}, []);
 
+	const getStateFIPSCode = (state: string) => {
+		const stateInfo = stateData?.features.find(
+			(s) => s.properties?.NAME === state,
+		);
+		return stateInfo?.properties?.STATE ?? null;
+	};
+
+	const getCountiesInState = (
+		state: string,
+	): FeatureCollection<Geometry, GeoJsonProperties> | null => {
+		const fips = getStateFIPSCode(state);
+		if (!fips || !countyData) return null;
+		return {
+			...countyData,
+			features: countyData.features.filter((c) => c.properties?.STATE === fips),
+		};
+	};
+
 	return (
-		<GeoJSONContext.Provider value={{ stateData, countyData }}>
+		<GeoJSONContext.Provider
+			value={{ stateData, countyData, getStateFIPSCode, getCountiesInState }}
+		>
 			{children}
 		</GeoJSONContext.Provider>
 	);

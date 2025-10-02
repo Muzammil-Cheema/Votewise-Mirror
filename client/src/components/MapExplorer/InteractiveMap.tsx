@@ -10,13 +10,6 @@ import { useGeoJSON } from "../../contexts/GeoJSONContext";
 import { useTheme } from "../../contexts/ThemeContext";
 import statesMetadata from "../../data/statesMetadata.json";
 
-interface InteractiveMapProps {
-	selectedState: string | null;
-	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
-	selectedCounty: string | null;
-	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
-}
-
 const getStateFeature = (
 	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null,
 	stateName: string,
@@ -28,11 +21,15 @@ const StateGeoJSON = ({
 	setSelectedState,
 	selectedState,
 	setSelectedCounty,
+	stateChoroplethData,
+	stateChoroplethColorScale,
 }: {
 	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
 	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
 	selectedState: string | null;
 	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	stateChoroplethData?: Record<string, number>;
+	stateChoroplethColorScale?: (value: number) => string;
 }) => {
 	const map = useMap();
 
@@ -79,8 +76,14 @@ const StateGeoJSON = ({
 			data={stateData}
 			onEachFeature={onEachFeature}
 			style={(feature) => ({
-				fillColor: "transparent",
-				fillOpacity: 0,
+				fillColor:
+					stateChoroplethColorScale?.(
+						feature?.properties?.GEO_ID
+							? (stateChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+							: 0,
+					) ?? "transparent",
+				fillOpacity:
+					feature?.properties.GEO_ID in (stateChoroplethData ?? {}) ? 0.5 : 0,
 				weight:
 					(selectedState &&
 						feature?.properties?.STATE ===
@@ -100,16 +103,19 @@ const CountyGeoJSON = ({
 	stateData,
 	countyData,
 	selectedState,
-	selectedCounty,
 	setSelectedCounty,
+	countyChoroplethData,
+	countyChoroplethColorScale,
 }: {
 	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
 	countyData: FeatureCollection<Geometry, GeoJsonProperties>;
 	selectedState: string | null;
 	selectedCounty: string | null;
 	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	countyChoroplethData?: Record<string, number>;
+	countyChoroplethColorScale?: (value: number) => string;
 }) => {
-	const { theme } = useTheme();
+	// const { theme } = useTheme();
 
 	const onEachFeature = (
 		feature: Feature<Geometry, GeoJsonProperties>,
@@ -136,23 +142,26 @@ const CountyGeoJSON = ({
 			}}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
-				const getCountyFeature = (county: string) =>
-					countyData.features.find(
-						(f) =>
-							f.properties?.NAME === county &&
-							f.properties?.STATE === feature?.properties?.STATE,
-					);
-				const isSelected =
-					!!selectedCounty &&
-					feature?.properties?.GEO_ID ===
-						getCountyFeature(selectedCounty)?.properties?.GEO_ID;
+				// const getCountyFeature = (county: string) =>
+				// 	countyData.features.find(
+				// 		(f) =>
+				// 			f.properties?.NAME === county &&
+				// 			f.properties?.STATE === feature?.properties?.STATE,
+				// 	);
+				// const isSelected =
+				// 	!!selectedCounty &&
+				// 	feature?.properties?.GEO_ID ===
+				// 		getCountyFeature(selectedCounty)?.properties?.GEO_ID;
 				return {
-					fillColor: isSelected
-						? theme === "light"
-							? "#000000"
-							: "#ffffff"
-						: "transparent",
-					fillOpacity: isSelected ? 0.3 : 0,
+					fillColor:
+						countyChoroplethColorScale?.(
+							feature?.properties?.GEO_ID
+								? (countyChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+								: 0,
+						) ?? "transparent",
+					fillOpacity: countyChoroplethData?.[feature?.properties.GEO_ID]
+						? 0.5
+						: 0,
 					weight: 1,
 					color: "#666",
 				};
@@ -161,17 +170,41 @@ const CountyGeoJSON = ({
 	);
 };
 
+interface InteractiveMapProps {
+	style?: React.CSSProperties;
+	className?: string;
+	children?: React.ReactNode;
+	selectedState: string | null;
+	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
+	selectedCounty: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	stateChoroplethData?: Record<string, number>;
+	stateChoroplethColorScale?: (value: number) => string;
+	countyChoroplethData?: Record<string, number>;
+	countyChoroplethColorScale?: (value: number) => string;
+}
+
 const InteractiveMap = ({
+	style,
+	className,
+	children,
 	selectedState,
 	setSelectedState,
 	selectedCounty,
 	setSelectedCounty,
+	stateChoroplethData,
+	stateChoroplethColorScale,
+	countyChoroplethData,
+	countyChoroplethColorScale,
 }: InteractiveMapProps) => {
 	const { theme } = useTheme();
 	const { stateData, countyData } = useGeoJSON();
 
 	return (
-		<div className="overflow-hidden h-full flex-1 relative">
+		<div
+			className={`overflow-hidden h-full flex-1 relative ${className}`}
+			style={style}
+		>
 			<MapContainer
 				center={[39.8283, -98.5795]}
 				zoom={4}
@@ -193,6 +226,8 @@ const InteractiveMap = ({
 						setSelectedState={setSelectedState}
 						selectedState={selectedState}
 						setSelectedCounty={setSelectedCounty}
+						stateChoroplethData={stateChoroplethData}
+						stateChoroplethColorScale={stateChoroplethColorScale}
 					/>
 				)}
 				{countyData && stateData && selectedState && (
@@ -202,9 +237,12 @@ const InteractiveMap = ({
 						selectedState={selectedState}
 						selectedCounty={selectedCounty}
 						setSelectedCounty={setSelectedCounty}
+						countyChoroplethData={countyChoroplethData}
+						countyChoroplethColorScale={countyChoroplethColorScale}
 					/>
 				)}
 			</MapContainer>
+			{children}
 		</div>
 	);
 };
