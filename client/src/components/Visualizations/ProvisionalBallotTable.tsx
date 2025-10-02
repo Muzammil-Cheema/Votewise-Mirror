@@ -1,6 +1,6 @@
 import Table from "./Table";
 
-interface ProvisionalBallotTableField {
+interface ProvisionalBallotTableItem {
 	id: number;
 	countyName: string;
 	E2a: number;
@@ -13,7 +13,7 @@ interface ProvisionalBallotTableField {
 	E2h: number;
 	E2i: number;
 }
-const fakeData: ProvisionalBallotTableField[] = Array.from(
+const fakeData: ProvisionalBallotTableItem[] = Array.from(
 	{ length: 50 },
 	(_, i) => ({
 		id: i,
@@ -38,7 +38,7 @@ const ProvisionalBallotTable = () => {
 				<Table
 					data={fakeData}
 					fields={
-						Object.keys(fakeData[0]) as (keyof ProvisionalBallotTableField)[]
+						Object.keys(fakeData[0]) as (keyof ProvisionalBallotTableItem)[]
 					}
 					headers={{
 						id: "ID",

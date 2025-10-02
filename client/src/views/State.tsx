@@ -4,8 +4,9 @@
 import { useState } from "react";
 import { useParams } from "react-router";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
-import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
+import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
+import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -39,17 +40,19 @@ const StateView = () => {
 					</ul>
 				</li>
 			</ul>
-			<div
-				className="flex-1 grid gap-4 p-4 overflow-auto 
-                grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-			>
+
+			<div className="p-4 overflow-auto flex-1">
 				{selectedIndex === 0 && (
-					<>
+					<div
+						className="flex-1 grid gap-4 
+                grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
+					>
 						<ProvisionalBallotChart />
 						<ProvisionalBallotTable />
 						<ProvisionalBallotChoropleth selectedState={selectedState} />
-					</>
+					</div>
 				)}
+				{selectedIndex === 1 && <VotingEquipmentTable />}
 			</div>
 		</div>
 	);
