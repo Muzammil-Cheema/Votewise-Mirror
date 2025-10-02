@@ -9,8 +9,8 @@ import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
-import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
+import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -54,6 +54,8 @@ const StateView = () => {
 				);
 			case "Voter Registration":
 				return <VoterRegistrationChart />;
+			case "Pollbook Deletions":
+				return <div>Pollbook Deletions content goes here.</div>;
 			case "Models":
 				return <VotingEquipmentTable />;
 			default:
@@ -63,7 +65,7 @@ const StateView = () => {
 
 	return (
 		<div className="flex h-full w-full">
-			<div className="w-56 h-full bg-base-300">
+			<div className="w-56 h-full bg-base-200">
 				{Object.keys(options).map((option) => (
 					<ul className="menu menu-md w-full" key={option}>
 						<li>
