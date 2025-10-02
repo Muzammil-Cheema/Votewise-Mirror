@@ -6,13 +6,16 @@ import { useParams } from "react-router";
 import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
 import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
 import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
+import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
+import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
-import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
-import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
+import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
+import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
+import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -62,6 +65,14 @@ const StateView = () => {
 						<PollbookDeletionChart />
 						<ActiveVoterTable />
 						<PollbookDeletionChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Mail Ballots Rejected":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<MailBallotRejectedChart />
+						<MailBallotRejectedTable />
+						<MailBallotRejectedChoropleth selectedState={selectedState} />
 					</div>
 				);
 			case "Models":

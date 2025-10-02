@@ -69,7 +69,7 @@ const PollbookDeletionChart = () => {
 						labels: fields.map((field) => field.label),
 						datasets: [
 							{
-								label: "Voters",
+								label: "Deletions",
 								data: fields.map((field) => field.value),
 								backgroundColor: "rgba(150, 150, 150, 0.7)",
 							},
