@@ -3,13 +3,14 @@
 
 import { useState } from "react";
 import { useParams } from "react-router";
+import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
+import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
+import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
-import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
-import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
-import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
+import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -51,6 +52,8 @@ const StateView = () => {
 						<ActiveVoterChoropleth selectedState={selectedState} />
 					</div>
 				);
+			case "Voter Registration":
+				return <VoterRegistrationChart />;
 			case "Models":
 				return <VotingEquipmentTable />;
 			default:

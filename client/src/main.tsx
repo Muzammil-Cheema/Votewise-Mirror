@@ -8,6 +8,8 @@ import {
 	Chart as ChartJS,
 	Legend,
 	LinearScale,
+	LineElement,
+	PointElement,
 	Title,
 	Tooltip,
 } from "chart.js";
@@ -17,13 +19,22 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { router } from "./routes";
 
 ChartJS.register(
+	// Scales
 	CategoryScale,
 	LinearScale,
+
+	// Controllers
+	BubbleController,
+
+	// Elements
 	BarElement,
+	LineElement,
+	PointElement,
+
+	// Plugins
 	Title,
 	Tooltip,
 	Legend,
-	BubbleController,
 );
 
 const root = document.querySelector("#root");
