@@ -11,6 +11,8 @@ import ProvisionalBallotChoropleth from "../components/Visualizations/Provisiona
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
+import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -55,7 +57,13 @@ const StateView = () => {
 			case "Voter Registration":
 				return <VoterRegistrationChart />;
 			case "Pollbook Deletions":
-				return <div>Pollbook Deletions content goes here.</div>;
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<PollbookDeletionChart />
+						<ActiveVoterTable />
+						<PollbookDeletionChoropleth selectedState={selectedState} />
+					</div>
+				);
 			case "Models":
 				return <VotingEquipmentTable />;
 			default:
