@@ -7,6 +7,8 @@ interface ProvisionalBallotChoroplethProps {
 	buckets?: number;
 	color?: string;
 }
+
+// Use case: GUI-5. Provisional ballot choropleth map (required)
 const ProvisionalBallotChoropleth = ({
 	selectedState,
 	buckets = 6,

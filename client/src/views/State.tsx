@@ -7,53 +7,81 @@ import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBall
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
+import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
+import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
 
 const StateView = () => {
 	const { name } = useParams();
 	const selectedState = decodeURIComponent(name || "");
 
-	const options = [
-		"Provisional Ballots",
-		"Voting Equipment",
-		"Demographics",
-		"Voting History",
-	] as const;
+	const options = {
+		// GUI-20 is just a map with voting regions. Should be seen on GUI 5, 10.
+		[selectedState]: [
+			"Provisional Ballots", // GUI 3-5
+			"Active Voters", // GUI-7
+			"Voter Registration", // GUI-16
+			"Pollbook Deletions", // GUI-8
+			"Mail Ballots Rejected", // GUI-9
+		],
+		"Voting Equipment": [
+			"Models", // GUI-6
+			"Map", // GUI-10
+			"Quality & Rejected Ballots", // GUI-25
+		],
+	} as const;
 
-	const [selectedIndex, setSelectedIndex] = useState(0);
+	const [selectedTab, setSelectedTab] = useState("Provisional Ballots");
 
-	return (
-		<div className="flex h-full w-full">
-			<ul className="menu menu-md bg-base-300 h-full w-56">
-				<li>
-					<h2 className="menu-title">{selectedState}</h2>
-					<ul>
-						{options.map((option, index) => (
-							<li key={option}>
-								<a
-									className={index === selectedIndex ? "menu-active" : ""}
-									onClick={() => setSelectedIndex(index)}
-								>
-									{option}
-								</a>
-							</li>
-						))}
-					</ul>
-				</li>
-			</ul>
-
-			<div className="p-4 overflow-auto flex-1">
-				{selectedIndex === 0 && (
-					<div
-						className="flex-1 grid gap-4 
-                grid-cols-1 sm:grid-cols-2 lg:grid-cols-3"
-					>
+	const tabContent = () => {
+		switch (selectedTab) {
+			case "Provisional Ballots":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 						<ProvisionalBallotChart />
 						<ProvisionalBallotTable />
 						<ProvisionalBallotChoropleth selectedState={selectedState} />
 					</div>
-				)}
-				{selectedIndex === 1 && <VotingEquipmentTable />}
+				);
+			case "Active Voters":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<ActiveVoterChart />
+						<ActiveVoterTable />
+						<ActiveVoterChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Models":
+				return <VotingEquipmentTable />;
+			default:
+				return <div>Please select a tab.</div>;
+		}
+	};
+
+	return (
+		<div className="flex h-full w-full">
+			<div className="w-56 h-full bg-base-300">
+				{Object.keys(options).map((option) => (
+					<ul className="menu menu-md w-full" key={option}>
+						<li>
+							<h2 className="menu-title">{option}</h2>
+							<ul>
+								{options[option as keyof typeof options].map((subOption) => (
+									<li key={subOption}>
+										<a
+											className={subOption === selectedTab ? "menu-active" : ""}
+											onClick={() => setSelectedTab(subOption)}
+										>
+											{subOption}
+										</a>
+									</li>
+								))}
+							</ul>
+						</li>
+					</ul>
+				))}
 			</div>
+			<div className="p-4 overflow-auto flex-1">{tabContent()}</div>
 		</div>
 	);
 };
