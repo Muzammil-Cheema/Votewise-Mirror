@@ -43,9 +43,9 @@ const StateGeoJSON = ({
 			map.fitBounds(geoJsonLayer.getBounds(), {
 				paddingTopLeft: [50, 50],
 				paddingBottomRight: [50, 50],
-				duration: 0.5,
-				animate: true,
-				easeLinearity: 0.5,
+				duration: 0,
+				animate: false,
+				easeLinearity: 0,
 			});
 		}
 
