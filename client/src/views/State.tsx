@@ -16,13 +16,14 @@ import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTa
 import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
 import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
 import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
+import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
 
 const StateView = () => {
 	const { name } = useParams();
 	const selectedState = decodeURIComponent(name || "");
 
 	const options = {
-		// GUI-20 is just a map with voting regions. Should be seen on GUI 5, 10.
+		// GUI-20 is just a map with voting regions. Should be seen on many state pages.
 		[selectedState]: [
 			"Provisional Ballots", // GUI 3-5
 			"Active Voters", // GUI-7
@@ -32,7 +33,7 @@ const StateView = () => {
 		],
 		"Voting Equipment": [
 			"Models", // GUI-6
-			"Map", // GUI-10
+			"Map", // GUI-10 (detailed states only)
 			"Quality & Rejected Ballots", // GUI-25
 		],
 	} as const;
@@ -77,6 +78,8 @@ const StateView = () => {
 				);
 			case "Models":
 				return <VotingEquipmentTable />;
+			case "Map":
+				return <VotingEquipmentMap selectedState={selectedState} />;
 			default:
 				return <div>Please select a tab.</div>;
 		}

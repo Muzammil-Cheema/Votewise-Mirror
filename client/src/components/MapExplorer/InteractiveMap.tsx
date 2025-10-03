@@ -121,6 +121,13 @@ const CountyGeoJSON = ({
 		feature: Feature<Geometry, GeoJsonProperties>,
 		layer: L.Layer,
 	) => {
+		if (feature.properties?.NAME) {
+			layer.bindTooltip(`${feature.properties.NAME} County`, {
+				permanent: false,
+				direction: "auto",
+			});
+		}
+
 		layer.on({
 			click: () => {
 				setSelectedCounty?.(feature.properties?.NAME ?? null);
@@ -159,9 +166,10 @@ const CountyGeoJSON = ({
 								? (countyChoroplethData?.[feature.properties.GEO_ID] ?? 0)
 								: 0,
 						) ?? "transparent",
-					fillOpacity: countyChoroplethData?.[feature?.properties.GEO_ID]
-						? 0.5
-						: 0,
+					fillOpacity:
+						countyChoroplethData?.[feature?.properties.GEO_ID] != null
+							? 0.5
+							: 0,
 					weight: 1,
 					color: "#666",
 				};

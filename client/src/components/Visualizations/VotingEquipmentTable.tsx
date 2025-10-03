@@ -32,9 +32,12 @@ const fakeData: VotingEquipmentTableItem[] = Array.from(
 		make: `Make ${i + 1}`,
 		model: `Model ${i + 1}`,
 		qty: Math.floor(Math.random() * 100),
-		equipmentType: ["Type 1", "Type 2", "Type 3"][
-			Math.floor(Math.random() * 3)
-		],
+		equipmentType: [
+			"DRE w/o VVPAT",
+			"DRE w/ VVPAT",
+			"Ballot Marking Device",
+			"Scanner",
+		][Math.floor(Math.random() * 4)],
 		description: `Description for equipment ${i + 1}`,
 		age: Math.floor(Math.random() * 10) + 1,
 		os: ["Windows", "Linux", "MacOS"][Math.floor(Math.random() * 3)],
