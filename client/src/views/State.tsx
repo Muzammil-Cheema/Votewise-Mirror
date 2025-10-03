@@ -1,8 +1,5 @@
-/** biome-ignore-all lint/a11y/useValidAnchor: Needed for styling */
-/** biome-ignore-all lint/a11y/noStaticElementInteractions: Needed for styling */
-
 import { useState } from "react";
-import { useParams } from "react-router";
+import { useParams, useSearchParams } from "react-router";
 import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
 import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
 import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
@@ -18,10 +15,13 @@ import QualityRejectedBallotChart from "../components/Visualizations/QualityReje
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import EquipmentTrends from "../components/Visualizations/EquipmentTrends";
 
 const StateView = () => {
 	const { name } = useParams();
 	const selectedState = decodeURIComponent(name || "");
+	const [searchParams] = useSearchParams();
+	const tabParam = searchParams.get("tab");
 
 	const options = {
 		// GUI-20 is just a map with voting regions. Should be seen on many state pages.
@@ -35,11 +35,14 @@ const StateView = () => {
 		"Voting Equipment": [
 			"Models", // GUI-6
 			"Map", // GUI-10 (detailed states only)
+			"Equipment Trends", // GUI-14
 			"Quality & Rejected Ballots", // GUI-25
 		],
 	} as const;
 
-	const [selectedTab, setSelectedTab] = useState("Provisional Ballots");
+	const [selectedTab, setSelectedTab] = useState(
+		tabParam ?? "Provisional Ballots",
+	);
 
 	const tabContent = () => {
 		switch (selectedTab) {
@@ -81,6 +84,8 @@ const StateView = () => {
 				return <VotingEquipmentTable />;
 			case "Map":
 				return <VotingEquipmentMap selectedState={selectedState} />;
+			case "Equipment Trends":
+				return <EquipmentTrends selectedState={selectedState} />;
 			case "Quality & Rejected Ballots":
 				return <QualityRejectedBallotChart />;
 			default:

@@ -94,14 +94,18 @@ const RegionDetails = ({
 			</div>
 
 			{selectedState && (
-				<Link
-					to={`/state/${encodeURIComponent(selectedState)}`}
-					className="mt-auto"
-				>
-					<button type="button" className="btn btn-primary w-full">
-						Full {selectedState} Report
-					</button>
-				</Link>
+				<div className="mt-auto flex flex-col gap-2">
+					<Link to={`/state/${encodeURIComponent(selectedState)}?tab=Models`}>
+						<button type="button" className="btn btn-primary w-full">
+							Voting Equipment {selectedState} Report
+						</button>
+					</Link>
+					<Link to={`/state/${encodeURIComponent(selectedState)}`}>
+						<button type="button" className="btn btn-primary w-full">
+							Full {selectedState} Report
+						</button>
+					</Link>
+				</div>
 			)}
 		</div>
 	);

@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router-dom";
 import Layout from "./layout";
 import HomeView from "./views/Home";
 import StateView from "./views/State";
+import VotingEquipment from "./views/VotingEquipment";
 
 export const router = createBrowserRouter([
 	{
@@ -10,6 +11,7 @@ export const router = createBrowserRouter([
 		children: [
 			{ index: true, element: <HomeView /> },
 			{ path: "state/:name", element: <StateView /> },
+			{ path: "voting-equipment", element: <VotingEquipment /> },
 			{ path: "*", element: <div>Not Found</div> },
 		],
 	},
