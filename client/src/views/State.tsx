@@ -6,17 +6,18 @@ import { useParams } from "react-router";
 import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
 import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
 import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
+import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
+import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
+import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
 import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
 import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
 import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
 import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
 import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
+import QualityRejectedBallotChart from "../components/Visualizations/QualityRejectedBallotChart";
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
-import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
-import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
-import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
-import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
 import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
+import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -80,6 +81,8 @@ const StateView = () => {
 				return <VotingEquipmentTable />;
 			case "Map":
 				return <VotingEquipmentMap selectedState={selectedState} />;
+			case "Quality & Rejected Ballots":
+				return <QualityRejectedBallotChart />;
 			default:
 				return <div>Please select a tab.</div>;
 		}
