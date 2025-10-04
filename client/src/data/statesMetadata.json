@@ -3,5 +3,8 @@
 	"detailedStates": ["Massachusetts", "Michigan", "Oklahoma", "North Carolina"],
 	"voterRegistrationState": "Oklahoma",
 	"votingAnalysisRepublican": "Oklahoma",
-	"votingAnalysisDemocrat": "Massachusetts"
+	"votingAnalysisDemocrat": "Massachusetts",
+	"optOut": "Massachusetts",
+	"optOutSDR": "Michigan",
+	"optIn": "North Carolina"
 }

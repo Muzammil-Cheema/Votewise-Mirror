@@ -76,7 +76,7 @@ const VotingEquipmentStateTable = () => {
 			<Table
 				data={fakeData}
 				pagination={true}
-				pageSize={15}
+				pageSize={16}
 				fields={[
 					"state",
 					"DREWithoutVVPAT",
