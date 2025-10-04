@@ -1,0 +1,124 @@
+import { useState } from "react";
+import { useParams, useSearchParams } from "react-router";
+import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
+import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
+import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
+import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
+import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
+import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
+import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
+import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
+import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
+import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
+import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
+import QualityRejectedBallotChart from "../components/Visualizations/QualityRejectedBallotChart";
+import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
+import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
+import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import EquipmentTrends from "../components/Visualizations/EquipmentTrends";
+
+const StateView = () => {
+	const { name } = useParams();
+	const selectedState = decodeURIComponent(name || "");
+	const [searchParams] = useSearchParams();
+	const tabParam = searchParams.get("tab");
+
+	const options = {
+		// GUI-20 is just a map with voting regions. Should be seen on many state pages.
+		[selectedState]: [
+			"Provisional Ballots", // GUI 3-5
+			"Active Voters", // GUI-7
+			"Voter Registration", // GUI-16
+			"Pollbook Deletions", // GUI-8
+			"Mail Ballots Rejected", // GUI-9
+		],
+		"Voting Equipment": [
+			"Models", // GUI-6
+			"Map", // GUI-10 (detailed states only)
+			"Equipment Trends", // GUI-14
+			"Quality & Rejected Ballots", // GUI-25
+		],
+	} as const;
+
+	const [selectedTab, setSelectedTab] = useState(
+		tabParam ?? "Provisional Ballots",
+	);
+
+	const tabContent = () => {
+		switch (selectedTab) {
+			case "Provisional Ballots":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<ProvisionalBallotChart />
+						<ProvisionalBallotTable />
+						<ProvisionalBallotChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Active Voters":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<ActiveVoterChart />
+						<ActiveVoterTable />
+						<ActiveVoterChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Voter Registration":
+				return <VoterRegistrationChart />;
+			case "Pollbook Deletions":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<PollbookDeletionChart />
+						<ActiveVoterTable />
+						<PollbookDeletionChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Mail Ballots Rejected":
+				return (
+					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+						<MailBallotRejectedChart />
+						<MailBallotRejectedTable />
+						<MailBallotRejectedChoropleth selectedState={selectedState} />
+					</div>
+				);
+			case "Models":
+				return <VotingEquipmentTable />;
+			case "Map":
+				return <VotingEquipmentMap selectedState={selectedState} />;
+			case "Equipment Trends":
+				return <EquipmentTrends selectedState={selectedState} />;
+			case "Quality & Rejected Ballots":
+				return <QualityRejectedBallotChart />;
+			default:
+				return <div>Please select a tab.</div>;
+		}
+	};
+
+	return (
+		<div className="flex h-full w-full">
+			<div className="w-56 h-full bg-base-200">
+				{Object.keys(options).map((option) => (
+					<ul className="menu menu-md w-full" key={option}>
+						<li>
+							<h2 className="menu-title">{option}</h2>
+							<ul>
+								{options[option as keyof typeof options].map((subOption) => (
+									<li key={subOption}>
+										<a
+											className={subOption === selectedTab ? "menu-active" : ""}
+											onClick={() => setSelectedTab(subOption)}
+										>
+											{subOption}
+										</a>
+									</li>
+								))}
+							</ul>
+						</li>
+					</ul>
+				))}
+			</div>
+			<div className="p-4 overflow-auto flex-1">{tabContent()}</div>
+		</div>
+	);
+};
+
+export default StateView;

@@ -1,0 +1,258 @@
+import type {
+	Feature,
+	FeatureCollection,
+	GeoJsonProperties,
+	Geometry,
+} from "geojson";
+import type L from "leaflet";
+import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
+import { useGeoJSON } from "../../contexts/GeoJSONContext";
+import { useTheme } from "../../contexts/ThemeContext";
+import statesMetadata from "../../data/statesMetadata.json";
+
+const getStateFeature = (
+	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null,
+	stateName: string,
+) =>
+	stateData?.features.find((feature) => feature.properties?.NAME === stateName);
+
+const StateGeoJSON = ({
+	stateData,
+	setSelectedState,
+	selectedState,
+	setSelectedCounty,
+	stateChoroplethData,
+	stateChoroplethColorScale,
+}: {
+	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
+	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
+	selectedState: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	stateChoroplethData?: Record<string, number>;
+	stateChoroplethColorScale?: (value: number) => string;
+}) => {
+	const map = useMap();
+
+	const onEachFeature = (
+		feature: Feature<Geometry, GeoJsonProperties>,
+		layer: L.Layer,
+	) => {
+		if (feature.properties?.NAME === selectedState) {
+			const geoJsonLayer = layer as L.GeoJSON;
+
+			map.fitBounds(geoJsonLayer.getBounds(), {
+				paddingTopLeft: [50, 50],
+				paddingBottomRight: [50, 50],
+				duration: 0,
+				animate: false,
+				easeLinearity: 0,
+			});
+		}
+
+		layer.on({
+			click: () => {
+				const stateName = feature.properties?.NAME;
+				if (stateName) {
+					setSelectedCounty?.(null);
+					setSelectedState?.(feature.properties?.NAME ?? null);
+
+					const geoJsonLayer = layer as L.GeoJSON;
+					if (geoJsonLayer.getBounds && setSelectedState) {
+						map.fitBounds(geoJsonLayer.getBounds(), {
+							paddingTopLeft: [650, 50],
+							paddingBottomRight: [50, 50],
+							duration: 0.5,
+							animate: true,
+							easeLinearity: 0.5,
+						});
+					}
+				}
+			},
+		});
+	};
+
+	return (
+		<GeoJSON
+			data={stateData}
+			onEachFeature={onEachFeature}
+			style={(feature) => ({
+				fillColor:
+					stateChoroplethColorScale?.(
+						feature?.properties?.GEO_ID
+							? (stateChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+							: 0,
+					) ?? "transparent",
+				fillOpacity:
+					feature?.properties.GEO_ID in (stateChoroplethData ?? {}) ? 0.5 : 0,
+				weight:
+					(selectedState &&
+						feature?.properties?.STATE ===
+							getStateFeature(stateData, selectedState)?.properties?.STATE) ||
+					statesMetadata.detailedStates.includes(
+						feature?.properties?.NAME || "",
+					)
+						? 5
+						: 1,
+				color: "#666",
+			})}
+		/>
+	);
+};
+
+const CountyGeoJSON = ({
+	stateData,
+	countyData,
+	selectedState,
+	setSelectedCounty,
+	countyChoroplethData,
+	countyChoroplethColorScale,
+}: {
+	stateData: FeatureCollection<Geometry, GeoJsonProperties>;
+	countyData: FeatureCollection<Geometry, GeoJsonProperties>;
+	selectedState: string | null;
+	selectedCounty: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	countyChoroplethData?: Record<string, number>;
+	countyChoroplethColorScale?: (value: number) => string;
+}) => {
+	// const { theme } = useTheme();
+
+	const onEachFeature = (
+		feature: Feature<Geometry, GeoJsonProperties>,
+		layer: L.Layer,
+	) => {
+		if (feature.properties?.NAME) {
+			layer.bindTooltip(`${feature.properties.NAME} County`, {
+				permanent: false,
+				direction: "auto",
+			});
+		}
+
+		layer.on({
+			click: () => {
+				setSelectedCounty?.(feature.properties?.NAME ?? null);
+			},
+		});
+	};
+
+	return (
+		<GeoJSON
+			key={selectedState}
+			data={countyData}
+			filter={(feature) => {
+				return (
+					!!selectedState &&
+					feature.properties?.STATE ===
+						getStateFeature(stateData, selectedState)?.properties?.STATE &&
+					statesMetadata.detailedStates.includes(selectedState ?? "")
+				);
+			}}
+			onEachFeature={onEachFeature}
+			style={(feature) => {
+				// const getCountyFeature = (county: string) =>
+				// 	countyData.features.find(
+				// 		(f) =>
+				// 			f.properties?.NAME === county &&
+				// 			f.properties?.STATE === feature?.properties?.STATE,
+				// 	);
+				// const isSelected =
+				// 	!!selectedCounty &&
+				// 	feature?.properties?.GEO_ID ===
+				// 		getCountyFeature(selectedCounty)?.properties?.GEO_ID;
+				return {
+					fillColor:
+						countyChoroplethColorScale?.(
+							feature?.properties?.GEO_ID
+								? (countyChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+								: 0,
+						) ?? "transparent",
+					fillOpacity:
+						countyChoroplethData?.[feature?.properties.GEO_ID] != null
+							? 0.5
+							: 0,
+					weight: 1,
+					color: "#666",
+				};
+			}}
+		/>
+	);
+};
+
+interface InteractiveMapProps {
+	style?: React.CSSProperties;
+	className?: string;
+	children?: React.ReactNode;
+	selectedState: string | null;
+	setSelectedState?: React.Dispatch<React.SetStateAction<string | null>>;
+	selectedCounty: string | null;
+	setSelectedCounty?: React.Dispatch<React.SetStateAction<string | null>>;
+	stateChoroplethData?: Record<string, number>;
+	stateChoroplethColorScale?: (value: number) => string;
+	countyChoroplethData?: Record<string, number>;
+	countyChoroplethColorScale?: (value: number) => string;
+}
+
+const InteractiveMap = ({
+	style,
+	className,
+	children,
+	selectedState,
+	setSelectedState,
+	selectedCounty,
+	setSelectedCounty,
+	stateChoroplethData,
+	stateChoroplethColorScale,
+	countyChoroplethData,
+	countyChoroplethColorScale,
+}: InteractiveMapProps) => {
+	const { theme } = useTheme();
+	const { stateData, countyData } = useGeoJSON();
+
+	return (
+		<div
+			className={`overflow-hidden h-full flex-1 relative ${className}`}
+			style={style}
+		>
+			<MapContainer
+				center={[39.8283, -98.5795]}
+				zoom={4}
+				style={{ height: "100%", width: "100%" }}
+				zoomControl={false}
+				attributionControl={false}
+			>
+				<TileLayer
+					url={
+						theme === "light"
+							? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
+							: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+					}
+					attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+				/>
+				{stateData && (
+					<StateGeoJSON
+						stateData={stateData}
+						setSelectedState={setSelectedState}
+						selectedState={selectedState}
+						setSelectedCounty={setSelectedCounty}
+						stateChoroplethData={stateChoroplethData}
+						stateChoroplethColorScale={stateChoroplethColorScale}
+					/>
+				)}
+				{countyData && stateData && selectedState && (
+					<CountyGeoJSON
+						stateData={stateData}
+						countyData={countyData}
+						selectedState={selectedState}
+						selectedCounty={selectedCounty}
+						setSelectedCounty={setSelectedCounty}
+						countyChoroplethData={countyChoroplethData}
+						countyChoroplethColorScale={countyChoroplethColorScale}
+					/>
+				)}
+			</MapContainer>
+			{children}
+		</div>
+	);
+};
+
+export default InteractiveMap;

@@ -1,13 +1,27 @@
+@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+@plugin "daisyui";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 * {
-	interpolate-size: allow-keywords;
 	box-sizing: border-box;
+	font-family: "Roboto", sans-serif;
 }
+
 body,
 html,
 #root {
 	margin: 0;
 	padding: 0;
-	height: 100%;
 	width: 100%;
 	font-family: Arial, sans-serif;
+}
+
+.outlet-container {
+	width: 100%;
+	margin-top: 56px;
+	height: calc(100vh - 56px);
+	overflow: hidden;
 }

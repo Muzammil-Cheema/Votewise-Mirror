@@ -1,12 +1,13 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.3/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.2.4/schema.json",
 	"vcs": {
-		"enabled": false,
+		"enabled": true,
 		"clientKind": "git",
-		"useIgnoreFile": false
+		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": false
+		"ignoreUnknown": false,
+		"includes": ["**", "!public/geojson"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -15,7 +16,14 @@
 	"linter": {
 		"enabled": true,
 		"rules": {
-			"recommended": true
+			"recommended": true,
+			"suspicious": {
+				"noUnknownAtRules": "off"
+			},
+			"a11y": {
+				"useValidAnchor": "off",
+				"noStaticElementInteractions": "off"
+			}
 		}
 	},
 	"javascript": {
@@ -24,6 +32,11 @@
 		}
 	},
 	"html": {
+		"formatter": {
+			"enabled": true
+		}
+	},
+	"css": {
 		"formatter": {
 			"enabled": true
 		}

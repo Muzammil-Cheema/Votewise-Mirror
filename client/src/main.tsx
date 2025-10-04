@@ -1,42 +1,51 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
+import {
+	BarElement,
+	BubbleController,
+	CategoryScale,
+	Chart as ChartJS,
+	Legend,
+	LinearScale,
+	LineElement,
+	PointElement,
+	Title,
+	Tooltip,
+} from "chart.js";
+import { RouterProvider } from "react-router-dom";
+import { GeoJSONProvider } from "./contexts/GeoJSONContext";
+import { ThemeProvider } from "./contexts/ThemeContext";
+import { router } from "./routes";
 
-import { createBrowserRouter, Outlet, RouterProvider } from "react-router";
-import Header from "./components/Header/Header";
-import Home from "./views/Home";
+ChartJS.register(
+	// Scales
+	CategoryScale,
+	LinearScale,
 
-const Layout = () => (
-	<div style={{ height: "100vh", display: "flex", flexDirection: "column" }}>
-		<Header />
-		<div style={{ flex: 1, overflow: "auto" }}>
-			<Outlet />
-		</div>
-	</div>
+	// Controllers
+	BubbleController,
+
+	// Elements
+	BarElement,
+	LineElement,
+	PointElement,
+
+	// Plugins
+	Title,
+	Tooltip,
+	Legend,
 );
 
-const router = createBrowserRouter([
-	{
-		path: "/",
-		element: <Layout />,
-		children: [
-			{
-				index: true,
-				element: <Home />,
-			},
-			{
-				path: "*",
-				element: <div>Not Found</div>,
-			},
-		],
-	},
-]);
-
 const root = document.querySelector("#root");
-
-if (root)
+if (root) {
 	createRoot(root).render(
 		<StrictMode>
-			<RouterProvider router={router} />
+			<GeoJSONProvider>
+				<ThemeProvider>
+					<RouterProvider router={router} />
+				</ThemeProvider>
+			</GeoJSONProvider>
 		</StrictMode>,
 	);
+}

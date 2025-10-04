@@ -1,0 +1,32 @@
+import { useEffect, useState } from "react";
+import "./Intro.css";
+import { Flame, HandFist, Scale } from "lucide-react";
+
+const Intro = () => {
+	const isMobile = window.innerWidth <= 768;
+	const [isVisible, setIsVisible] = useState(true);
+
+	useEffect(() => {
+		const timer = setTimeout(() => {
+			setIsVisible(false);
+		}, 4300); // Total animation time: 1.8s delay + 1s animation + 1.5s display time
+
+		return () => clearTimeout(timer);
+	}, []);
+
+	if (!isVisible) return null;
+
+	return (
+		<div className="intro-container fade-out bg-base-100">
+			<div className={`glass-wrapper ${isMobile ? "mobile" : ""}`}>
+				<HandFist className="HandFist shadow-none" />
+				<Flame className="Flame shadow-none" />
+				<Scale className="Scale shadow-none" />
+			</div>
+
+			<div className={`logo ${isMobile ? "mobile" : ""}`}>VoteWise</div>
+		</div>
+	);
+};
+
+export default Intro;
