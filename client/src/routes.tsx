@@ -3,6 +3,7 @@ import Layout from "./layout";
 import HomeView from "./views/Home";
 import StateView from "./views/State";
 import VotingEquipment from "./views/VotingEquipment";
+import StateComparisons from "./views/StateComparison";
 
 export const router = createBrowserRouter([
 	{
@@ -12,7 +13,8 @@ export const router = createBrowserRouter([
 			{ index: true, element: <HomeView /> },
 			{ path: "state/:name", element: <StateView /> },
 			{ path: "voting-equipment", element: <VotingEquipment /> },
-			{ path: "*", element: <div>Not Found</div> },
+			{ path: "state-comparisons", element: <StateComparisons />},
+			{ path: "*", element: <div>Not Found</div> }
 		],
 	},
 ]);

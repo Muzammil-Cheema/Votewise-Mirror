@@ -26,3 +26,7 @@ export const fadeColor = (color: string, opacity: number) => {
 		.padStart(2, "0");
 	return `${color}${alpha}`;
 };
+
+export function randomFloat(min: number, max: number): number {
+  return Math.random() * (max - min) + min;
+}
