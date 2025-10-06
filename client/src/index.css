@@ -19,6 +19,10 @@ html,
 	font-family: Arial, sans-serif;
 }
 
+path {
+	outline: none;
+}
+
 .outlet-container {
 	width: 100%;
 	margin-top: 56px;

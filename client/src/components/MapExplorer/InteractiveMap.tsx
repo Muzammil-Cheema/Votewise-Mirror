@@ -94,7 +94,9 @@ const StateGeoJSON = ({
 						? 5
 						: 1,
 				color: "#666",
+				outline: "none",
 			})}
+			pathOptions={{ interactive: true }}
 		/>
 	);
 };
@@ -103,6 +105,7 @@ const CountyGeoJSON = ({
 	stateData,
 	countyData,
 	selectedState,
+	selectedCounty,
 	setSelectedCounty,
 	countyChoroplethData,
 	countyChoroplethColorScale,
@@ -115,8 +118,6 @@ const CountyGeoJSON = ({
 	countyChoroplethData?: Record<string, number>;
 	countyChoroplethColorScale?: (value: number) => string;
 }) => {
-	// const { theme } = useTheme();
-
 	const onEachFeature = (
 		feature: Feature<Geometry, GeoJsonProperties>,
 		layer: L.Layer,
@@ -149,16 +150,17 @@ const CountyGeoJSON = ({
 			}}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
-				// const getCountyFeature = (county: string) =>
-				// 	countyData.features.find(
-				// 		(f) =>
-				// 			f.properties?.NAME === county &&
-				// 			f.properties?.STATE === feature?.properties?.STATE,
-				// 	);
-				// const isSelected =
-				// 	!!selectedCounty &&
-				// 	feature?.properties?.GEO_ID ===
-				// 		getCountyFeature(selectedCounty)?.properties?.GEO_ID;
+				const isSelectedState =
+					(selectedState &&
+						feature?.properties?.STATE ===
+							getStateFeature(stateData, selectedState)?.properties?.STATE) ||
+					statesMetadata.detailedStates.includes(
+						feature?.properties?.NAME || "",
+					);
+
+				const isSelectedCounty =
+					!!selectedState && feature?.properties?.NAME === selectedCounty;
+
 				return {
 					fillColor:
 						countyChoroplethColorScale?.(
@@ -170,10 +172,12 @@ const CountyGeoJSON = ({
 						countyChoroplethData?.[feature?.properties.GEO_ID] != null
 							? 0.5
 							: 0,
-					weight: 1,
+					weight: isSelectedState && isSelectedCounty ? 5 : 1,
 					color: "#666",
+					outline: "none",
 				};
 			}}
+			pathOptions={{ interactive: true }}
 		/>
 	);
 };
