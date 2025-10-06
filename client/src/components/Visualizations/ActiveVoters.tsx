@@ -4,43 +4,29 @@ import Table from "./Table";
 type Party = "D" | "R";
 type VoterRow = { id: string; fullName: string; party: Party };
 
-function xmur3(str: string) {
-  let h = 1779033703 ^ str.length;
-  for (let i = 0; i < str.length; i++) {
-    h = Math.imul(h ^ str.charCodeAt(i), 3432918353);
-    h = (h << 13) | (h >>> 19);
-  }
-  return function () {
-    h = Math.imul(h ^ (h >>> 16), 2246822507);
-    h = Math.imul(h ^ (h >>> 13), 3266489909);
-    h ^= h >>> 16;
-    return h >>> 0;
-  };
-}
-function mulberry32(a: number) {
-  return function () {
-    let t = (a += 0x6d2b79f5);
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
+// Simple in-memory cache so each county's rows are generated once per session
+const voterCache = new Map<string, VoterRow[]>();
 
-const FIRST = ["Ava","Liam","Mia","Noah","Olivia","Ethan","Emma","Lucas","Sophia","Aiden",
-  "Isabella","Mason","Amelia","Logan","Harper","Elijah","Evelyn","James","Abigail","Benjamin"];
-const LAST = ["Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Rodriguez","Martinez",
-  "Hernandez","Lopez","Gonzalez","Wilson","Anderson","Thomas","Taylor","Moore","Jackson","Martin"];
-const pick = <T,>(rng: () => number, arr: T[]) => arr[Math.floor(rng() * arr.length) % arr.length];
+const FIRST = [
+  "Ava","Liam","Mia","Noah","Olivia","Ethan","Emma","Lucas","Sophia","Aiden",
+  "Isabella","Mason","Amelia","Logan","Harper","Elijah","Evelyn","James","Abigail","Benjamin"
+];
+const LAST = [
+  "Smith","Johnson","Williams","Brown","Jones","Garcia","Miller","Davis","Rodriguez","Martinez",
+  "Hernandez","Lopez","Gonzalez","Wilson","Anderson","Thomas","Taylor","Moore","Jackson","Martin"
+];
 
-function generateVoters(seedKey: string, total = 2500, demShare = 0.5): VoterRow[] {
-  const seed = xmur3(seedKey)();
-  const rng = mulberry32(seed);
+function generateVotersRandom(total = 2500, demShare = 0.5): VoterRow[] {
+  // Uses Math.random() only during this one-time generation
   const rows: VoterRow[] = [];
   for (let i = 0; i < total; i++) {
-    const party: Party = rng() < demShare ? "D" : "R";
+    const party: Party = Math.random() < demShare ? "D" : "R";
+    const first = FIRST[Math.floor(Math.random() * FIRST.length)];
+    const last = LAST[Math.floor(Math.random() * LAST.length)];
+    // id unique enough for display purposes
     rows.push({
-      id: `${seedKey}-${i}`,
-      fullName: `${pick(rng, FIRST)} ${pick(rng, LAST)}`,
+      id: `rnd-${i}-${Math.floor(Math.random() * 1e9)}`,
+      fullName: `${first} ${last}`,
       party,
     });
   }
@@ -52,14 +38,23 @@ export default function ActiveVoters({
   unitName,
   pageSize = 100,
 }: {
-  unitId: string;   // seed for dummy data (we’ll pass "Oklahoma::<County>")
+  unitId: string;   // used as cache key (e.g., "Oklahoma::Tulsa")
   unitName: string; // e.g., "Tulsa County, Oklahoma"
   pageSize?: number;
 }) {
-  const [partyFilter, setPartyFilter] = useState<"ALL" | Party>("ALL");
+  // Generate once per unitId, then lock via cache
+  const allRows = useMemo(() => {
+    if (!unitId) return [];
+    const cached = voterCache.get(unitId);
+    if (cached) return cached;
+    const rows = generateVotersRandom(2500, 0.5);
+    voterCache.set(unitId, rows);
+    return rows;
+  }, [unitId]);
 
-  const allRows = useMemo(() => generateVoters(unitId, 2500, 0.5), [unitId]);
-  const rows = partyFilter === "ALL" ? allRows : allRows.filter(r => r.party === partyFilter);
+  const [partyFilter, setPartyFilter] = useState<"ALL" | Party>("ALL");
+  const rows =
+    partyFilter === "ALL" ? allRows : allRows.filter((r) => r.party === partyFilter);
 
   return (
     <div className="flex h-full flex-col">
@@ -102,3 +97,4 @@ export default function ActiveVoters({
     </div>
   );
 }
+
