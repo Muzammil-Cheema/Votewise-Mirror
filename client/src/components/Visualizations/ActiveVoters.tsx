@@ -52,7 +52,7 @@ const LAST = [
 	"Martin",
 ];
 
-function generateVotersRandom(total = 2500, demShare = 0.5): VoterRow[] {
+function generateVotersRandom(total: number, demShare = 0.5): VoterRow[] {
 	// Uses Math.random() only during this one-time generation
 	const rows: VoterRow[] = [];
 	for (let i = 0; i < total; i++) {
@@ -83,7 +83,7 @@ export default function ActiveVoters({
 		if (!unitId) return [];
 		const cached = voterCache.get(unitId);
 		if (cached) return cached;
-		const rows = generateVotersRandom(2500, 0.5);
+		const rows = generateVotersRandom(500, 0.5);
 		voterCache.set(unitId, rows);
 		return rows;
 	}, [unitId]);
