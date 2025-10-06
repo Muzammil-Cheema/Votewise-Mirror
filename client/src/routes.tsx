@@ -15,7 +15,7 @@ export const router = createBrowserRouter([
 			{ path: "state/:name", element: <StateView /> },
 			{ path: "voting-equipment", element: <VotingEquipment /> },
 			{ path: "state-comparisons", element: <StateComparisons /> },
-			{ path: "voters", element: <Voters /> },
+			{ path: "voter-registration", element: <Voters /> },
 			{ path: "*", element: <div>Not Found</div> },
 		],
 	},
