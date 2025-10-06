@@ -9,6 +9,7 @@ const StateComparisons = () => {
 				<VoterRegistrationComparisonTable />
 				<EarlyVotingComparisonTable />
 			</div>
+			
 			<DropBoxBubbleChart />
 		</div>
 	);
