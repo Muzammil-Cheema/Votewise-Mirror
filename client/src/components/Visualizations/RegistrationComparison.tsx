@@ -5,7 +5,7 @@ const RegistrationComparison = () => {
 	];
 
 	return (
-		<div className="bg-gray-900 text-white rounded-xl p-4">
+		<div className=" rounded-xl p-4">
 			<h2 className="text-lg font-semibold mb-3">
 				Registration Comparison (GUI-21)
 			</h2>
@@ -19,7 +19,7 @@ const RegistrationComparison = () => {
 				</thead>
 				<tbody>
 					{mockData.map((r) => (
-						<tr key={r.state} className="border-b border-gray-800">
+						<tr key={r.state} className="border-b">
 							<td>{r.state}</td>
 							<td>{r.regRate}</td>
 							<td>{r.turnout}</td>

@@ -71,13 +71,13 @@ const VoterRegistration = () => {
 			{/* Row: map at left, table at right — fills remaining viewport height */}
 			<div className="flex w-full h-[calc(100vh-8rem)] gap-6 items-stretch">
 				{/* ---------------- Map Panel ---------------- */}
-				<div className="flex-1 bg-gray-900 rounded-xl p-4 min-w-0 flex flex-col">
+				<div className="flex-1 rounded-xl p-4 min-w-0 flex flex-col">
 					<h2 className="text-lg font-semibold mb-3">
 						Voter Registration Choropleth
 					</h2>
 
 					{/* MAP CONTAINER: fills all vertical space in this panel */}
-					<div className="flex-1 relative rounded-lg bg-gray-800 overflow-hidden">
+					<div className="flex-1 relative rounded-lg overflow-hidden">
 						{/* Important: make InteractiveMap root use w-full h-full */}
 						<InteractiveMap
 							selectedState={selectedState}
@@ -98,7 +98,7 @@ const VoterRegistration = () => {
 				</div>
 
 				{/* ---------------- Table Panel ---------------- */}
-				<div className="flex-1 bg-gray-900 rounded-xl p-4 min-w-0 flex flex-col overflow-hidden">
+				<div className="flex-1 rounded-xl p-4 min-w-0 flex flex-col overflow-hidden">
 					<h2 className="text-lg font-semibold mb-3">
 						Registered Voters by Unit
 					</h2>
@@ -120,8 +120,8 @@ const VoterRegistration = () => {
 									<tr
 										key={r.id}
 										onClick={() => setSelected(r.id)}
-										className={`border-b border-gray-800 cursor-pointer ${
-											selected === r.id ? "bg-gray-800" : "hover:bg-gray-900"
+										className={`border-b cursor-pointer ${
+											selected === r.id ? "bg-base-100" : "hover:bg-base-200"
 										}`}
 									>
 										<td>{r.unit}</td>
