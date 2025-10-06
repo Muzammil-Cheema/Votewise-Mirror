@@ -3,14 +3,9 @@ import RegistrationChoroplethAndTable from "../components/Visualizations/Registr
 
 const VoterRegistration = () => {
 	return (
-		<div className="p-4 flex flex-col gap-4 h-full overflow-auto">
-			<div className="flex gap-4 flex-wrap">
-				{/* GUI-17: Choropleth + Table */}
-				<div className="flex-1">
-					<RegistrationChoroplethAndTable />
-				</div>
-			</div>
-
+		<div className="p-4 flex flex-col gap-4 h-full">
+			{/* GUI-17: Choropleth + Table */}
+			<RegistrationChoroplethAndTable />
 			{/* GUI-18: Bubble overlay */}
 			{/* <RegistrationBubbleChart /> */}
 
