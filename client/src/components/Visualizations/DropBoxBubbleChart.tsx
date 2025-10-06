@@ -13,8 +13,8 @@ interface DropBoxUnitData {
 	dropBoxVotes: number; // C6a
 }
 
-// Generate fake data for ~50 counties
-const fakeData: DropBoxUnitData[] = Array.from({ length: 90 }, (_, i) => {
+// Generate fake data for 50 counties
+const fakeData: DropBoxUnitData[] = Array.from({ length: 427 }, (_, i) => {
 	const totalVotes = Math.floor(randomFloat(20000, 100000));
 	const repShare = randomFloat(0.1, 0.9); // 10–90% Republican share
 	const repVotes = Math.floor(totalVotes * repShare);
@@ -45,7 +45,7 @@ const fakeChartData: ChartData<"bubble", BubbleDataPoint[], unknown> = {
 				return {
 					x: repPercent,
 					y: dropBoxPercent,
-					r: Math.sqrt(d.totalVotes) / 15, // bubble radius
+					r: Math.sqrt(d.totalVotes) / 20, // bubble radius
 					county: d.county,
 					backgroundColor: color,
 				};
