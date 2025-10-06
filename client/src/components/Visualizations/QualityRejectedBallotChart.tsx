@@ -1,5 +1,5 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
-import { Bubble } from "react-chartjs-2";
+import { Chart } from "react-chartjs-2";
 
 interface QualityRejectedBallotChartData {
 	county: string;
@@ -28,39 +28,65 @@ const fakeData: QualityRejectedBallotChartData[] = Array.from(
 	}),
 );
 
-const fakeChartData: ChartData<"bubble", BubbleDataPoint[], unknown> = {
-	datasets: [
-		{
-			label: "Counties",
-			data: fakeData.map((d) => {
-				const total =
-					d.absenteeCounted +
-					d.earlyInPerson +
-					d.electionDay +
-					d.provisionalCounted;
+const fakeChartData: ChartData<"bubble" | "line", BubbleDataPoint[], unknown> =
+	{
+		datasets: [
+			{
+				label: "Counties",
+				data: fakeData.map((d) => {
+					const total =
+						d.absenteeCounted +
+						d.earlyInPerson +
+						d.electionDay +
+						d.provisionalCounted;
 
-				const rejectedTotal =
-					d.rejectedMail + d.rejectedProvisional + d.rejectedUOCAVA;
+					const rejectedTotal =
+						d.rejectedMail + d.rejectedProvisional + d.rejectedUOCAVA;
 
-				const rejectedPercent = total ? (rejectedTotal / total) * 100 : 0;
+					const rejectedPercent = total ? (rejectedTotal / total) * 100 : 0;
 
-				return {
-					x: d.equipmentQuality,
-					y: rejectedPercent,
-					r: Math.sqrt(total) / 10, // Bubble size scaled by total ballots counted
-					county: d.county,
-				};
-			}),
-			backgroundColor: "rgba(75, 192, 192, 0.6)",
-		},
-	],
-};
+					return {
+						x: d.equipmentQuality,
+						y: rejectedPercent,
+						r: Math.sqrt(total) / 10, // Bubble size scaled by total ballots counted
+						county: d.county,
+					};
+				}),
+				backgroundColor: "rgba(75, 192, 192, 0.6)",
+			},
+			{
+				type: "line",
+				label: "Republican Trend",
+				data: [
+					{ x: 0, y: 15 },
+					{ x: 10, y: 5 },
+				],
+				borderColor: "rgba(255, 99, 132, 1)",
+				borderWidth: 2,
+				fill: false,
+				pointRadius: 0,
+			},
+			{
+				type: "line",
+				label: "Democratic Trend",
+				data: [
+					{ x: 0, y: 5 },
+					{ x: 10, y: 15 },
+				],
+				borderColor: "rgba(54, 162, 235, 1)",
+				borderWidth: 2,
+				fill: false,
+				pointRadius: 0,
+			},
+		],
+	};
 
 // Use case: GUI-25. Bubble chart for voting equipment quality and rejected ballots (required)
 const QualityRejectedBallotChart = () => {
 	return (
-		<Bubble
+		<Chart
 			data={fakeChartData}
+			type="bubble"
 			options={{
 				responsive: true,
 				maintainAspectRatio: false,
