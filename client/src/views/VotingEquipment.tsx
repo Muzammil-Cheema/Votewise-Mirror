@@ -1,6 +1,6 @@
 import InteractiveMap from "../components/MapExplorer/InteractiveMap";
-import { fadeColor } from "../utils";
 import VotingEquipmentStateTable from "../components/Visualizations/VotingEquipmentStateTable";
+import { fadeColor } from "../utils";
 
 const buckets = 11;
 const shades = Array.from({ length: buckets }, (_, i) => i / (buckets - 1));

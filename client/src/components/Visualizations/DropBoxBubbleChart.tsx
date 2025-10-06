@@ -1,4 +1,4 @@
-// Note that data for drop box votes is unavailable for Massachusetts and Oklahoma doesn't use drop boxes at all. 
+// Note that data for drop box votes is unavailable for Massachusetts and Oklahoma doesn't use drop boxes at all.
 
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
@@ -53,12 +53,12 @@ const fakeChartData: ChartData<"bubble", BubbleDataPoint[], unknown> = {
 			backgroundColor: fakeData.map((d) =>
 				d.repVotes > d.demVotes
 					? "rgba(220, 38, 38, 0.6)"
-					: "rgba(37, 99, 235, 0.6)"
+					: "rgba(37, 99, 235, 0.6)",
 			),
 			borderColor: fakeData.map((d) =>
 				d.repVotes > d.demVotes
 					? "rgba(220, 38, 38, 1)"
-					: "rgba(37, 99, 235, 1)"
+					: "rgba(37, 99, 235, 1)",
 			),
 			borderWidth: 1,
 		},
@@ -68,7 +68,7 @@ const fakeChartData: ChartData<"bubble", BubbleDataPoint[], unknown> = {
 // Use case: GUI – Drop Box Voting Bubble Chart
 const DropBoxBubbleChart = () => {
 	return (
-		<div className="card bg-base-200 shadow-sm m-3 h-[500px]">
+		<div className="card bg-base-200 shadow-sm flex-1 min-h-0">
 			<Bubble
 				data={fakeChartData}
 				options={{
@@ -86,7 +86,7 @@ const DropBoxBubbleChart = () => {
 										county: string;
 									};
 									return `${p.county}: GOP=${p.x.toFixed(
-										2
+										2,
 									)}%, Drop Box=${p.y.toFixed(2)}%`;
 								},
 							},

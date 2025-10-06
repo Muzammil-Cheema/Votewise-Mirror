@@ -3,13 +3,15 @@ import EarlyVotingComparisonTable from "../components/Visualizations/EarlyVoting
 import VoterRegistrationComparisonTable from "../components/Visualizations/VoterRegistrationComparisonTable";
 
 const StateComparisons = () => {
-    return <div>
-                <div className="flex min-h-100">
-                    <VoterRegistrationComparisonTable />
-                    <EarlyVotingComparisonTable />
-                </div>
-                <DropBoxBubbleChart />
-            </div>
-}
+	return (
+		<div className="p-4 flex gap-4 flex-col h-full overflow-auto">
+			<div className="flex gap-4">
+				<VoterRegistrationComparisonTable />
+				<EarlyVotingComparisonTable />
+			</div>
+			<DropBoxBubbleChart />
+		</div>
+	);
+};
 
 export default StateComparisons;

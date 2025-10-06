@@ -3,6 +3,7 @@ import { useParams, useSearchParams } from "react-router";
 import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
 import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
 import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
+import EquipmentTrends from "../components/Visualizations/EquipmentTrends";
 import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
 import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
 import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
@@ -15,7 +16,6 @@ import QualityRejectedBallotChart from "../components/Visualizations/QualityReje
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
-import EquipmentTrends from "../components/Visualizations/EquipmentTrends";
 
 const StateView = () => {
 	const { name } = useParams();
