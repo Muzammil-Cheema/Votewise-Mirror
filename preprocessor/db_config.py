@@ -5,7 +5,7 @@ def load_config(path="config.json"):
     # Default configuration
     default_config = {
         "root_dbname": "postgres",
-        "dbname": "Votewise",
+        "dbname": "VoteWise",
         "user": "postgres",
         "password": "password",
         "host": "localhost",

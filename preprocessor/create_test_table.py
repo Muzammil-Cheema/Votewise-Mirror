@@ -4,7 +4,7 @@ from db_config import load_config
 def main(config):
     """Create a test table with sample data"""
     try:
-        # Connect to the Votewise database
+        # Connect to the VoteWise database
         conn = psycopg2.connect(
             dbname=config["dbname"],
             user=config["user"],
