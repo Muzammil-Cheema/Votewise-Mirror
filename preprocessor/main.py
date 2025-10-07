@@ -1,5 +1,6 @@
 import psycopg2
 import argparse
+import pandas as pd
 from psycopg2 import sql
 from db_config import load_config
 from download_eavs import download_file
@@ -40,6 +41,8 @@ if __name__ == "__main__":
             filename="2024_EAVS.xlsx"
         )
 
+        df = pd.read_excel("./data/2024_EAVS.xlsx")
+
         if args.recreate_db:
             conn = connect_db(config)
             conn.autocommit = True
@@ -49,6 +52,8 @@ if __name__ == "__main__":
         # Import and run table creation scripts
         import create_test_table
         create_test_table.main(config)
+        import create_mail_ballots_rejected_table
+        create_mail_ballots_rejected_table.main(config, df)
 
     except Exception as e:
         print("❌ Database operation failed:", e)
