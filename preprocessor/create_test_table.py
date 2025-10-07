@@ -1,53 +1,57 @@
-import json
 import psycopg2
+from db_config import load_config
 
-def load_config(path="config.json"):
-    with open(path, 'r') as f:
-        return json.load(f)
+def main(config):
+    """Create a test table with sample data"""
+    try:
+        # Connect to the Votewise database
+        conn = psycopg2.connect(
+            dbname=config["dbname"],
+            user=config["user"],
+            password=config["password"],
+            host=config["host"],
+            port=config["port"]
+        )
+        conn.autocommit = True
 
-def reset_test_table():
-    cfg = load_config()
+        with conn.cursor() as cur:
+            # Check if table already exists
+            cur.execute("""
+                SELECT EXISTS (
+                    SELECT FROM information_schema.tables
+                    WHERE table_name = 'test_table'
+                )
+            """)
+            table_exists = cur.fetchone()[0]
 
-    conn = psycopg2.connect(
-        dbname="VoteWise",
-        user=cfg["user"],
-        password=cfg["password"],
-        host="localhost",
-        port=5432
-    )
-    cur = conn.cursor()
+            # Create test table
+            cur.execute("""
+                CREATE TABLE IF NOT EXISTS test_table (
+                    id SERIAL PRIMARY KEY,
+                    name VARCHAR(100),
+                    value INTEGER,
+                    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            print("✅ Created test_table")
 
-    # Drop old table
-    cur.execute("DROP TABLE IF EXISTS test_table;")
+            # Insert sample data only if table was just created
+            if not table_exists:
+                cur.execute("""
+                    INSERT INTO test_table (name, value) VALUES
+                    ('Sample 1', 100),
+                    ('Sample 2', 200),
+                    ('Sample 3', 300)
+                """)
+                print("✅ Inserted test data")
+            else:
+                print("➡️ Skipped test data insertion (table already existed)")
 
-    # Create new table
-    cur.execute("""
-        CREATE TABLE test_table (
-            id SERIAL PRIMARY KEY,
-            name TEXT NOT NULL,
-            age INT
-        );
-    """)
+        conn.close()
 
-    # Insert some test data
-    sample_data = [
-        ("Alice", 30),
-        ("Bob", 25),
-        ("Charlie", 35),
-    ]
-    cur.executemany("INSERT INTO test_table (name, age) VALUES (%s, %s);", sample_data)
-
-    # Commit changes
-    conn.commit()
-
-    # Verify
-    cur.execute("SELECT * FROM test_table;")
-    for row in cur.fetchall():
-        print(row)
-
-    # Cleanup
-    cur.close()
-    conn.close()
+    except Exception as e:
+        print(f"❌ Failed to create test table: {e}")
 
 if __name__ == "__main__":
-    reset_test_table()
+    config = load_config()
+    main(config)

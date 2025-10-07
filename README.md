@@ -17,7 +17,8 @@ The preprocessor handles data scraping and table generation to keep our voting i
 1. Navigate to the `preprocessor/` directory
 2. Install dependencies: `pip install -r requirements.txt`
 3. Create a `config.json` file with your postgres `user` and `password`
-4. Run the scripts to generate fresh data tables
+4. Run the `main.py` script to download EAVS database and populate the VoteWise database.
+   - Optionally, you can pass `--recreate-db` into `main.py` to drop the database and rebuild it from scratch.
 
 ## 🗄️ Database
 
@@ -29,7 +30,7 @@ We use PostgreSQL to store all the data.
 
 1. Open pgAdmin4
 2. Create a new database named `VoteWise` on your server
-3. You're all set! The server will handle the rest of the database setup
+3. You're all set! The preprocessor will handle the rest of the database setup
 
 ## ⚙️ Server
 
