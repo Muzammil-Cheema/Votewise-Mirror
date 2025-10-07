@@ -18,7 +18,7 @@ const fakeData = ["2016", "2020", "2024"].reduce<
 			{
 				label: year,
 				data: Array.from({ length: 4 }, () => Math.floor(Math.random() * 100)),
-				backgroundColor: `hsl(${Math.floor(Math.random() * 360)}, 70%, 50%)`,
+				backgroundColor: "rgba(150, 150, 150, 0.7)",
 			},
 		],
 	};

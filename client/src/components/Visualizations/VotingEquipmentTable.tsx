@@ -1,6 +1,6 @@
 // GUI-6. State voting equipment summary (required)
 
-import Table from "./Table";
+import Table from "../Table";
 
 type CertificationType =
 	| "VVSG 2.0 Certified"

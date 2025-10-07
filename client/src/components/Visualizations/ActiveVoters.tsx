@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import Table from "./Table";
+import Table from "../Table";
 
 type Party = "D" | "R";
 type VoterRow = { id: string; fullName: string; party: Party };

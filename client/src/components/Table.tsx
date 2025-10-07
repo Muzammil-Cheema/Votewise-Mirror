@@ -41,8 +41,19 @@ const Table = <T extends object>({
 			? (Object.keys(data[0]) as Exclude<keyof T, symbol>[])
 			: []);
 
+	const getCellClass = (value: unknown) => {
+		switch (typeof value) {
+			case "boolean":
+				return "flex justify-center items-center h-full";
+			case "number":
+				return "text-right";
+			default:
+				return "text-left";
+		}
+	};
+
 	return (
-		<div className="w-full h-full">
+		<div className="w-full h-full flex flex-col items-stretch overflow-y-hidden">
 			<div className="overflow-x-auto w-full h-full">
 				<table className="table table-pin-rows h-full" style={style}>
 					<thead>
@@ -56,7 +67,10 @@ const Table = <T extends object>({
 						{paginatedData.map((row) => (
 							<tr key={String(row[rowKey])}>
 								{renderedFields.map((field) => (
-									<td key={`${rowKey}:${field}`}>
+									<td
+										key={`${rowKey}:${field}`}
+										className={getCellClass(row[field])}
+									>
 										{(() => {
 											if (renderers[field])
 												return renderers[field](row[field], row);
@@ -69,50 +83,42 @@ const Table = <T extends object>({
 							</tr>
 						))}
 					</tbody>
-					{pagination && totalPages > 1 && (
-						<tfoot>
-							<tr>
-								<td colSpan={renderedFields.length}>
-									<div className="join flex">
-										<button
-											type="button"
-											className={`flex-1 btn join-item btn-sm ${currentPage === 1 ? "btn-disabled" : ""}`}
-											disabled={currentPage === 1}
-											onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-										>
-											<ChevronLeft />
-										</button>
-										{pages.map((page) => (
-											<button
-												key={page}
-												type="button"
-												className={`flex-1 btn join-item btn-sm ${
-													page === currentPage ? "btn-active" : ""
-												}`}
-												onClick={() => setCurrentPage(page)}
-											>
-												{page}
-											</button>
-										))}
-										<button
-											type="button"
-											className={`flex-1 btn join-item btn-sm ${
-												currentPage === totalPages ? "btn-disabled" : ""
-											}`}
-											disabled={currentPage === totalPages}
-											onClick={() =>
-												setCurrentPage((p) => Math.min(totalPages, p + 1))
-											}
-										>
-											<ChevronRight />
-										</button>
-									</div>
-								</td>
-							</tr>
-						</tfoot>
-					)}
 				</table>
 			</div>
+			{pagination && totalPages > 1 && (
+				<div className="join flex">
+					<button
+						type="button"
+						className={`flex-1 btn join-item btn-sm ${currentPage === 1 ? "btn-disabled" : ""}`}
+						disabled={currentPage === 1}
+						onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+					>
+						<ChevronLeft />
+					</button>
+					{pages.map((page) => (
+						<button
+							key={page}
+							type="button"
+							className={`flex-1 btn join-item btn-sm ${
+								page === currentPage ? "btn-active" : ""
+							}`}
+							onClick={() => setCurrentPage(page)}
+						>
+							{page}
+						</button>
+					))}
+					<button
+						type="button"
+						className={`flex-1 btn join-item btn-sm ${
+							currentPage === totalPages ? "btn-disabled" : ""
+						}`}
+						disabled={currentPage === totalPages}
+						onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+					>
+						<ChevronRight />
+					</button>
+				</div>
+			)}
 		</div>
 	);
 };

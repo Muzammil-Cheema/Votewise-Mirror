@@ -1,6 +1,6 @@
 import states from "../../data/statesList";
 import { randomFloat } from "../../utils";
-import Table from "./Table";
+import Table from "../Table";
 
 const formatNumber = (value: unknown) => (value as number).toLocaleString();
 const formatPercent = (value: unknown) => `${(value as number).toFixed(2)}%`;

@@ -1,6 +1,6 @@
 import states from "../../data/statesList";
 import { randomFloat } from "../../utils";
-import Table from "./Table";
+import Table from "../Table";
 
 // Compare our two chosen Democratic v. Republican states' early voting stats
 interface EarlyVotingComparisonTableItem {

@@ -1,6 +1,6 @@
 import { Link } from "react-router";
 import states from "../../data/statesList";
-import Table from "./Table";
+import Table from "../Table";
 
 interface VotingEquipmentStateTableItem {
 	id: number;
