@@ -118,7 +118,7 @@ export default function ActiveVoters({
 				<Table<VoterRow>
 					data={rows}
 					rowKey="id"
-					pagination
+					pagination={true}
 					pageSize={pageSize}
 					fields={["party", "fullName"]}
 					headers={{ party: "Party", fullName: "Full Name" }}

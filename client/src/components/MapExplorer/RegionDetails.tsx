@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router";
 import ActiveVoters from "../Visualizations/ActiveVoters";
+import statesMetaData from "../../data/statesMetadata.json"
 
 interface RegionDetailsProps {
 	selectedState: string | null;
@@ -20,7 +21,7 @@ const RegionDetails = ({
 }: RegionDetailsProps) => {
 	const [showOkVoters, setShowOkVoters] = useState(false);
 
-	const isOklahoma = (selectedState ?? "").trim().toLowerCase() === "oklahoma";
+	const isVoterRegistration = (selectedState ?? "").trim().toLowerCase() === statesMetaData.voterRegistrationState.trim().toLowerCase();
 
 	const exitRegionDetails = () => {
 		setSelectedState(null);
@@ -28,7 +29,7 @@ const RegionDetails = ({
 		setShowOkVoters(false);
 	};
 
-	const unitReady = isOklahoma && !!selectedCounty;
+	const unitReady = isVoterRegistration && !!selectedCounty;
 	const unitId = unitReady ? `Oklahoma::${selectedCounty}` : "";
 	const unitName = unitReady ? `${selectedCounty} County, Oklahoma` : "";
 
@@ -50,8 +51,8 @@ const RegionDetails = ({
 				<div className="flex-1 text-end" />
 			</div>
 
-			{/* Oklahoma-only toggle buttons */}
-			{isOklahoma && (
+			{/* Indiana-only toggle buttons */}
+			{isVoterRegistration && (
 				<div className="flex gap-2">
 					{!showOkVoters ? (
 						<button

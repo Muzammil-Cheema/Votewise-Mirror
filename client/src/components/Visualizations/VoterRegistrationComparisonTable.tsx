@@ -19,7 +19,7 @@ interface VoterRegistrationComparisonTableItem {
 const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
 	statesMetadata.states,
 )
-	.filter((s) => s === "Massachusetts" || s === "Oklahoma")
+	.filter((state) => state === statesMetadata.votingAnalysisDemocrat || state === statesMetadata.votingAnalysisRepublican)
 	.map((state, i) => {
 		const VEP = Math.floor(500000 + Math.random() * 2000000);
 		const totalReg = Math.floor(randomFloat(0.29039851, 0.8308914) * VEP);
@@ -75,16 +75,9 @@ const VoterRegistrationComparisonTable = () => {
 				<h2 className="card-title"> Voter Registration Comparison</h2>
 				<p>
 					A comparison of voter registration statistics between a Republican
-					dominated state (Oklahoma) and a Democrat dominated state
-					(Massachusetts). We use voter eligible population (VEP) numbers from
-					the{" "}
-					<a
-						className="link"
-						href="https://election.lab.ufl.edu/2024-general-election-turnout/"
-					>
-						UF Election Project
-					</a>
-					.
+					dominated state ({statesMetadata.votingAnalysisRepublican}) and a Democrat dominated state
+					({statesMetadata.votingAnalysisDemocrat}). We use voter eligible population (VEP) numbers from
+					the <a className="link" href="https://election.lab.ufl.edu/2024-general-election-turnout/"> UF Election Project</a>.
 				</p>
 			</div>
 		</div>

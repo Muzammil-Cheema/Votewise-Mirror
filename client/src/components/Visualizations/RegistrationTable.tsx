@@ -2,7 +2,7 @@ import { useState } from "react";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 // ---- mock data shared by table (keep or replace later) ----
-const mockData = [
+const fakeData = [
 	{
 		id: "A",
 		unit: "County A",
@@ -116,7 +116,7 @@ const VoterRegistration = () => {
 								</tr>
 							</thead>
 							<tbody>
-								{mockData.map((r) => (
+								{fakeData.map((r) => (
 									<tr
 										key={r.id}
 										onClick={() => setSelected(r.id)}
@@ -141,13 +141,13 @@ const VoterRegistration = () => {
 			{selected && (
 				<div className="mt-4 bg-gray-800 rounded-xl p-4">
 					<h3 className="text-lg font-semibold mb-2">
-						Details for {mockData.find((u) => u.id === selected)?.unit}
+						Details for {fakeData.find((u) => u.id === selected)?.unit}
 					</h3>
 					<p>
 						Registration Rate:{" "}
 						<span className="font-semibold">
 							{(
-								(mockData.find((u) => u.id === selected)?.regRate ?? 0) * 100
+								(fakeData.find((u) => u.id === selected)?.regRate ?? 0) * 100
 							).toFixed(1)}
 							%
 						</span>

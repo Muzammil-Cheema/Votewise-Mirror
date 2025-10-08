@@ -1,8 +1,6 @@
-// Note that data for drop box votes is unavailable for Massachusetts and Oklahoma doesn't use drop boxes at all.
-
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
-import { randomFloat } from "../../utils"; // adjust import path if needed
+import { randomFloat } from "../../utils";
 
 // Each EAVS geographic unit (e.g., county)
 interface DropBoxUnitData {
@@ -14,7 +12,7 @@ interface DropBoxUnitData {
 }
 
 // Generate fake data for 50 counties
-const fakeData: DropBoxUnitData[] = Array.from({ length: 427 }, (_, i) => {
+const fakeData: DropBoxUnitData[] = Array.from({ length: 278 }, (_, i) => {
 	const totalVotes = Math.floor(randomFloat(20000, 100000));
 	const repShare = randomFloat(0.1, 0.9); // 10–90% Republican share
 	const repVotes = Math.floor(totalVotes * repShare);

@@ -91,7 +91,7 @@ const StateGeoJSON = ({
 					statesMetadata.detailedStates.includes(
 						feature?.properties?.NAME || "",
 					)
-						? 5
+						? 4
 						: 1,
 				color: "#666",
 				outline: "none",
