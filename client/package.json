@@ -7,10 +7,12 @@
 		"dev": "npx vite",
 		"build": "npx tsc -b && npx vite build",
 		"preview": "npx vite preview",
-		"check": "npx @biomejs/biome check --write"
+		"check": "npx @biomejs/biome check --write",
+		"orval": "npx orval && npx biome check src/api --write"
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.14",
+		"@tanstack/react-query": "^5.90.2",
 		"axios": "^1.12.2",
 		"chart.js": "^4.5.0",
 		"daisyui": "^5.1.27",
@@ -26,6 +28,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.2.5",
+		"@orval/core": "^7.13.2",
 		"@types/leaflet": "^1.9.20",
 		"@types/react": "^19.2.0",
 		"@types/react-dom": "^19.2.0",
