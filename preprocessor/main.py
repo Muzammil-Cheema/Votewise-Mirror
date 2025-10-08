@@ -20,12 +20,12 @@ def recreate_db(conn, config):
     db_name = config["dbname"]
     with conn.cursor() as cur:
         cur.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(db_name)))
-        print(f"Dropped database {db_name} if it existed.")
+        print(f"ℹ️ Dropped database {db_name} if it existed.")
 
         cur.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
-        print(f"Created database {db_name}.")
+        print(f"✅ Created database {db_name}!")
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="VoteWise data preprocessor")
     parser.add_argument("--recreate-db", action="store_true", help="Drop and recreate the database")
     args = parser.parse_args()
@@ -41,6 +41,7 @@ if __name__ == "__main__":
             filename="2024_EAVS.xlsx"
         )
 
+        print("📥 Loading EAVS data...")
         df = pd.read_excel("./data/2024_EAVS.xlsx")
 
         if args.recreate_db:
@@ -49,11 +50,16 @@ if __name__ == "__main__":
             recreate_db(conn, config)
             conn.close()
 
+        print("")
+
         # Import and run table creation scripts
-        import create_test_table
+        from tables import create_test_table
         create_test_table.main(config)
-        import create_mail_ballots_rejected_table
+        from tables import create_mail_ballots_rejected_table
         create_mail_ballots_rejected_table.main(config, df)
 
     except Exception as e:
         print("❌ Database operation failed:", e)
+
+if __name__ == "__main__":
+    main()
