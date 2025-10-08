@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import states from "../../data/statesList";
+import statesMetadata from "../../data/statesMetadata.json";
 import Table from "../Table";
 
 interface VotingEquipmentStateTableItem {
@@ -11,7 +11,9 @@ interface VotingEquipmentStateTableItem {
 	scanner: number;
 }
 
-const fakeData: VotingEquipmentStateTableItem[] = states.map((state, i) => ({
+const fakeData: VotingEquipmentStateTableItem[] = Object.keys(
+	statesMetadata.states,
+).map((state, i) => ({
 	id: i,
 	state,
 	DREWithoutVVPAT: Math.floor(Math.random() * 100),

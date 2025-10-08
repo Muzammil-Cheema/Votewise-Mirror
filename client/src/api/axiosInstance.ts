@@ -13,5 +13,5 @@ const axiosClient = Axios.create({
 useDateReviver(axiosClient);
 
 export const axiosInstance = <T>(config: AxiosRequestConfig): Promise<T> => {
-	return axiosClient.request<T>(config).then((response) => response.data);
+	return axiosClient(config).then(({ data }) => data);
 };

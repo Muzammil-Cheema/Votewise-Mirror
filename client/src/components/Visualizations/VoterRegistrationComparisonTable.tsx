@@ -1,4 +1,4 @@
-import states from "../../data/statesList";
+import statesMetadata from "../../data/statesMetadata.json";
 import { randomFloat } from "../../utils";
 import Table from "../Table";
 
@@ -16,7 +16,9 @@ interface VoterRegistrationComparisonTableItem {
 	turnoutPercent: number;
 }
 
-const fakeData: VoterRegistrationComparisonTableItem[] = states
+const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
+	statesMetadata.states,
+)
 	.filter((s) => s === "Massachusetts" || s === "Oklahoma")
 	.map((state, i) => {
 		const VEP = Math.floor(500000 + Math.random() * 2000000);

@@ -1,4 +1,4 @@
-import states from "../../data/statesList";
+import statesMetadata from "../../data/statesMetadata.json";
 import { randomFloat } from "../../utils";
 import Table from "../Table";
 
@@ -12,7 +12,9 @@ interface EarlyVotingComparisonTableItem {
 	mailEarly: number;
 }
 
-const fakeData: EarlyVotingComparisonTableItem[] = states
+const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
+	statesMetadata.states,
+)
 	.filter((s) => s === "Massachusetts" || s === "Oklahoma")
 	.map((state, i) => {
 		const totalVotes = Math.floor(5000 + Math.random() * 50000);

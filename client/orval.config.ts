@@ -8,6 +8,7 @@ export default {
 			override: {
 				mutator: { path: "./src/api/axiosInstance.ts", name: "axiosInstance" },
 			},
+			prettier: false,
 		},
 	},
 };

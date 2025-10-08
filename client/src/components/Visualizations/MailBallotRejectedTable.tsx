@@ -1,80 +1,75 @@
+import { useGetMailBallotsRejected } from "../../api/test-controller/test-controller";
 import Table from "../Table";
 
-interface MailBallotRejectedTableItem {
-	id: number;
-	regionName: string;
-	Late: number;
-	MissingVoterSignature: number;
-	MissingWitnessSignature: number;
-	NonMatchingVoterSignature: number;
-	UnofficialEnvelope: number;
-	NoSecrecyEnvelope: number;
-	MultipleBallots: number;
-	EnvelopeNotSealed: number;
-	NoPostmark: number;
-	NoResidentAddress: number;
-	VoterDeceased: number;
-	MissingDocumentation: number;
-	VoterNotEligible: number;
-	NoBallotApplication: number;
-	Other: number;
+interface MailBallotRejectedTableProps {
+	className?: string;
+	stateAbbr: string;
 }
-const fakeData: MailBallotRejectedTableItem[] = Array.from(
-	{ length: 50 },
-	(_, i) => ({
-		id: i,
-		regionName: `Region ${i + 1}`,
-		Late: Math.floor(Math.random() * 100),
-		MissingVoterSignature: Math.floor(Math.random() * 100),
-		MissingWitnessSignature: Math.floor(Math.random() * 100),
-		NonMatchingVoterSignature: Math.floor(Math.random() * 100),
-		UnofficialEnvelope: Math.floor(Math.random() * 100),
-		NoSecrecyEnvelope: Math.floor(Math.random() * 100),
-		MultipleBallots: Math.floor(Math.random() * 100),
-		EnvelopeNotSealed: Math.floor(Math.random() * 100),
-		NoPostmark: Math.floor(Math.random() * 100),
-		NoResidentAddress: Math.floor(Math.random() * 100),
-		VoterDeceased: Math.floor(Math.random() * 100),
-		MissingDocumentation: Math.floor(Math.random() * 100),
-		VoterNotEligible: Math.floor(Math.random() * 100),
-		NoBallotApplication: Math.floor(Math.random() * 100),
-		Other: Math.floor(Math.random() * 100),
-	}),
-);
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
-const MailBallotRejectedTable = () => {
+const MailBallotRejectedTable = ({
+	className,
+	stateAbbr,
+}: MailBallotRejectedTableProps) => {
+	const { data, error, isLoading } = useGetMailBallotsRejected({
+		stateAbbr,
+	});
+
 	return (
-		<div className="card bg-base-200 shadow-sm">
-			<figure className="min-h-80 p-4 pb-0">
-				<Table
-					data={fakeData}
-					fields={
-						Object.keys(fakeData[0]) as (keyof MailBallotRejectedTableItem)[]
-					}
-					headers={{
-						id: "ID",
-						regionName: "Region Name",
-						Late: "Late",
-						MissingVoterSignature: "Missing Voter Signature",
-						MissingWitnessSignature: "Missing Witness Signature",
-						NonMatchingVoterSignature: "Non-Matching Voter Signature",
-						UnofficialEnvelope: "Unofficial Envelope",
-						NoSecrecyEnvelope: "No Secrecy Envelope",
-						MultipleBallots: "Multiple Ballots",
-						EnvelopeNotSealed: "Envelope Not Sealed",
-						NoPostmark: "No Postmark",
-						NoResidentAddress: "No Resident Address",
-						VoterDeceased: "Voter Deceased",
-						MissingDocumentation: "Missing Documentation",
-						VoterNotEligible: "Voter Not Eligible",
-						NoBallotApplication: "No Ballot Application",
-						Other: "Other",
-					}}
-					rowKey="id"
-					pagination={true}
-					pageSize={10}
-				/>
+		<div className={`card bg-base-200 shadow-sm ${className ?? ""}`}>
+			<figure className="p-4 pb-0">
+				{isLoading && <div>Loading...</div>}
+				{!!error && <div>Error loading data.</div>}
+				{data && data.length === 0 && <div>No data available.</div>}
+				{data && data.length > 0 && (
+					<Table
+						className="w-full"
+						data={data}
+						fields={[
+							"jurisdictionName",
+							"c9a",
+							"c9b",
+							"c9c",
+							"c9d",
+							"c9e",
+							"c9f",
+							"c9g",
+							"c9h",
+							"c9i",
+							"c9j",
+							"c9k",
+							"c9l",
+							"c9m",
+							"c9n",
+							"c9o",
+							"c9p",
+							"c9q",
+						]}
+						headers={{
+							jurisdictionName: "Jurisdiction",
+							c9a: "Total Mail Ballots Rejected",
+							c9b: "Rejected Because Late",
+							c9c: "Rejected Because Missing Voter Signature",
+							c9d: "Rejected Because Missing Witness Signature",
+							c9e: "Rejected Because Non-Matching Voter Signature",
+							c9f: "Rejected Because Unofficial Envelope",
+							c9g: "Rejected Because Ballot Missing from Envelope",
+							c9h: "Rejected Because No Secrecy Envelope",
+							c9i: "Rejected Because Multiple Ballots in One Envelope",
+							c9j: "Rejected Because Envelope Not Sealed",
+							c9k: "Rejected Because No Postmark",
+							c9l: "Rejected Because No Resident Address on Envelope",
+							c9m: "Rejected Because Voter Deceased",
+							c9n: "Rejected Because Voter Already Voted",
+							c9o: "Rejected Because Missing Documentation",
+							c9p: "Rejected Because Voter Not Eligible",
+							c9q: "Rejected Because No Ballot Application",
+						}}
+						rowKey="fipscode"
+						pagination={true}
+						pageSize={8}
+					/>
+				)}
 			</figure>
 			<div className="card-body">
 				<h2 className="card-title">Mail Ballots Rejected by Region</h2>

@@ -7,6 +7,7 @@ export interface TableProps<T extends object> {
 	rowKey: Exclude<keyof T, symbol>;
 	data: T[];
 	style?: React.CSSProperties;
+	className?: string;
 	pagination?: boolean;
 	pageSize?: number;
 	renderers?: Partial<
@@ -18,6 +19,7 @@ export interface TableProps<T extends object> {
 }
 
 const Table = <T extends object>({
+	className,
 	fields,
 	headers = {},
 	data,
@@ -42,20 +44,23 @@ const Table = <T extends object>({
 			: []);
 
 	const getCellClass = (value: unknown) => {
+		if (value === null) return "text-right italic text-gray-500";
 		switch (typeof value) {
 			case "boolean":
 				return "flex justify-center items-center h-full";
 			case "number":
 				return "text-right";
+			case "string":
+				return "text-left";
 			default:
 				return "text-left";
 		}
 	};
 
 	return (
-		<div className="w-full h-full flex flex-col items-stretch overflow-y-hidden">
-			<div className="overflow-x-auto w-full h-full">
-				<table className="table table-pin-rows h-full" style={style}>
+		<div className={`flex flex-col w-full ${className ?? ""}`}>
+			<div className="overflow-x-auto">
+				<table className="table table-sm table-pin-rows w-max" style={style}>
 					<thead>
 						<tr>
 							{renderedFields.map((field) => (
@@ -74,6 +79,7 @@ const Table = <T extends object>({
 										{(() => {
 											if (renderers[field])
 												return renderers[field](row[field], row);
+											if (row[field] === null) return "N/A";
 											if (row[field] === true) return <CheckCircleIcon />;
 											if (row[field] === false) return <X />;
 											return String(row[field]);

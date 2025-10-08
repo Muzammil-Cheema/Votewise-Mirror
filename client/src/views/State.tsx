@@ -16,10 +16,14 @@ import QualityRejectedBallotChart from "../components/Visualizations/QualityReje
 import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import statesMetadata from "../data/statesMetadata.json";
 
 const StateView = () => {
 	const { name } = useParams();
 	const selectedState = decodeURIComponent(name || "");
+	const selectedStateAbbr = (statesMetadata.states as Record<string, string>)[
+		selectedState
+	];
 	const [searchParams] = useSearchParams();
 	const tabParam = searchParams.get("tab");
 
@@ -74,11 +78,15 @@ const StateView = () => {
 				);
 			case "Mail Ballots Rejected":
 				return (
-					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-						<MailBallotRejectedChart />
-						<MailBallotRejectedTable />
-						<MailBallotRejectedChoropleth selectedState={selectedState} />
-					</div>
+					<>
+						<MailBallotRejectedChoropleth
+							selectedState={selectedState}
+							stateAbbr={selectedStateAbbr}
+							className="row-span-2"
+						/>
+						<MailBallotRejectedChart stateAbbr={selectedStateAbbr} />
+						<MailBallotRejectedTable stateAbbr={selectedStateAbbr} />
+					</>
 				);
 			case "Models":
 				return <VotingEquipmentTable />;
@@ -94,7 +102,7 @@ const StateView = () => {
 	};
 
 	return (
-		<div className="flex h-full w-full">
+		<div className="flex h-full w-full items-stretch">
 			<div className="w-56 h-full bg-base-200">
 				{Object.keys(options).map((option) => (
 					<ul className="menu menu-md w-full" key={option}>
@@ -116,7 +124,9 @@ const StateView = () => {
 					</ul>
 				))}
 			</div>
-			<div className="p-4 overflow-auto flex-1">{tabContent()}</div>
+			<div className="p-4 flex-1 grid grid-cols-2 gap-4 overflow-auto">
+				{tabContent()}
+			</div>
 		</div>
 	);
 };
