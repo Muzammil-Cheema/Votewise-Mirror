@@ -52,29 +52,38 @@ const StateView = () => {
 		switch (selectedTab) {
 			case "Provisional Ballots":
 				return (
-					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+					<>
+						<ProvisionalBallotChoropleth
+							selectedState={selectedState}
+							className="row-span-2"
+						/>
 						<ProvisionalBallotChart />
 						<ProvisionalBallotTable />
-						<ProvisionalBallotChoropleth selectedState={selectedState} />
-					</div>
+					</>
 				);
 			case "Active Voters":
 				return (
-					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+					<>
+						<ActiveVoterChoropleth
+							selectedState={selectedState}
+							className="row-span-2"
+						/>
 						<ActiveVoterChart />
 						<ActiveVoterTable />
-						<ActiveVoterChoropleth selectedState={selectedState} />
-					</div>
+					</>
 				);
 			case "Voter Registration":
 				return <VoterRegistrationChart />;
 			case "Pollbook Deletions":
 				return (
-					<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+					<>
+						<PollbookDeletionChoropleth
+							selectedState={selectedState}
+							className="row-span-2"
+						/>
 						<PollbookDeletionChart />
 						<ActiveVoterTable />
-						<PollbookDeletionChoropleth selectedState={selectedState} />
-					</div>
+					</>
 				);
 			case "Mail Ballots Rejected":
 				return (

@@ -3,6 +3,7 @@ import { fadeColor, type BrewerPaletteName } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
+	className?: string;
 	selectedState: string;
 	buckets?: number;
 	color?: BrewerPaletteName;
@@ -10,9 +11,10 @@ interface ProvisionalBallotChoroplethProps {
 
 // Use case: GUI-5. Provisional ballot choropleth map (required)
 const ProvisionalBallotChoropleth = ({
+	className = "",
 	selectedState,
 	buckets = 6,
-	color = "YlOrRd",
+	color = "YlGnBu",
 }: ProvisionalBallotChoroplethProps) => {
 	const { getCountiesInState } = useGeoJSON();
 	const countyChoroplethData = getCountiesInState(
@@ -26,7 +28,7 @@ const ProvisionalBallotChoropleth = ({
 
 	return (
 		<InteractiveMap
-			className="card shadow-sm"
+			className={`card shadow-sm ${className}`}
 			selectedCounty={null}
 			selectedState={selectedState}
 			countyChoroplethData={countyChoroplethData}

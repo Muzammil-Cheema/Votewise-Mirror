@@ -1,4 +1,11 @@
-import { CheckCircleIcon, ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+	CheckCircleIcon,
+	ChevronLeft,
+	ChevronRight,
+	ChevronsLeft,
+	ChevronsRight,
+	X,
+} from "lucide-react";
 import { useState } from "react";
 
 export interface TableProps<T extends object> {
@@ -30,11 +37,31 @@ const Table = <T extends object>({
 	renderers = {},
 }: TableProps<T>) => {
 	const [currentPage, setCurrentPage] = useState(1);
-	const totalPages = Math.ceil(data.length / pageSize);
-	const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+	const [rowsPerPage, setRowsPerPage] = useState(pageSize);
+	const totalPages = Math.ceil(data.length / rowsPerPage);
+
+	// Calculate the range of pages to display
+	const maxVisiblePages = 5;
+	const getPageRange = () => {
+		const halfRange = Math.floor(maxVisiblePages / 2);
+		let startPage = Math.max(1, currentPage - halfRange);
+		const endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+
+		// Adjust start if we're near the end
+		if (endPage - startPage < maxVisiblePages - 1) {
+			startPage = Math.max(1, endPage - maxVisiblePages + 1);
+		}
+
+		return Array.from(
+			{ length: endPage - startPage + 1 },
+			(_, i) => startPage + i,
+		);
+	};
+
+	const pages = getPageRange();
 
 	const paginatedData = pagination
-		? data.slice((currentPage - 1) * pageSize, currentPage * pageSize)
+		? data.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage)
 		: data;
 
 	const renderedFields =
@@ -61,7 +88,7 @@ const Table = <T extends object>({
 	return (
 		<div className={`flex flex-col w-full ${className ?? ""}`}>
 			<div className="overflow-x-auto">
-				<table className="table table-sm table-pin-rows w-max" style={style}>
+				<table className="table table-sm table-pin-rows w-full" style={style}>
 					<thead>
 						<tr>
 							{renderedFields.map((field) => (
@@ -94,37 +121,77 @@ const Table = <T extends object>({
 				</table>
 			</div>
 			{pagination && totalPages > 1 && (
-				<div className="join flex">
-					<button
-						type="button"
-						className={`flex-1 btn join-item btn-sm ${currentPage === 1 ? "btn-disabled" : ""}`}
-						disabled={currentPage === 1}
-						onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-					>
-						<ChevronLeft />
-					</button>
-					{pages.map((page) => (
-						<button
-							key={page}
-							type="button"
-							className={`flex-1 btn join-item btn-sm ${
-								page === currentPage ? "btn-active" : ""
-							}`}
-							onClick={() => setCurrentPage(page)}
+				<div className="flex justify-between items-center">
+					<div className="flex items-center gap-2">
+						<select
+							className="select select-sm select-bordered"
+							value={rowsPerPage}
+							onChange={(e) => {
+								setRowsPerPage(Number(e.target.value));
+								setCurrentPage(1);
+							}}
 						>
-							{page}
+							<option value={5}>5</option>
+							<option value={10}>10</option>
+							<option value={25}>25</option>
+							<option value={50}>50</option>
+							<option value={100}>100</option>
+						</select>
+					</div>
+					<div className="join">
+						<button
+							type="button"
+							className={`btn join-item btn-sm ${currentPage === 1 ? "btn-disabled" : ""}`}
+							disabled={currentPage === 1}
+							onClick={() => setCurrentPage(1)}
+							title="First page"
+						>
+							<ChevronsLeft />
 						</button>
-					))}
-					<button
-						type="button"
-						className={`flex-1 btn join-item btn-sm ${
-							currentPage === totalPages ? "btn-disabled" : ""
-						}`}
-						disabled={currentPage === totalPages}
-						onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
-					>
-						<ChevronRight />
-					</button>
+						<button
+							type="button"
+							className={`btn join-item btn-sm ${currentPage === 1 ? "btn-disabled" : ""}`}
+							disabled={currentPage === 1}
+							onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+							title="Previous page"
+						>
+							<ChevronLeft />
+						</button>
+						{pages.map((page) => (
+							<button
+								key={page}
+								type="button"
+								className={`btn join-item btn-sm ${
+									page === currentPage ? "btn-active" : ""
+								}`}
+								onClick={() => setCurrentPage(page)}
+							>
+								{page}
+							</button>
+						))}
+						<button
+							type="button"
+							className={`btn join-item btn-sm ${
+								currentPage === totalPages ? "btn-disabled" : ""
+							}`}
+							disabled={currentPage === totalPages}
+							onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+							title="Next page"
+						>
+							<ChevronRight />
+						</button>
+						<button
+							type="button"
+							className={`btn join-item btn-sm ${
+								currentPage === totalPages ? "btn-disabled" : ""
+							}`}
+							disabled={currentPage === totalPages}
+							onClick={() => setCurrentPage(totalPages)}
+							title="Last page"
+						>
+							<ChevronsRight />
+						</button>
+					</div>
 				</div>
 			)}
 		</div>

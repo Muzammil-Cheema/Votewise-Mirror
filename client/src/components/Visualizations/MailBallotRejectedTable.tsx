@@ -19,18 +19,17 @@ const MailBallotRejectedTable = ({
 		<div
 			className={`card bg-base-200 shadow-sm overflow-auto ${className ?? ""}`}
 		>
-			<figure className="p-4 pb-0">
+			<figure className="p-4 h-full">
 				{isLoading && <div>Loading...</div>}
 				{!!error && <div>Error loading data.</div>}
 				{data && data.length === 0 && <div>No data available.</div>}
 				{data && data.length > 0 && (
 					<Table
-						className="w-full"
+						className="w-full h-full"
 						data={data}
 						fields={[
 							"jurisdictionName",
 							"totalRejected",
-							"totalCounted",
 							"c9b",
 							"c9c",
 							"c9d",
@@ -51,7 +50,6 @@ const MailBallotRejectedTable = ({
 						headers={{
 							jurisdictionName: "Jurisdiction",
 							totalRejected: "Total Mail Ballots Rejected",
-							totalCounted: "Total Mail Ballots Counted",
 							c9b: "Rejected Because Late",
 							c9c: "Rejected Because Missing Voter Signature",
 							c9d: "Rejected Because Missing Witness Signature",
@@ -71,18 +69,18 @@ const MailBallotRejectedTable = ({
 						}}
 						rowKey="fipscode"
 						pagination={true}
-						pageSize={4}
+						pageSize={5}
 					/>
 				)}
 			</figure>
-			<div className="card-body">
+			{/* <div className="card-body">
 				<h2 className="card-title">Mail Ballots Rejected by Region</h2>
 				<p>
 					Mail ballots rejected by region, providing a regional breakdown.
 					Higher counts may reflect larger populations or differing election-day
 					circumstances.
 				</p>
-			</div>
+			</div> */}
 		</div>
 	);
 };

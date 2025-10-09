@@ -18,7 +18,7 @@ const fakeData: ActiveVoterTableItem[] = Array.from({ length: 50 }, (_, i) => ({
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
 const ProvisionalBallotTable = () => {
 	return (
-		<div className="card bg-base-200 shadow-sm">
+		<div className="card bg-base-200 shadow-sm overflow-auto">
 			<figure className="min-h-80 p-4 pb-0">
 				<Table
 					data={fakeData}
@@ -35,14 +35,14 @@ const ProvisionalBallotTable = () => {
 					pageSize={10}
 				/>
 			</figure>
-			<div className="card-body">
+			{/* <div className="card-body">
 				<h2 className="card-title">Active Voters by Region</h2>
 				<p>
 					Active voters by region, providing a regional breakdown. Higher counts
 					may reflect larger populations or differing election-day
 					circumstances.
 				</p>
-			</div>
+			</div> */}
 		</div>
 	);
 };

@@ -3,6 +3,7 @@ import { fadeColor, type BrewerPaletteName } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 interface PollbookDeletionChoroplethProps {
+	className?: string;
 	selectedState: string;
 	buckets?: number;
 	color?: BrewerPaletteName;
@@ -10,9 +11,10 @@ interface PollbookDeletionChoroplethProps {
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
 const PollbookDeletionChoropleth = ({
+	className = "",
 	selectedState,
 	buckets = 6,
-	color = "YlOrRd",
+	color = "YlGnBu",
 }: PollbookDeletionChoroplethProps) => {
 	const { getCountiesInState } = useGeoJSON();
 	const countyChoroplethData = getCountiesInState(
@@ -26,7 +28,7 @@ const PollbookDeletionChoropleth = ({
 
 	return (
 		<InteractiveMap
-			className="card shadow-sm"
+			className={`card shadow-sm ${className}`}
 			selectedCounty={null}
 			selectedState={selectedState}
 			countyChoroplethData={countyChoroplethData}
