@@ -1,12 +1,12 @@
 import { useGetMailBallotsRejected } from "../../api/test-controller/test-controller";
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
-import { fadeColor } from "../../utils";
+import { fadeColor, type BrewerPaletteName } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 interface MailBallotRejectedChoroplethProps {
 	selectedState: string;
 	buckets?: number;
-	color?: string;
+	color?: BrewerPaletteName;
 	className?: string;
 	stateAbbr: string;
 }
@@ -15,7 +15,7 @@ interface MailBallotRejectedChoroplethProps {
 const MailBallotRejectedChoropleth = ({
 	className,
 	selectedState,
-	color = "#00ff00",
+	color = "YlGnBu",
 	stateAbbr,
 }: MailBallotRejectedChoroplethProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected({
@@ -44,8 +44,6 @@ const MailBallotRejectedChoropleth = ({
 	const getValueColor = (value: number) => {
 		const normalizedValue = value / (shades.at(-1) ?? 1);
 		if (Number.isNaN(normalizedValue)) return fadeColor(color, 0);
-		if (normalizedValue <= 0) return fadeColor(color, 0);
-		if (normalizedValue >= 1) return fadeColor(color, 1);
 		return fadeColor(
 			color,
 			Math.round(normalizedValue * shades.length) / shades.length,

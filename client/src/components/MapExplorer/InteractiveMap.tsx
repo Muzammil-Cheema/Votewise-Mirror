@@ -83,7 +83,7 @@ const StateGeoJSON = ({
 							: 0,
 					) ?? "transparent",
 				fillOpacity:
-					feature?.properties.GEO_ID in (stateChoroplethData ?? {}) ? 0.5 : 0,
+					feature?.properties.GEO_ID in (stateChoroplethData ?? {}) ? 1 : 0,
 				weight:
 					(selectedState &&
 						feature?.properties?.STATE ===
@@ -169,9 +169,7 @@ const CountyGeoJSON = ({
 								: 0,
 						) ?? "transparent",
 					fillOpacity:
-						countyChoroplethData?.[feature?.properties.GEO_ID] != null
-							? 0.5
-							: 0,
+						countyChoroplethData?.[feature?.properties.GEO_ID] != null ? 1 : 0,
 					weight: isSelectedState && isSelectedCounty ? 5 : 1,
 					color: "#666",
 					outline: "none",
@@ -227,8 +225,8 @@ const InteractiveMap = ({
 				<TileLayer
 					url={
 						theme === "light"
-							? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-							: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
+							? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png"
+							: "https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png"
 					}
 					attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
 				/>
@@ -253,6 +251,15 @@ const InteractiveMap = ({
 						countyChoroplethColorScale={countyChoroplethColorScale}
 					/>
 				)}
+				<TileLayer
+					url={
+						theme === "light"
+							? "https://{s}.basemaps.cartocdn.com/rastertiles/voyager_only_labels/{z}/{x}/{y}{r}.png"
+							: "https://{s}.basemaps.cartocdn.com/dark_only_labels/{z}/{x}/{y}{r}.png"
+					}
+					pane="shadowPane"
+					zIndex={650}
+				/>
 			</MapContainer>
 			{children}
 		</div>

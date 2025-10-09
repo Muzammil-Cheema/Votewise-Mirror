@@ -1,18 +1,18 @@
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
-import { fadeColor } from "../../utils";
+import { fadeColor, type BrewerPaletteName } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 interface PollbookDeletionChoroplethProps {
 	selectedState: string;
 	buckets?: number;
-	color?: string;
+	color?: BrewerPaletteName;
 }
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
 const PollbookDeletionChoropleth = ({
 	selectedState,
 	buckets = 6,
-	color = "#00ff00",
+	color = "YlOrRd",
 }: PollbookDeletionChoroplethProps) => {
 	const { getCountiesInState } = useGeoJSON();
 	const countyChoroplethData = getCountiesInState(

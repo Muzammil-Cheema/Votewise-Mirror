@@ -63,7 +63,7 @@ const PollbookDeletionChart = () => {
 
 	return (
 		<div className="card bg-base-200 shadow-sm">
-			<figure className="min-h-80 p-4 pb-0">
+			<figure className="p-4 pb-0">
 				<Bar
 					data={{
 						labels: fields.map((field) => field.label),

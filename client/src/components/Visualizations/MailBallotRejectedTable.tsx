@@ -16,7 +16,9 @@ const MailBallotRejectedTable = ({
 	});
 
 	return (
-		<div className={`card bg-base-200 shadow-sm ${className ?? ""}`}>
+		<div
+			className={`card bg-base-200 shadow-sm overflow-auto ${className ?? ""}`}
+		>
 			<figure className="p-4 pb-0">
 				{isLoading && <div>Loading...</div>}
 				{!!error && <div>Error loading data.</div>}
@@ -69,7 +71,7 @@ const MailBallotRejectedTable = ({
 						}}
 						rowKey="fipscode"
 						pagination={true}
-						pageSize={8}
+						pageSize={4}
 					/>
 				)}
 			</figure>
