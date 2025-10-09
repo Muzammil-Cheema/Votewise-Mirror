@@ -11,7 +11,6 @@ def load_config(path="config.json"):
         "host": "localhost",
         "port": 5432
     }
-
     if not os.path.exists(path):
         # Create default config file if it doesn't exist
         with open(path, 'w') as f:

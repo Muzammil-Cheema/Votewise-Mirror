@@ -14,6 +14,7 @@ def connect_db(config):
         port=config["port"]
     )
     conn.autocommit = True
+    print(conn.cursor().fetchall())
     return conn
 
 def recreate_db(conn, config):
@@ -49,6 +50,8 @@ def main():
             conn.autocommit = True
             recreate_db(conn, config)
             conn.close()
+        else:
+            print("No recreation")
 
         print("")
 

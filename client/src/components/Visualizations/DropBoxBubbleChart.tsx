@@ -17,7 +17,7 @@ const fakeData: DropBoxUnitData[] = Array.from({ length: 278 }, (_, i) => {
 	const repShare = randomFloat(0.1, 0.9); // 10–90% Republican share
 	const repVotes = Math.floor(totalVotes * repShare);
 	const demVotes = totalVotes - repVotes;
-	const dropBoxVotes = Math.floor(totalVotes * randomFloat(0.02, 0.18)); // 2–17% drop box usage
+	const dropBoxVotes = Math.floor(totalVotes * randomFloat(0.02, 0.18)); // 2–18% drop box usage
 
 	return {
 		county: `County ${i + 1}`,
