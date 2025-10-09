@@ -4,9 +4,10 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.validation.constraints.Size;
 
 @Entity
-@Table(name = "mail_ballots_rejected")
+@Table(name = "mail_ballots_rejected", schema = "public")
 public class MailBallotsRejected {
     @Id
     @Column(name = "fipscode", nullable = false, length = Integer.MAX_VALUE)
@@ -18,11 +19,15 @@ public class MailBallotsRejected {
     @Column(name = "state_full", length = Integer.MAX_VALUE)
     private String stateFull;
 
+    @Size(max = 2)
     @Column(name = "state_abbr", length = 2)
     private String stateAbbr;
 
-    @Column(name = "c9a")
-    private Integer c9a;
+    @Column(name = "total_counted")
+    private Integer totalCounted;
+
+    @Column(name = "total_rejected")
+    private Integer totalRejected;
 
     @Column(name = "c9b")
     private Integer c9b;
@@ -104,12 +109,20 @@ public class MailBallotsRejected {
         this.stateAbbr = stateAbbr;
     }
 
-    public Integer getC9a() {
-        return c9a;
+    public Integer getTotalCounted() {
+        return totalCounted;
     }
 
-    public void setC9a(Integer c9a) {
-        this.c9a = c9a;
+    public void setTotalCounted(Integer totalCounted) {
+        this.totalCounted = totalCounted;
+    }
+
+    public Integer getTotalRejected() {
+        return totalRejected;
+    }
+
+    public void setTotalRejected(Integer totalRejected) {
+        this.totalRejected = totalRejected;
     }
 
     public Integer getC9b() {

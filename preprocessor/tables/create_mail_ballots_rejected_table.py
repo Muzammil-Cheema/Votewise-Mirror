@@ -8,7 +8,8 @@ class MailBallotsRejectedTable(BaseTableCreator):
         'Jurisdiction_Name': 'TEXT',
         'State_Full': 'TEXT',
         'State_Abbr': 'VARCHAR(2)',
-        'C9a': 'INTEGER',
+        'total_counted': 'INTEGER',
+        'total_rejected': 'INTEGER',
         'C9b': 'INTEGER',
         'C9c': 'INTEGER',
         'C9d': 'INTEGER',
@@ -41,7 +42,10 @@ class MailBallotsRejectedTable(BaseTableCreator):
         """
     
     def get_insert_sql(self, cursor, df) -> None:
-        df_copy = df.copy()[[
+        df_copy = df.copy()
+        df_copy['total_counted'] = df_copy['C8a']
+        df_copy['total_rejected'] = df_copy['C9a']
+        df_copy = df_copy[[
             *self.columns.keys()
         ]]
         df_copy = df_copy.replace(["Data not available", "Does not apply"], None)

@@ -1,18 +1,20 @@
 package com.votewise.server.models;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Size;
 import org.hibernate.annotations.ColumnDefault;
 
 import java.time.Instant;
 
 @Entity
-@Table(name = "test_table")
+@Table(name = "test_table", schema = "public")
 public class TestTable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id", nullable = false)
     private Integer id;
 
+    @Size(max = 100)
     @Column(name = "name", length = 100)
     private String name;
 

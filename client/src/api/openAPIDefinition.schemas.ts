@@ -6,6 +6,10 @@
  */
 export interface TestTable {
 	id?: number;
+	/**
+	 * @minLength 0
+	 * @maxLength 100
+	 */
 	name?: string;
 	value?: number;
 	createdAt?: string;
@@ -15,8 +19,13 @@ export interface MailBallotsRejected {
 	fipscode?: string;
 	jurisdictionName?: string;
 	stateFull?: string;
+	/**
+	 * @minLength 0
+	 * @maxLength 2
+	 */
 	stateAbbr?: string;
-	c9a?: number;
+	totalCounted?: number;
+	totalRejected?: number;
 	c9b?: number;
 	c9c?: number;
 	c9d?: number;
