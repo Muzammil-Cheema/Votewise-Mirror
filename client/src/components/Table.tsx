@@ -44,7 +44,8 @@ const Table = <T extends object>({
 			: []);
 
 	const getCellClass = (value: unknown) => {
-		if (value === null) return "text-right italic text-gray-500";
+		if (value === null || value === undefined)
+			return "text-right italic text-gray-500";
 		switch (typeof value) {
 			case "boolean":
 				return "flex justify-center items-center h-full";
@@ -79,7 +80,8 @@ const Table = <T extends object>({
 										{(() => {
 											if (renderers[field])
 												return renderers[field](row[field], row);
-											if (row[field] === null) return "N/A";
+											if (row[field] === null || row[field] === undefined)
+												return "N/A";
 											if (row[field] === true) return <CheckCircleIcon />;
 											if (row[field] === false) return <X />;
 											return String(row[field]);

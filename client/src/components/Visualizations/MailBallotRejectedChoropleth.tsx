@@ -15,7 +15,6 @@ interface MailBallotRejectedChoroplethProps {
 const MailBallotRejectedChoropleth = ({
 	className,
 	selectedState,
-	buckets = 6,
 	color = "#00ff00",
 	stateAbbr,
 }: MailBallotRejectedChoroplethProps) => {
@@ -32,31 +31,26 @@ const MailBallotRejectedChoropleth = ({
 			(item) =>
 				item.fipscode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
 		);
-		const sum =
-			[
-				match?.c9a,
-				match?.c9b,
-				match?.c9c,
-				match?.c9d,
-				match?.c9e,
-				match?.c9f,
-				match?.c9g,
-				match?.c9h,
-				match?.c9i,
-				match?.c9j,
-				match?.c9k,
-				match?.c9l,
-				match?.c9m,
-				match?.c9n,
-				match?.c9o,
-				match?.c9p,
-				match?.c9q,
-			].reduce((a, b) => (a ?? 0) + (b ?? 0), 0) ?? 0;
-		acc[county.properties?.GEO_ID ?? ""] = sum / 50;
+		const totalReceived =
+			(match?.totalCounted ?? 0) + (match?.totalRejected ?? 0);
+		const totalRejected = match?.totalRejected ?? 0;
+		const percent = totalReceived === 0 ? 0 : totalRejected / totalReceived;
+		acc[county.properties?.GEO_ID ?? ""] = percent;
 		return acc;
 	}, {});
 
-	const shades = Array.from({ length: buckets }, (_, i) => i / (buckets - 1));
+	const shades = [0, 0.01, 0.02, 0.03, 0.04, 0.05];
+
+	const getValueColor = (value: number) => {
+		const normalizedValue = value / (shades.at(-1) ?? 1);
+		if (Number.isNaN(normalizedValue)) return fadeColor(color, 0);
+		if (normalizedValue <= 0) return fadeColor(color, 0);
+		if (normalizedValue >= 1) return fadeColor(color, 1);
+		return fadeColor(
+			color,
+			Math.round(normalizedValue * shades.length) / shades.length,
+		);
+	};
 
 	return (
 		<>
@@ -69,18 +63,22 @@ const MailBallotRejectedChoropleth = ({
 					selectedCounty={null}
 					selectedState={selectedState}
 					countyChoroplethData={countyChoroplethData}
-					countyChoroplethColorScale={(value) =>
-						fadeColor(color, Math.round(value * buckets) / buckets)
-					}
+					countyChoroplethColorScale={getValueColor}
 				>
 					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-[445] flex flex-col gap-2">
-						{shades.map((shade) => (
+						{shades.map((shade, index) => (
 							<div key={shade} className="flex gap-2 items-center">
 								<div
 									className="w-4 h-4 border-2"
-									style={{ backgroundColor: fadeColor(color, shade) }}
+									style={{ backgroundColor: getValueColor(shade) }}
 								></div>
-								<div>{Math.round(shade * 100)}%</div>
+								<div>
+									{index === shades.length - 1
+										? `>${Math.round(shade * 100)}%`
+										: `${Math.round(shade * 100)}% - ${Math.round(
+												shades[index + 1] * 100,
+											)}%`}
+								</div>
 							</div>
 						))}
 					</div>

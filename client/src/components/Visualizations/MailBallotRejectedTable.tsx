@@ -27,7 +27,8 @@ const MailBallotRejectedTable = ({
 						data={data}
 						fields={[
 							"jurisdictionName",
-							"c9a",
+							"totalRejected",
+							"totalCounted",
 							"c9b",
 							"c9c",
 							"c9d",
@@ -47,7 +48,8 @@ const MailBallotRejectedTable = ({
 						]}
 						headers={{
 							jurisdictionName: "Jurisdiction",
-							c9a: "Total Mail Ballots Rejected",
+							totalRejected: "Total Mail Ballots Rejected",
+							totalCounted: "Total Mail Ballots Counted",
 							c9b: "Rejected Because Late",
 							c9c: "Rejected Because Missing Voter Signature",
 							c9d: "Rejected Because Missing Witness Signature",
