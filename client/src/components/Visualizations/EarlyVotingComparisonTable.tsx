@@ -15,7 +15,11 @@ interface EarlyVotingComparisonTableItem {
 const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
 	statesMetadata.states,
 )
-	.filter((state) => state === statesMetadata.votingAnalysisDemocrat || state === statesMetadata.votingAnalysisRepublican)
+	.filter(
+		(state) =>
+			state === statesMetadata.votingAnalysisDemocrat ||
+			state === statesMetadata.votingAnalysisRepublican,
+	)
 	.map((state, i) => {
 		const totalVotes = Math.floor(5000 + Math.random() * 50000);
 		const totalEarly = Math.floor(totalVotes * randomFloat(0.2, 0.5));
@@ -69,7 +73,8 @@ const EarlyVotingComparisonTable = () => {
 				<h2 className="card-title"> Early Voting Comparison</h2>
 				<p>
 					A comparison of early voting statistics between a Republican dominated
-					state ({statesMetadata.votingAnalysisRepublican}) and a Democrat dominated state ({statesMetadata.votingAnalysisDemocrat}).
+					state ({statesMetadata.votingAnalysisRepublican}) and a Democrat
+					dominated state ({statesMetadata.votingAnalysisDemocrat}).
 				</p>
 			</div>
 		</div>

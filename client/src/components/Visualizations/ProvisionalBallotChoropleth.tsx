@@ -1,5 +1,5 @@
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
-import { fadeColor, type BrewerPaletteName } from "../../utils";
+import { type BrewerPaletteName, fadeColor } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {

@@ -3,8 +3,8 @@ import { Undo2 } from "lucide-react";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router";
+import statesMetaData from "../../data/statesMetadata.json";
 import ActiveVoters from "../Visualizations/ActiveVoters";
-import statesMetaData from "../../data/statesMetadata.json"
 
 interface RegionDetailsProps {
 	selectedState: string | null;
@@ -21,7 +21,9 @@ const RegionDetails = ({
 }: RegionDetailsProps) => {
 	const [showOkVoters, setShowOkVoters] = useState(false);
 
-	const isVoterRegistration = (selectedState ?? "").trim().toLowerCase() === statesMetaData.voterRegistrationState.trim().toLowerCase();
+	const isVoterRegistration =
+		(selectedState ?? "").trim().toLowerCase() ===
+		statesMetaData.voterRegistrationState.trim().toLowerCase();
 
 	const exitRegionDetails = () => {
 		setSelectedState(null);
