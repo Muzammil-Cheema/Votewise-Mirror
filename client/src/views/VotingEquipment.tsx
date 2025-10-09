@@ -20,7 +20,7 @@ const VotingEquipment = () => (
 				selectedState={null}
 				selectedCounty={null}
 				stateChoroplethColorScale={(value) =>
-					fadeColor("#ff0000", Math.round(value * buckets) / buckets)
+					fadeColor("Purples", Math.round(value * buckets) / buckets)
 				}
 				stateChoroplethData={fakeData}
 			>
@@ -29,7 +29,7 @@ const VotingEquipment = () => (
 						<div key={shade} className="flex gap-2 items-center">
 							<div
 								className="w-4 h-4 border-2"
-								style={{ backgroundColor: fadeColor("#ff0000", shade) }}
+								style={{ backgroundColor: fadeColor("Purples", shade) }}
 							></div>
 							<div>
 								{i}-{i + 1} years old
@@ -41,7 +41,7 @@ const VotingEquipment = () => (
 							className="w-4 h-4 border-2"
 							style={{
 								backgroundColor: fadeColor(
-									"#ff0000",
+									"Purples",
 									shades[shades.length - 1],
 								),
 							}}

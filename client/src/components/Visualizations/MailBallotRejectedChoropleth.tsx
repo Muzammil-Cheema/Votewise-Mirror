@@ -15,7 +15,7 @@ interface MailBallotRejectedChoroplethProps {
 const MailBallotRejectedChoropleth = ({
 	className,
 	selectedState,
-	color = "YlGnBu",
+	color = "Purples",
 	stateAbbr,
 }: MailBallotRejectedChoroplethProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected({

@@ -4,7 +4,43 @@ import chroma, { type Color } from "chroma-js";
 export type ChromaInput = string | number | Color;
 
 // optional: define your supported Brewer palette names
-export type BrewerPaletteName = "YlOrRd" | "YlGnBu" | "RdYlBu" | "Viridis";
+export type BrewerPaletteName =
+	| "OrRd"
+	| "PuBu"
+	| "BuPu"
+	| "Oranges"
+	| "BuGn"
+	| "YlOrBr"
+	| "YlGn"
+	| "Reds"
+	| "RdPu"
+	| "Greens"
+	| "YlGnBu"
+	| "Purples"
+	| "GnBu"
+	| "Greys"
+	| "YlOrRd"
+	| "PuRd"
+	| "Blues"
+	| "PuBuGn"
+	| "Viridis"
+	| "Spectral"
+	| "RdYlGn"
+	| "RdBu"
+	| "PiYG"
+	| "PRGn"
+	| "RdYlBu"
+	| "BrBG"
+	| "RdGy"
+	| "PuOr"
+	| "Set2"
+	| "Accent"
+	| "Set1"
+	| "Set3"
+	| "Dark2"
+	| "Paired"
+	| "Pastel2"
+	| "Pastel1";
 
 export const fadeColor = (
 	scaleName: BrewerPaletteName | ChromaInput[],
