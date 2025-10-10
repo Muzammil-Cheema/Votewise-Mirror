@@ -34,8 +34,9 @@ const fakeData: ProvisionalBallotTableItem[] = Array.from(
 const ProvisionalBallotTable = () => {
 	return (
 		<div className="card bg-base-200 shadow-sm overflow-auto">
-			<figure className="min-h-80 p-4 pb-0">
+			<figure className="p-4 h-full">
 				<Table
+					className="h-full"
 					data={fakeData}
 					fields={
 						Object.keys(fakeData[0]) as (keyof ProvisionalBallotTableItem)[]

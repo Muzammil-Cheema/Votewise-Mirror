@@ -58,6 +58,7 @@ const fakeData: VotingEquipmentTableItem[] = Array.from(
 const VotingEquipmentTable = () => {
 	return (
 		<Table
+			className="h-full"
 			data={fakeData}
 			headers={{
 				age: "Age (years)",

@@ -6,42 +6,34 @@
  */
 export interface TestTable {
 	id?: number;
-	/**
-	 * @minLength 0
-	 * @maxLength 100
-	 */
 	name?: string;
 	value?: number;
 	createdAt?: string;
 }
 
 export interface MailBallotsRejected {
-	fipscode?: string;
+	fipsCode?: string;
 	jurisdictionName?: string;
 	stateFull?: string;
-	/**
-	 * @minLength 0
-	 * @maxLength 2
-	 */
 	stateAbbr?: string;
 	totalCounted?: number;
 	totalRejected?: number;
-	c9b?: number;
-	c9c?: number;
-	c9d?: number;
-	c9e?: number;
-	c9f?: number;
-	c9g?: number;
-	c9h?: number;
-	c9i?: number;
-	c9j?: number;
-	c9k?: number;
-	c9l?: number;
-	c9m?: number;
-	c9n?: number;
-	c9o?: number;
-	c9p?: number;
-	c9q?: number;
+	late?: number;
+	missingVoterSignature?: number;
+	missingWitnessSignature?: number;
+	nonMatchingVoterSignature?: number;
+	unofficialEnvelope?: number;
+	ballotMissingFromEnvelope?: number;
+	noSecrecyEnvelope?: number;
+	multipleBallotsInOneEnvelope?: number;
+	envelopeNotSealed?: number;
+	noPostmark?: number;
+	noResidentAddressOnEnvelope?: number;
+	voterDeceased?: number;
+	voterAlreadyVoted?: number;
+	missingDocumentation?: number;
+	voterNotEligible?: number;
+	noBallotApplication?: number;
 }
 
 export type GetMailBallotsRejectedParams = {

@@ -29,7 +29,7 @@ const MailBallotRejectedChoropleth = ({
 	)?.features.reduce<Record<string, number>>((acc, county) => {
 		const match = data?.find(
 			(item) =>
-				item.fipscode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
+				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
 		);
 		const totalReceived =
 			(match?.totalCounted ?? 0) + (match?.totalRejected ?? 0);

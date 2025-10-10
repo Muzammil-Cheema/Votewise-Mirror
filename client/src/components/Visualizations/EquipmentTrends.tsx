@@ -32,7 +32,7 @@ interface EquipmentTrendsProps {
 // Use case: GUI-14. Display voting equipment history for a state (required)
 const EquipmentTrends = ({ selectedState }: EquipmentTrendsProps) => {
 	return (
-		<div className="flex-1 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+		<div className="flex-1 h-full grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
 			{Object.entries(fakeData).map(([year, data]) => (
 				<div className="card bg-base-200 shadow-sm" key={year}>
 					<figure className="min-h-80 p-4 pb-0">

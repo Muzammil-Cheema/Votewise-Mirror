@@ -98,13 +98,29 @@ const StateView = () => {
 					</>
 				);
 			case "Models":
-				return <VotingEquipmentTable />;
+				return (
+					<div className="row-span-2 col-span-2">
+						<VotingEquipmentTable />
+					</div>
+				);
 			case "Map":
-				return <VotingEquipmentMap selectedState={selectedState} />;
+				return (
+					<div className="row-span-2 col-span-2">
+						<VotingEquipmentMap selectedState={selectedState} />
+					</div>
+				);
 			case "Equipment Trends":
-				return <EquipmentTrends selectedState={selectedState} />;
+				return (
+					<div className="row-span-2 col-span-2">
+						<EquipmentTrends selectedState={selectedState} />
+					</div>
+				);
 			case "Quality & Rejected Ballots":
-				return <QualityRejectedBallotChart />;
+				return (
+					<div className="row-span-2 col-span-2">
+						<QualityRejectedBallotChart />
+					</div>
+				);
 			default:
 				return <div>Please select a tab.</div>;
 		}
