@@ -1,4 +1,4 @@
-package com.votewise.server;
+package com.VoteWise.server;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
