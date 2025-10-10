@@ -1,9 +1,9 @@
-package com.VoteWise.server.controllers;
+package com.votewise.server.controllers;
 
-import com.VoteWise.jooq.tables.pojos.MailBallotsRejected;
-import com.VoteWise.jooq.tables.pojos.TestTable;
-import com.VoteWise.jooq.tables.daos.MailBallotsRejectedDao;
-import com.VoteWise.jooq.tables.daos.TestTableDao;
+import com.votewise.jooq.tables.pojos.MailBallotsRejected;
+import com.votewise.jooq.tables.pojos.TestTable;
+import com.votewise.jooq.tables.daos.MailBallotsRejectedDao;
+import com.votewise.jooq.tables.daos.TestTableDao;
 import org.jooq.DSLContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -19,15 +19,10 @@ import java.util.Map;
 @RestController
 @RequestMapping("/Test")
 public class TestController {
-
-    @Autowired
-    private DSLContext dsl;
-
     private TestTableDao testTableDao;
     private MailBallotsRejectedDao mailBallotsRejectedDao;
 
     public TestController(DSLContext dsl) {
-        this.dsl = dsl;
         this.testTableDao = new TestTableDao(dsl.configuration());
         this.mailBallotsRejectedDao = new MailBallotsRejectedDao(dsl.configuration());
     }

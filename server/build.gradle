@@ -7,7 +7,7 @@ plugins {
 
 def jooqVersion = "3.18.5"
 
-group = 'com.VoteWise'
+group = 'com.votewise'
 version = '0.0.1-SNAPSHOT'
 description = 'server'
 
@@ -39,6 +39,10 @@ dependencies {
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+springBoot {
+    mainClass = 'com.votewise.server.ServerApplication'
 }
 
 jooq {
@@ -75,11 +79,19 @@ jooq {
                         name = 'org.jooq.codegen.DefaultGeneratorStrategy'
                     }
                     target {
-                        packageName = 'com.VoteWise.jooq'
-                        directory = 'src/main/java'
+                        packageName = 'com.votewise.jooq'
+                        directory = 'build/generated-src/jooq'
                     }
                 }
             }
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'build/generated-src/jooq'
         }
     }
 }

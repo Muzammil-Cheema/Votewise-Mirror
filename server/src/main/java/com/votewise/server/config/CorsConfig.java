@@ -1,4 +1,4 @@
-package com.VoteWise.server.config;
+package com.votewise.server.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
