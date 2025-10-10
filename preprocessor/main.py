@@ -57,6 +57,8 @@ def main():
         create_test_table.main(config)
         from tables import create_mail_ballots_rejected_table
         create_mail_ballots_rejected_table.main(config, df)
+        from tables import create_early_voting_state_comparison_table
+        create_early_voting_state_comparison_table.main(config, df)
 
     except Exception as e:
         print("❌ Database operation failed:", e)
