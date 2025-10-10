@@ -58,6 +58,16 @@ def main():
         from tables import create_mail_ballots_rejected_table
         create_mail_ballots_rejected_table.main(config, df)
 
+        # Run jOOQ code generation via gradle
+        import subprocess
+        print("\n🔄 Running jOOQ code generation...")
+        result = subprocess.run(["gradlew", "generateJooq"], cwd="../server", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+        if result.returncode == 0:
+            print("✅ jOOQ code generation completed successfully!")
+        else:
+            print("❌ jOOQ code generation failed!")
+
     except Exception as e:
         print("❌ Database operation failed:", e)
 
