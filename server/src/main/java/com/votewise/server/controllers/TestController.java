@@ -1,9 +1,10 @@
-package com.votewise.server.controllers;
+package com.VoteWise.server.controllers;
 
-import com.votewise.server.models.MailBallotsRejected;
-import com.votewise.server.models.TestTable;
-import com.votewise.server.repositories.MailBallotsRejectedRepository;
-import com.votewise.server.repositories.TestTableRepository;
+import com.VoteWise.jooq.tables.pojos.MailBallotsRejected;
+import com.VoteWise.jooq.tables.pojos.TestTable;
+import com.VoteWise.jooq.tables.daos.MailBallotsRejectedDao;
+import com.VoteWise.jooq.tables.daos.TestTableDao;
+import org.jooq.DSLContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
@@ -20,9 +21,16 @@ import java.util.Map;
 public class TestController {
 
     @Autowired
-    private TestTableRepository testTableRepository;
-    @Autowired
-    private MailBallotsRejectedRepository mailBallotsRejectedRepository;
+    private DSLContext dsl;
+
+    private TestTableDao testTableDao;
+    private MailBallotsRejectedDao mailBallotsRejectedDao;
+
+    public TestController(DSLContext dsl) {
+        this.dsl = dsl;
+        this.testTableDao = new TestTableDao(dsl.configuration());
+        this.mailBallotsRejectedDao = new MailBallotsRejectedDao(dsl.configuration());
+    }
 
     @GetMapping("/DateTest")
     public Map<String, Object> DateTest() {
@@ -34,12 +42,12 @@ public class TestController {
 
     @GetMapping("/TableTest")
     public List<TestTable> TableTest() {
-        return testTableRepository.findAll();
+        return testTableDao.findAll();
     }
 
     @GetMapping("/MailBallotsRejected")
     public List<MailBallotsRejected> getMailBallotsRejected(
             @RequestParam(required = true) String stateAbbr) {
-        return mailBallotsRejectedRepository.findByStateAbbr(stateAbbr);
+        return mailBallotsRejectedDao.fetchByStateAbbr(stateAbbr);
     }
 }
