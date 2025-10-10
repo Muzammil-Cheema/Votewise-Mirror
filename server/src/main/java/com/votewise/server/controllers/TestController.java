@@ -19,10 +19,12 @@ import java.util.Map;
 @RestController
 @RequestMapping("/Test")
 public class TestController {
-    private TestTableDao testTableDao;
-    private MailBallotsRejectedDao mailBallotsRejectedDao;
+    private final DSLContext dsl;
+    private final TestTableDao testTableDao;
+    private final MailBallotsRejectedDao mailBallotsRejectedDao;
 
     public TestController(DSLContext dsl) {
+        this.dsl = dsl;
         this.testTableDao = new TestTableDao(dsl.configuration());
         this.mailBallotsRejectedDao = new MailBallotsRejectedDao(dsl.configuration());
     }
