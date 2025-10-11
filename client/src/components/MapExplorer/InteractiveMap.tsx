@@ -196,7 +196,7 @@ interface InteractiveMapProps {
 
 const InteractiveMap = ({
 	style,
-	className,
+	className = "",
 	children,
 	selectedState,
 	setSelectedState,

@@ -16,7 +16,7 @@ interface MailBallotRejectedChartProps {
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 const MailBallotRejectedChart = ({
-	className,
+	className = "",
 	stateAbbr,
 }: MailBallotRejectedChartProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected({
@@ -178,7 +178,7 @@ const MailBallotRejectedChart = ({
 		useState<MailBallotRejectedChartField | null>(null);
 
 	return (
-		<div className={`card bg-base-200 shadow-sm ${className ?? ""}`}>
+		<div className={`card bg-base-200 shadow-sm ${className}`}>
 			<figure className="min-h-80 p-4 pb-0">
 				{isLoading && <div>Loading...</div>}
 				{!!error && <div>Error loading data.</div>}

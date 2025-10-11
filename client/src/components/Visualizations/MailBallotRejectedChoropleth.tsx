@@ -13,7 +13,7 @@ interface MailBallotRejectedChoroplethProps {
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 const MailBallotRejectedChoropleth = ({
-	className,
+	className = "",
 	selectedState,
 	color = "Purples",
 	stateAbbr,
@@ -51,13 +51,12 @@ const MailBallotRejectedChoropleth = ({
 	};
 
 	return (
-		<>
-			{isLoading && <div>Loading...</div>}
-			{!!error && <div>Error loading data.</div>}
+		<div className={`card shadow-sm bg-base-200 ${className}`}>
+			{isLoading && <div className="m-auto">Loading...</div>}
+			{!!error && <div className="m-auto">Error loading data.</div>}
 			{data && data.length === 0 && <div>No data available.</div>}
 			{data && data.length > 0 && (
 				<InteractiveMap
-					className={`card shadow-sm ${className ?? ""}`}
 					selectedCounty={null}
 					selectedState={selectedState}
 					countyChoroplethData={countyChoroplethData}
@@ -82,7 +81,7 @@ const MailBallotRejectedChoropleth = ({
 					</div>
 				</InteractiveMap>
 			)}
-		</>
+		</div>
 	);
 };
 

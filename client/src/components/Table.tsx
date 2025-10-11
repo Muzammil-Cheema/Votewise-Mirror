@@ -26,7 +26,7 @@ export interface TableProps<T extends object> {
 }
 
 const Table = <T extends object>({
-	className,
+	className = "",
 	fields,
 	headers = {},
 	data,
@@ -86,7 +86,7 @@ const Table = <T extends object>({
 	};
 
 	return (
-		<div className={`flex flex-col w-full ${className ?? ""}`}>
+		<div className={`flex flex-col w-full ${className}`}>
 			<div className="overflow-x-auto">
 				<table className="table table-sm table-pin-rows w-full" style={style}>
 					<thead>

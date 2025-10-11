@@ -8,7 +8,7 @@ interface MailBallotRejectedTableProps {
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 const MailBallotRejectedTable = ({
-	className,
+	className = "",
 	stateAbbr,
 }: MailBallotRejectedTableProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected({
@@ -16,9 +16,7 @@ const MailBallotRejectedTable = ({
 	});
 
 	return (
-		<div
-			className={`card bg-base-200 shadow-sm overflow-auto ${className ?? ""}`}
-		>
+		<div className={`card bg-base-200 shadow-sm overflow-auto ${className}`}>
 			<figure className="p-4 h-full">
 				{isLoading && <div>Loading...</div>}
 				{!!error && <div>Error loading data.</div>}
