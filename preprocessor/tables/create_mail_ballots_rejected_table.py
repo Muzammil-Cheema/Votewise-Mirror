@@ -116,8 +116,6 @@ class MailBallotsRejectedTable(BaseTableCreator):
         df_copy = df_copy[[
             *self.columns.keys()
         ]]
-        # Replace "Data not available" and "Does not apply" with None / NULL
-        df_copy = df_copy.replace(["Data not available", "Does not apply"], None)
         # Write to DB
         buffer = StringIO()
         df_copy.to_csv(buffer, index=False, header=False)

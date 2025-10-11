@@ -4,11 +4,19 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-export interface TestTable {
-	id?: number;
-	name?: string;
-	value?: number;
-	createdAt?: string;
+export interface PollbookDeletions {
+	fipsCode?: string;
+	jurisdictionName?: string;
+	stateFull?: string;
+	stateAbbr?: string;
+	totalRemoved?: number;
+	moved?: number;
+	deceased?: number;
+	felony?: number;
+	failResponse?: number;
+	incompetentToVote?: number;
+	voterRequest?: number;
+	duplicateRecords?: number;
 }
 
 export interface MailBallotsRejected {
@@ -36,8 +44,25 @@ export interface MailBallotsRejected {
 	noBallotApplication?: number;
 }
 
+export interface ActiveVoters {
+	fipsCode?: string;
+	jurisdictionName?: string;
+	stateFull?: string;
+	stateAbbr?: string;
+	totalRegisteredVoters?: number;
+	totalActiveVoters?: number;
+	totalInactiveVoters?: number;
+	other?: number;
+}
+
+export type GetPollbookDeletionsParams = {
+	stateAbbr: string;
+};
+
 export type GetMailBallotsRejectedParams = {
 	stateAbbr: string;
 };
 
-export type DateTest200 = { [key: string]: { [key: string]: unknown } };
+export type GetAllActiveVotersParams = {
+	stateAbbr: string;
+};

@@ -43,6 +43,7 @@ def main():
 
         print("📥 Loading EAVS data...")
         df = pd.read_excel("./data/2024_EAVS.xlsx")
+        df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
 
         if args.recreate_db:
             conn = connect_db(config)
@@ -53,10 +54,12 @@ def main():
         print("")
 
         # Import and run table creation scripts
-        from tables import create_test_table
-        create_test_table.main(config)
+        from tables import create_pollbook_deletions_table
+        create_pollbook_deletions_table.main(config, df)
         from tables import create_mail_ballots_rejected_table
         create_mail_ballots_rejected_table.main(config, df)
+        from tables import create_active_voters_table
+        create_active_voters_table.main(config, df)
 
         # Run jOOQ code generation via gradle
         import subprocess

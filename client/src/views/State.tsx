@@ -66,10 +66,11 @@ const StateView = () => {
 					<>
 						<ActiveVoterChoropleth
 							selectedState={selectedState}
+							stateAbbr={selectedStateAbbr}
 							className="row-span-2"
 						/>
-						<ActiveVoterChart />
-						<ActiveVoterTable />
+						<ActiveVoterChart stateAbbr={selectedStateAbbr} />
+						<ActiveVoterTable stateAbbr={selectedStateAbbr} />
 					</>
 				);
 			case "Voter Registration":
@@ -79,10 +80,11 @@ const StateView = () => {
 					<>
 						<PollbookDeletionChoropleth
 							selectedState={selectedState}
+							stateAbbr={selectedStateAbbr}
 							className="row-span-2"
 						/>
-						<PollbookDeletionChart />
-						<ActiveVoterTable />
+						<PollbookDeletionChart stateAbbr={selectedStateAbbr} />
+						<ActiveVoterTable stateAbbr={selectedStateAbbr} />
 					</>
 				);
 			case "Mail Ballots Rejected":

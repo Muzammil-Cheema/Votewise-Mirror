@@ -19,65 +19,86 @@ import type {
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from ".././axiosInstance";
 import type {
-	DateTest200,
+	ActiveVoters,
+	GetAllActiveVotersParams,
 	GetMailBallotsRejectedParams,
+	GetPollbookDeletionsParams,
 	MailBallotsRejected,
-	TestTable,
+	PollbookDeletions,
 } from "../openAPIDefinition.schemas";
 
-export const tableTest = (signal?: AbortSignal) => {
-	return axiosInstance<TestTable[]>({
-		url: `/Test/TableTest`,
+export const getPollbookDeletions = (
+	params: GetPollbookDeletionsParams,
+	signal?: AbortSignal,
+) => {
+	return axiosInstance<PollbookDeletions[]>({
+		url: `/State/PollbookDeletions`,
 		method: "GET",
+		params,
 		signal,
 	});
 };
 
-export const getTableTestQueryKey = () => {
-	return [`/Test/TableTest`] as const;
+export const getGetPollbookDeletionsQueryKey = (
+	params?: GetPollbookDeletionsParams,
+) => {
+	return [`/State/PollbookDeletions`, ...(params ? [params] : [])] as const;
 };
 
-export const getTableTestQueryOptions = <
-	TData = Awaited<ReturnType<typeof tableTest>>,
+export const getGetPollbookDeletionsQueryOptions = <
+	TData = Awaited<ReturnType<typeof getPollbookDeletions>>,
 	TError = unknown,
->(options?: {
-	query?: Partial<
-		UseQueryOptions<Awaited<ReturnType<typeof tableTest>>, TError, TData>
-	>;
-}) => {
+>(
+	params: GetPollbookDeletionsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getPollbookDeletions>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
 	const { query: queryOptions } = options ?? {};
 
-	const queryKey = queryOptions?.queryKey ?? getTableTestQueryKey();
+	const queryKey =
+		queryOptions?.queryKey ?? getGetPollbookDeletionsQueryKey(params);
 
-	const queryFn: QueryFunction<Awaited<ReturnType<typeof tableTest>>> = ({
-		signal,
-	}) => tableTest(signal);
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getPollbookDeletions>>
+	> = ({ signal }) => getPollbookDeletions(params, signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-		Awaited<ReturnType<typeof tableTest>>,
+		Awaited<ReturnType<typeof getPollbookDeletions>>,
 		TError,
 		TData
 	> & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type TableTestQueryResult = NonNullable<
-	Awaited<ReturnType<typeof tableTest>>
+export type GetPollbookDeletionsQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getPollbookDeletions>>
 >;
-export type TableTestQueryError = unknown;
+export type GetPollbookDeletionsQueryError = unknown;
 
-export function useTableTest<
-	TData = Awaited<ReturnType<typeof tableTest>>,
+export function useGetPollbookDeletions<
+	TData = Awaited<ReturnType<typeof getPollbookDeletions>>,
 	TError = unknown,
 >(
+	params: GetPollbookDeletionsParams,
 	options: {
 		query: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof tableTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getPollbookDeletions>>,
+				TError,
+				TData
+			>
 		> &
 			Pick<
 				DefinedInitialDataOptions<
-					Awaited<ReturnType<typeof tableTest>>,
+					Awaited<ReturnType<typeof getPollbookDeletions>>,
 					TError,
-					Awaited<ReturnType<typeof tableTest>>
+					Awaited<ReturnType<typeof getPollbookDeletions>>
 				>,
 				"initialData"
 			>;
@@ -86,19 +107,24 @@ export function useTableTest<
 ): DefinedUseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useTableTest<
-	TData = Awaited<ReturnType<typeof tableTest>>,
+export function useGetPollbookDeletions<
+	TData = Awaited<ReturnType<typeof getPollbookDeletions>>,
 	TError = unknown,
 >(
+	params: GetPollbookDeletionsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof tableTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getPollbookDeletions>>,
+				TError,
+				TData
+			>
 		> &
 			Pick<
 				UndefinedInitialDataOptions<
-					Awaited<ReturnType<typeof tableTest>>,
+					Awaited<ReturnType<typeof getPollbookDeletions>>,
 					TError,
-					Awaited<ReturnType<typeof tableTest>>
+					Awaited<ReturnType<typeof getPollbookDeletions>>
 				>,
 				"initialData"
 			>;
@@ -107,13 +133,18 @@ export function useTableTest<
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useTableTest<
-	TData = Awaited<ReturnType<typeof tableTest>>,
+export function useGetPollbookDeletions<
+	TData = Awaited<ReturnType<typeof getPollbookDeletions>>,
 	TError = unknown,
 >(
+	params: GetPollbookDeletionsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof tableTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getPollbookDeletions>>,
+				TError,
+				TData
+			>
 		>;
 	},
 	queryClient?: QueryClient,
@@ -121,20 +152,25 @@ export function useTableTest<
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
 
-export function useTableTest<
-	TData = Awaited<ReturnType<typeof tableTest>>,
+export function useGetPollbookDeletions<
+	TData = Awaited<ReturnType<typeof getPollbookDeletions>>,
 	TError = unknown,
 >(
+	params: GetPollbookDeletionsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof tableTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getPollbookDeletions>>,
+				TError,
+				TData
+			>
 		>;
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 } {
-	const queryOptions = getTableTestQueryOptions(options);
+	const queryOptions = getGetPollbookDeletionsQueryOptions(params, options);
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,
@@ -151,7 +187,7 @@ export const getMailBallotsRejected = (
 	signal?: AbortSignal,
 ) => {
 	return axiosInstance<MailBallotsRejected[]>({
-		url: `/Test/MailBallotsRejected`,
+		url: `/State/MailBallotsRejected`,
 		method: "GET",
 		params,
 		signal,
@@ -161,7 +197,7 @@ export const getMailBallotsRejected = (
 export const getGetMailBallotsRejectedQueryKey = (
 	params?: GetMailBallotsRejectedParams,
 ) => {
-	return [`/Test/MailBallotsRejected`, ...(params ? [params] : [])] as const;
+	return [`/State/MailBallotsRejected`, ...(params ? [params] : [])] as const;
 };
 
 export const getGetMailBallotsRejectedQueryOptions = <
@@ -301,59 +337,78 @@ export function useGetMailBallotsRejected<
 	return query;
 }
 
-export const dateTest = (signal?: AbortSignal) => {
-	return axiosInstance<DateTest200>({
-		url: `/Test/DateTest`,
+export const getAllActiveVoters = (
+	params: GetAllActiveVotersParams,
+	signal?: AbortSignal,
+) => {
+	return axiosInstance<ActiveVoters[]>({
+		url: `/State/ActiveVoters`,
 		method: "GET",
+		params,
 		signal,
 	});
 };
 
-export const getDateTestQueryKey = () => {
-	return [`/Test/DateTest`] as const;
+export const getGetAllActiveVotersQueryKey = (
+	params?: GetAllActiveVotersParams,
+) => {
+	return [`/State/ActiveVoters`, ...(params ? [params] : [])] as const;
 };
 
-export const getDateTestQueryOptions = <
-	TData = Awaited<ReturnType<typeof dateTest>>,
+export const getGetAllActiveVotersQueryOptions = <
+	TData = Awaited<ReturnType<typeof getAllActiveVoters>>,
 	TError = unknown,
->(options?: {
-	query?: Partial<
-		UseQueryOptions<Awaited<ReturnType<typeof dateTest>>, TError, TData>
-	>;
-}) => {
+>(
+	params: GetAllActiveVotersParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getAllActiveVoters>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
 	const { query: queryOptions } = options ?? {};
 
-	const queryKey = queryOptions?.queryKey ?? getDateTestQueryKey();
+	const queryKey =
+		queryOptions?.queryKey ?? getGetAllActiveVotersQueryKey(params);
 
-	const queryFn: QueryFunction<Awaited<ReturnType<typeof dateTest>>> = ({
-		signal,
-	}) => dateTest(signal);
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getAllActiveVoters>>
+	> = ({ signal }) => getAllActiveVoters(params, signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-		Awaited<ReturnType<typeof dateTest>>,
+		Awaited<ReturnType<typeof getAllActiveVoters>>,
 		TError,
 		TData
 	> & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type DateTestQueryResult = NonNullable<
-	Awaited<ReturnType<typeof dateTest>>
+export type GetAllActiveVotersQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getAllActiveVoters>>
 >;
-export type DateTestQueryError = unknown;
+export type GetAllActiveVotersQueryError = unknown;
 
-export function useDateTest<
-	TData = Awaited<ReturnType<typeof dateTest>>,
+export function useGetAllActiveVoters<
+	TData = Awaited<ReturnType<typeof getAllActiveVoters>>,
 	TError = unknown,
 >(
+	params: GetAllActiveVotersParams,
 	options: {
 		query: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof dateTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getAllActiveVoters>>,
+				TError,
+				TData
+			>
 		> &
 			Pick<
 				DefinedInitialDataOptions<
-					Awaited<ReturnType<typeof dateTest>>,
+					Awaited<ReturnType<typeof getAllActiveVoters>>,
 					TError,
-					Awaited<ReturnType<typeof dateTest>>
+					Awaited<ReturnType<typeof getAllActiveVoters>>
 				>,
 				"initialData"
 			>;
@@ -362,19 +417,24 @@ export function useDateTest<
 ): DefinedUseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useDateTest<
-	TData = Awaited<ReturnType<typeof dateTest>>,
+export function useGetAllActiveVoters<
+	TData = Awaited<ReturnType<typeof getAllActiveVoters>>,
 	TError = unknown,
 >(
+	params: GetAllActiveVotersParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof dateTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getAllActiveVoters>>,
+				TError,
+				TData
+			>
 		> &
 			Pick<
 				UndefinedInitialDataOptions<
-					Awaited<ReturnType<typeof dateTest>>,
+					Awaited<ReturnType<typeof getAllActiveVoters>>,
 					TError,
-					Awaited<ReturnType<typeof dateTest>>
+					Awaited<ReturnType<typeof getAllActiveVoters>>
 				>,
 				"initialData"
 			>;
@@ -383,13 +443,18 @@ export function useDateTest<
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useDateTest<
-	TData = Awaited<ReturnType<typeof dateTest>>,
+export function useGetAllActiveVoters<
+	TData = Awaited<ReturnType<typeof getAllActiveVoters>>,
 	TError = unknown,
 >(
+	params: GetAllActiveVotersParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof dateTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getAllActiveVoters>>,
+				TError,
+				TData
+			>
 		>;
 	},
 	queryClient?: QueryClient,
@@ -397,20 +462,25 @@ export function useDateTest<
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
 
-export function useDateTest<
-	TData = Awaited<ReturnType<typeof dateTest>>,
+export function useGetAllActiveVoters<
+	TData = Awaited<ReturnType<typeof getAllActiveVoters>>,
 	TError = unknown,
 >(
+	params: GetAllActiveVotersParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<Awaited<ReturnType<typeof dateTest>>, TError, TData>
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getAllActiveVoters>>,
+				TError,
+				TData
+			>
 		>;
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 } {
-	const queryOptions = getDateTestQueryOptions(options);
+	const queryOptions = getGetAllActiveVotersQueryOptions(params, options);
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,

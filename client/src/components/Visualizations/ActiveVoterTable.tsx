@@ -1,40 +1,45 @@
+import { useGetAllActiveVoters } from "../../api/state-controller/state-controller";
 import Table from "../Table";
 
-interface ActiveVoterTableItem {
-	id: number;
-	regionName: string;
-	activeVoters: number;
-	inactiveVoters: number;
-	totalVoters: number;
+interface ActiveVoterTableProps {
+	stateAbbr: string;
 }
-const fakeData: ActiveVoterTableItem[] = Array.from({ length: 50 }, (_, i) => ({
-	id: i,
-	regionName: `Region ${i + 1}`,
-	activeVoters: Math.floor(Math.random() * 1000),
-	inactiveVoters: Math.floor(Math.random() * 500),
-	totalVoters: Math.floor(Math.random() * 1500),
-}));
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ProvisionalBallotTable = () => {
+const ActiveVoterTable = ({ stateAbbr }: ActiveVoterTableProps) => {
+	const { data, isLoading, error } = useGetAllActiveVoters({
+		stateAbbr,
+	});
+
 	return (
 		<div className="card bg-base-200 shadow-sm overflow-auto">
 			<figure className="p-4 h-full">
-				<Table
-					className="h-full"
-					data={fakeData}
-					fields={Object.keys(fakeData[0]) as (keyof ActiveVoterTableItem)[]}
-					headers={{
-						id: "ID",
-						regionName: "Region Name",
-						activeVoters: "Active Voters",
-						inactiveVoters: "Inactive Voters",
-						totalVoters: "Total Voters",
-					}}
-					rowKey="id"
-					pagination={true}
-					pageSize={10}
-				/>
+				{isLoading && <div>Loading...</div>}
+				{!!error && <div>Error loading data.</div>}
+				{data && data.length === 0 && <div>No data available.</div>}
+				{data && data.length > 0 && (
+					<Table
+						className="h-full"
+						data={data}
+						fields={[
+							"jurisdictionName",
+							"totalRegisteredVoters",
+							"totalActiveVoters",
+							"totalInactiveVoters",
+							"other",
+						]}
+						headers={{
+							jurisdictionName: "Jurisdiction",
+							totalRegisteredVoters: "Total Registered Voters",
+							totalActiveVoters: "Total Active Voters",
+							totalInactiveVoters: "Total Inactive Voters",
+							other: "Other Voters",
+						}}
+						rowKey="fipsCode"
+						pagination={true}
+						pageSize={10}
+					/>
+				)}
 			</figure>
 			{/* <div className="card-body">
 				<h2 className="card-title">Active Voters by Region</h2>
@@ -48,4 +53,4 @@ const ProvisionalBallotTable = () => {
 	);
 };
 
-export default ProvisionalBallotTable;
+export default ActiveVoterTable;

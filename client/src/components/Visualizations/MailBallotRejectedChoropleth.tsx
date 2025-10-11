@@ -1,4 +1,4 @@
-import { useGetMailBallotsRejected } from "../../api/test-controller/test-controller";
+import { useGetMailBallotsRejected } from "../../api/state-controller/state-controller";
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, fadeColor } from "../../utils";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
@@ -39,7 +39,7 @@ const MailBallotRejectedChoropleth = ({
 		return acc;
 	}, {});
 
-	const shades = [0, 0.01, 0.02, 0.03, 0.04, 0.05];
+	const shades = Array.from({ length: 6 }, (_, i) => i * 0.01);
 
 	const getValueColor = (value: number) => {
 		const normalizedValue = value / (shades.at(-1) ?? 1);
