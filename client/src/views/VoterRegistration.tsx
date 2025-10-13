@@ -1,19 +1,28 @@
+import { useState } from "react";
 import VoterRegistrationChoropleth from "../components/Visualizations/VoterRegistrationChoropleth";
 import VoterRegistrationTable from "../components/Visualizations/VoterRegistrationTable";
 import VoterRegistrationComparison from "../components/Visualizations/VoterRegistrationComparison";
+import VoterRegistrationList from "../components/Visualizations/VoterRegistrationList";
 
 const VoterRegistration = () => {
+	const [selectedState, setSelectedState] = useState<string | null>(null);
+	const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
+
 	return (
 		<div className="p-4 flex-1 grid grid-cols-2 gap-4 h-full overflow-auto">
 			<VoterRegistrationChoropleth
-				className="row-span-2"
-				selectedState={null}
-				selectedCounty={null}
-				setSelectedState={() => {}}
-				setSelectedCounty={() => {}}
+				className="row-span-3"
+				selectedState={selectedState}
+				selectedCounty={selectedCounty}
+				setSelectedState={setSelectedState}
+				setSelectedCounty={setSelectedCounty}
 			/>
-			<VoterRegistrationTable />
 			<VoterRegistrationComparison />
+			<VoterRegistrationTable />
+			<VoterRegistrationList
+				selectedState={selectedState}
+				selectedCounty={selectedCounty}
+			/>
 		</div>
 	);
 };
