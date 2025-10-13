@@ -1,4 +1,5 @@
 import statesMetaData from "../../data/statesMetadata.json";
+import Card from "../Card";
 import Table from "../Table";
 
 const VoterRegistrationComparison = () => {
@@ -19,18 +20,22 @@ const VoterRegistrationComparison = () => {
 		`${(value as number).toFixed(1)}%`;
 
 	return (
-		<Table
-			data={fakeData}
-			rowKey={"state"}
-			headers={{
-				state: "State",
-				regRate: "Registration Rate",
-				turnout: "Turnout",
-			}}
-			renderers={{
-				regRate: renderPercentage,
-				turnout: renderPercentage,
-			}}
+		<Card
+			feature={
+				<Table
+					data={fakeData}
+					rowKey={"state"}
+					headers={{
+						state: "State",
+						regRate: "Registration Rate",
+						turnout: "Turnout",
+					}}
+					renderers={{
+						regRate: renderPercentage,
+						turnout: renderPercentage,
+					}}
+				/>
+			}
 		/>
 	);
 };

@@ -1,3 +1,4 @@
+import Card from "../Card";
 import Table from "../Table";
 
 const fakeData = [
@@ -59,23 +60,29 @@ const fakeData = [
 
 const VoterRegistrationTable = () => {
 	return (
-		<Table
-			data={fakeData}
-			headers={{
-				unit: "Unit",
-				total: "Total",
-				dem: "Dem",
-				rep: "Rep",
-				unaff: "Unaff.",
-			}}
-			fields={["unit", "total", "dem", "rep", "unaff"]}
-			rowKey={"id"}
-			renderers={{
-				dem: (value) => (
-					<span className="text-blue-400">{value as number}</span>
-				),
-				rep: (value) => <span className="text-red-400">{value as number}</span>,
-			}}
+		<Card
+			feature={
+				<Table
+					data={fakeData}
+					headers={{
+						unit: "Unit",
+						total: "Total",
+						dem: "Dem",
+						rep: "Rep",
+						unaff: "Unaff.",
+					}}
+					fields={["unit", "total", "dem", "rep", "unaff"]}
+					rowKey={"id"}
+					renderers={{
+						dem: (value) => (
+							<span className="text-blue-400">{value as number}</span>
+						),
+						rep: (value) => (
+							<span className="text-red-400">{value as number}</span>
+						),
+					}}
+				/>
+			}
 		/>
 	);
 };

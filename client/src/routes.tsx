@@ -3,8 +3,8 @@ import Layout from "./layout";
 import HomeView from "./views/Home";
 import StateView from "./views/State";
 import StateComparisons from "./views/StateComparison";
-import VotingEquipment from "./views/VotingEquipment";
 import Voters from "./views/VoterRegistration";
+import VotingEquipment from "./views/VotingEquipment";
 
 export const router = createBrowserRouter([
 	{

@@ -1,3 +1,4 @@
+import Card from "../Card";
 import Table from "../Table";
 
 type Party = "D" | "R";
@@ -67,32 +68,39 @@ const VoterRegistrationList = ({
 	selectedCounty,
 	selectedState,
 }: VoterRegistrationListProps) => {
-	if (!selectedCounty || !selectedState) {
-		return <div>Select a county to see registered voters.</div>;
+	let feature = null;
+	if (selectedState && selectedCounty) {
+		feature = (
+			<Table
+				data={allRows}
+				rowKey="id"
+				pagination={true}
+				pageSize={5}
+				fields={["party", "fullName"]}
+				headers={{ party: "Party", fullName: "Full Name" }}
+				renderers={{
+					party: (v) => (
+						<span
+							className={
+								String(v) === "D"
+									? "text-blue-600 font-medium"
+									: "text-red-600 font-medium"
+							}
+						>
+							{String(v)}
+						</span>
+					),
+				}}
+				style={{ height: "100%" }}
+			/>
+		);
 	}
 
 	return (
-		<Table
-			data={allRows}
-			rowKey="id"
-			pagination={true}
-			pageSize={5}
-			fields={["party", "fullName"]}
-			headers={{ party: "Party", fullName: "Full Name" }}
-			renderers={{
-				party: (v) => (
-					<span
-						className={
-							String(v) === "D"
-								? "text-blue-600 font-medium"
-								: "text-red-600 font-medium"
-						}
-					>
-						{String(v)}
-					</span>
-				),
-			}}
-			style={{ height: "100%" }}
+		<Card
+			feature={feature}
+			title="Voter Registration List"
+			description="Pick a county to see voters."
 		/>
 	);
 };

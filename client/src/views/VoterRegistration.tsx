@@ -1,8 +1,8 @@
 import { useState } from "react";
 import VoterRegistrationChoropleth from "../components/Visualizations/VoterRegistrationChoropleth";
-import VoterRegistrationTable from "../components/Visualizations/VoterRegistrationTable";
 import VoterRegistrationComparison from "../components/Visualizations/VoterRegistrationComparison";
 import VoterRegistrationList from "../components/Visualizations/VoterRegistrationList";
+import VoterRegistrationTable from "../components/Visualizations/VoterRegistrationTable";
 
 const VoterRegistration = () => {
 	const [selectedState, setSelectedState] = useState<string | null>(null);
