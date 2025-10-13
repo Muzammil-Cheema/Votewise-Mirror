@@ -1,10 +1,7 @@
 // src/components/MapExplorer/RegionDetails.tsx
 import { Undo2 } from "lucide-react";
-import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { Link } from "react-router";
-import statesMetaData from "../../data/statesMetadata.json";
-import ActiveVoters from "../Visualizations/ActiveVoters";
 
 interface RegionDetailsProps {
 	selectedState: string | null;
@@ -19,21 +16,10 @@ const RegionDetails = ({
 	setSelectedState,
 	setSelectedCounty,
 }: RegionDetailsProps) => {
-	const [showOkVoters, setShowOkVoters] = useState(false);
-
-	const isVoterRegistration =
-		(selectedState ?? "").trim().toLowerCase() ===
-		statesMetaData.voterRegistrationState.trim().toLowerCase();
-
 	const exitRegionDetails = () => {
 		setSelectedState(null);
 		setSelectedCounty(null);
-		setShowOkVoters(false);
 	};
-
-	const unitReady = isVoterRegistration && !!selectedCounty;
-	const unitId = unitReady ? `Oklahoma::${selectedCounty}` : "";
-	const unitName = unitReady ? `${selectedCounty} County, Oklahoma` : "";
 
 	return (
 		<div
@@ -53,109 +39,64 @@ const RegionDetails = ({
 				<div className="flex-1 text-end" />
 			</div>
 
-			{/* Indiana-only toggle buttons */}
-			{isVoterRegistration && (
-				<div className="flex gap-2">
-					{!showOkVoters ? (
-						<button
-							type="button"
-							className="btn btn-primary btn-sm"
-							onClick={() => setShowOkVoters(true)}
-						>
-							Show Registered Voter Information
-						</button>
-					) : (
-						<button
-							type="button"
-							className="btn btn-outline btn-sm"
-							onClick={() => setShowOkVoters(false)}
-						>
-							Back to Summary
-						</button>
-					)}
-				</div>
-			)}
-
-			{/* VIEW SWITCH: graphs (default) OR voter list (when toggled) */}
-			{!showOkVoters ? (
-				<>
-					<div className="flex flex-col gap-2">
-						<h3 className="font-bold">Voting History</h3>
-						<Bar
-							style={{ minWidth: "512px" }}
-							data={{
-								labels: ["2016", "2020", "2024"],
-								datasets: [
-									{
-										label: "Dem",
-										data: [
-											Math.random() * 100,
-											Math.random() * 100,
-											Math.random() * 100,
-										],
-										backgroundColor: "rgba(54, 162, 235, 0.7)",
-									},
-									{
-										label: "Rep",
-										data: [
-											Math.random() * 100,
-											Math.random() * 100,
-											Math.random() * 100,
-										],
-										backgroundColor: "rgba(255, 99, 132, 0.7)",
-									},
+			<div className="flex flex-col gap-2">
+				<h3 className="font-bold">Voting History</h3>
+				<Bar
+					style={{ minWidth: "512px" }}
+					data={{
+						labels: ["2016", "2020", "2024"],
+						datasets: [
+							{
+								label: "Dem",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
 								],
-							}}
-							options={{
-								responsive: true,
-								scales: { y: { beginAtZero: true, max: 100 } },
-							}}
-						/>
-					</div>
-
-					<div className="flex flex-col gap-2">
-						<h3 className="font-bold">Turnout History</h3>
-						<Bar
-							style={{ minWidth: "512px" }}
-							data={{
-								labels: ["2016", "2020", "2024"],
-								datasets: [
-									{
-										label: "Turnout %",
-										data: [
-											Math.random() * 100,
-											Math.random() * 100,
-											Math.random() * 100,
-										],
-										backgroundColor: "rgba(150, 150, 150, 0.7)",
-									},
+								backgroundColor: "rgba(54, 162, 235, 0.7)",
+							},
+							{
+								label: "Rep",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
 								],
-							}}
-							options={{
-								responsive: true,
-								scales: { y: { beginAtZero: true, max: 100 } },
-							}}
-						/>
-					</div>
-				</>
-			) : (
-				<>
-					{!selectedCounty && (
-						<div className="rounded-md border border-dashed p-3 text-sm text-slate-600 bg-base-200">
-							Click a county on the map to view its registered voters.
-						</div>
-					)}
+								backgroundColor: "rgba(255, 99, 132, 0.7)",
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						scales: { y: { beginAtZero: true, max: 100 } },
+					}}
+				/>
+			</div>
 
-					{unitReady && (
-						<div className="flex flex-col gap-2">
-							<h3 className="font-bold">Registered Voters</h3>
-							<div className="h-[48vh] min-w-[512px]">
-								<ActiveVoters unitId={unitId} unitName={unitName} />
-							</div>
-						</div>
-					)}
-				</>
-			)}
+			<div className="flex flex-col gap-2">
+				<h3 className="font-bold">Turnout History</h3>
+				<Bar
+					style={{ minWidth: "512px" }}
+					data={{
+						labels: ["2016", "2020", "2024"],
+						datasets: [
+							{
+								label: "Turnout %",
+								data: [
+									Math.random() * 100,
+									Math.random() * 100,
+									Math.random() * 100,
+								],
+								backgroundColor: "rgba(150, 150, 150, 0.7)",
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						scales: { y: { beginAtZero: true, max: 100 } },
+					}}
+				/>
+			</div>
 
 			{/* Footer */}
 			{selectedState && (
