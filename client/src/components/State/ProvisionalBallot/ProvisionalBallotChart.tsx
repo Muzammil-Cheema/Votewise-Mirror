@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
+import Card from "../../Card";
 
 interface ProvisionalBallotChartField {
 	label: string;
@@ -11,8 +12,14 @@ const fakeValues = Array.from({ length: 10 }, () =>
 	Math.floor(Math.random() * 1000),
 );
 
+interface ProvisionalBallotChartProps {
+	className?: string;
+}
+
 // Use case: GUI-3. Provisional ballot bar chart (required)
-const ProvisionalBallotChart = () => {
+const ProvisionalBallotChart = ({
+	className = "",
+}: ProvisionalBallotChartProps) => {
 	const fields: ProvisionalBallotChartField[] = [
 		{
 			label: "Voter Not on List",
@@ -79,8 +86,9 @@ const ProvisionalBallotChart = () => {
 		useState<ProvisionalBallotChartField | null>(null);
 
 	return (
-		<div className="card bg-base-200 shadow-sm">
-			<figure className="min-h-80 p-4 pb-0">
+		<Card
+			className={className}
+			feature={
 				<Bar
 					data={{
 						labels: fields.map((field) => field.label),
@@ -108,21 +116,19 @@ const ProvisionalBallotChart = () => {
 						},
 					}}
 				/>
-			</figure>
-			<div className="card-body">
-				<h2 className="card-title">Provisional Ballots Cast by Type</h2>
-				<p>
-					{!hoveredField ? (
-						"Hover over a quantity to see its description."
-					) : (
-						<>
-							<span className="font-bold">{hoveredField.label}</span>:{" "}
-							{hoveredField.description}
-						</>
-					)}
-				</p>
-			</div>
-		</div>
+			}
+			title="Provisional Ballots Cast by Type"
+			description={
+				!hoveredField ? (
+					"Hover over a quantity to see its description."
+				) : (
+					<>
+						<span className="font-bold">{hoveredField.label}</span>:{" "}
+						{hoveredField.description}
+					</>
+				)
+			}
+		/>
 	);
 };
 

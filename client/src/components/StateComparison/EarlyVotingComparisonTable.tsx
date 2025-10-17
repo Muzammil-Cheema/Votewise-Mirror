@@ -1,5 +1,6 @@
 import statesMetadata from "../../data/statesMetadata.json";
 import { randomFloat } from "../../utils";
+import Card from "../Card";
 import Table from "../Table";
 
 // Compare our two chosen Democratic v. Republican states' early voting stats
@@ -37,10 +38,17 @@ const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
 		};
 	});
 
-const EarlyVotingComparisonTable = () => {
+interface EarlyVotingComparisonTableProps {
+	className?: string;
+}
+
+const EarlyVotingComparisonTable = ({
+	className = "",
+}: EarlyVotingComparisonTableProps) => {
 	return (
-		<div className="card bg-base-200 shadow-sm">
-			<figure className="flex-grow p-3 pb-0">
+		<Card
+			className={className}
+			feature={
 				<Table
 					fields={[
 						"state",
@@ -68,16 +76,16 @@ const EarlyVotingComparisonTable = () => {
 						mailEarly: (value: unknown) => (value as number).toLocaleString(),
 					}}
 				/>
-			</figure>
-			<div className="card-body flex-grow-0">
-				<h2 className="card-title"> Early Voting Comparison</h2>
-				<p>
+			}
+			title="Early Voting Comparison"
+			description={
+				<>
 					A comparison of early voting statistics between a Republican dominated
 					state ({statesMetadata.votingAnalysisRepublican}) and a Democrat
 					dominated state ({statesMetadata.votingAnalysisDemocrat}).
-				</p>
-			</div>
-		</div>
+				</>
+			}
+		/>
 	);
 };
 

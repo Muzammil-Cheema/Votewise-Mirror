@@ -1,4 +1,5 @@
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
+import Card from "../Card";
 import InteractiveMap from "../MapExplorer/InteractiveMap";
 
 const equipmentTypes = [
@@ -15,11 +16,15 @@ const equipmentTypeColors: Record<string, string> = {
 } as const;
 
 interface VotingEquipmentMapProps {
+	className?: string;
 	selectedState: string;
 }
 
 // Use case: GUI-10. Display type of voting equipment (preferred)
-const VotingEquipmentMap = ({ selectedState }: VotingEquipmentMapProps) => {
+const VotingEquipmentMap = ({
+	className = "",
+	selectedState,
+}: VotingEquipmentMapProps) => {
 	const { getCountiesInState } = useGeoJSON();
 
 	const countyChoroplethData = getCountiesInState(
@@ -32,29 +37,34 @@ const VotingEquipmentMap = ({ selectedState }: VotingEquipmentMapProps) => {
 	}, {});
 
 	return (
-		<InteractiveMap
-			className="card shadow-sm"
-			selectedCounty={null}
-			selectedState={selectedState}
-			countyChoroplethData={countyChoroplethData}
-			countyChoroplethColorScale={(value) =>
-				equipmentTypes[value]
-					? equipmentTypeColors[equipmentTypes[value]]
-					: "#cccccc"
-			}
-		>
-			<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-[445] flex flex-col gap-2">
-				{equipmentTypes.map((type) => (
-					<div key={type} className="flex gap-2 items-center">
-						<div
-							className="w-4 h-4 border-2"
-							style={{ backgroundColor: equipmentTypeColors[type] }}
-						></div>
-						<div>{type}</div>
+		<Card
+			className={className}
+			feature={
+				<InteractiveMap
+					className="card shadow-sm"
+					selectedCounty={null}
+					selectedState={selectedState}
+					countyChoroplethData={countyChoroplethData}
+					countyChoroplethColorScale={(value) =>
+						equipmentTypes[value]
+							? equipmentTypeColors[equipmentTypes[value]]
+							: "#cccccc"
+					}
+				>
+					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-[445] flex flex-col gap-2">
+						{equipmentTypes.map((type) => (
+							<div key={type} className="flex gap-2 items-center">
+								<div
+									className="w-4 h-4 border-2"
+									style={{ backgroundColor: equipmentTypeColors[type] }}
+								></div>
+								<div>{type}</div>
+							</div>
+						))}
 					</div>
-				))}
-			</div>
-		</InteractiveMap>
+				</InteractiveMap>
+			}
+		/>
 	);
 };
 

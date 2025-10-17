@@ -1,5 +1,6 @@
 // GUI-6. State voting equipment summary (required)
 
+import Card from "../Card";
 import Table from "../Table";
 
 type CertificationType =
@@ -55,54 +56,64 @@ const fakeData: VotingEquipmentTableItem[] = Array.from(
 	}),
 );
 
-const VotingEquipmentTable = () => {
+interface VotingEquipmentTableProps {
+	className?: string;
+}
+const VotingEquipmentTable = ({
+	className = "",
+}: VotingEquipmentTableProps) => {
 	return (
-		<Table
-			className="h-full"
-			data={fakeData}
-			headers={{
-				age: "Age (years)",
-				certification: "Certification",
-				description: "Description",
-				equipmentType: "Type",
-				errorRate: "Error Rate",
-				id: "ID",
-				make: "Make",
-				model: "Model",
-				os: "Operating System",
-				qty: "Quantity",
-				reliability: "Reliability",
-				scanRate: "Scan Rate",
-			}}
-			fields={[
-				"make",
-				"model",
-				"qty",
-				"equipmentType",
-				"description",
-				"age",
-				"os",
-				"scanRate",
-				"errorRate",
-				"reliability",
-				"certification",
-			]}
-			renderers={{
-				errorRate: (value) => `${((value as number) * 100).toFixed(2)}%`,
-				make: (value, row) => (
-					<b className={!row.available ? "text-red-500" : ""}>
-						{value as string}
-					</b>
-				),
-				model: (value, row) => (
-					<b className={!row.available ? "text-red-500" : ""}>
-						{value as string}
-					</b>
-				),
-			}}
-			rowKey={"id"}
-			pagination={true}
-			pageSize={15}
+		<Card
+			className={className}
+			feature={
+				<Table
+					className="h-full"
+					data={fakeData}
+					headers={{
+						age: "Age (years)",
+						certification: "Certification",
+						description: "Description",
+						equipmentType: "Type",
+						errorRate: "Error Rate",
+						id: "ID",
+						make: "Make",
+						model: "Model",
+						os: "Operating System",
+						qty: "Quantity",
+						reliability: "Reliability",
+						scanRate: "Scan Rate",
+					}}
+					fields={[
+						"make",
+						"model",
+						"qty",
+						"equipmentType",
+						"description",
+						"age",
+						"os",
+						"scanRate",
+						"errorRate",
+						"reliability",
+						"certification",
+					]}
+					renderers={{
+						errorRate: (value) => `${((value as number) * 100).toFixed(2)}%`,
+						make: (value, row) => (
+							<b className={!row.available ? "text-red-500" : ""}>
+								{value as string}
+							</b>
+						),
+						model: (value, row) => (
+							<b className={!row.available ? "text-red-500" : ""}>
+								{value as string}
+							</b>
+						),
+					}}
+					rowKey={"id"}
+					pagination={true}
+					pageSize={15}
+				/>
+			}
 		/>
 	);
 };

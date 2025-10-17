@@ -1,6 +1,7 @@
 import { Link } from "react-router";
 import statesMetadata from "../../data/statesMetadata.json";
 import Table from "../Table";
+import Card from "../Card";
 
 interface VotingEquipmentStateTableItem {
 	id: number;
@@ -22,40 +23,49 @@ const fakeData: VotingEquipmentStateTableItem[] = Object.keys(
 	scanner: Math.floor(Math.random() * 100),
 }));
 
-const VotingEquipmentStateTable = () => {
+interface VotingEquipmentStateTableProps {
+	className?: string;
+}
+
+const VotingEquipmentStateTable = ({
+	className = "",
+}: VotingEquipmentStateTableProps) => {
 	return (
-		<div className="card bg-base-200 shadow-sm h-full overflow-auto">
-			<Table
-				data={fakeData}
-				pagination={true}
-				pageSize={16}
-				fields={[
-					"state",
-					"DREWithoutVVPAT",
-					"DREWithVVPAT",
-					"ballotMarkingDevice",
-					"scanner",
-				]}
-				rowKey={"id"}
-				headers={{
-					state: "State",
-					DREWithoutVVPAT: "DRE w/o VVPAT",
-					DREWithVVPAT: "DRE w/ VVPAT",
-					ballotMarkingDevice: "Ballot Marking Device",
-					scanner: "Scanner",
-				}}
-				renderers={{
-					state: (value: unknown) => (
-						<Link
-							className="link link-hover link-primary"
-							to={`/state/${encodeURIComponent(value as string)}?tab=Models`}
-						>
-							{value as string}
-						</Link>
-					),
-				}}
-			/>
-		</div>
+		<Card
+			className={className}
+			feature={
+				<Table
+					data={fakeData}
+					pagination={true}
+					pageSize={16}
+					fields={[
+						"state",
+						"DREWithoutVVPAT",
+						"DREWithVVPAT",
+						"ballotMarkingDevice",
+						"scanner",
+					]}
+					rowKey={"id"}
+					headers={{
+						state: "State",
+						DREWithoutVVPAT: "DRE w/o VVPAT",
+						DREWithVVPAT: "DRE w/ VVPAT",
+						ballotMarkingDevice: "Ballot Marking Device",
+						scanner: "Scanner",
+					}}
+					renderers={{
+						state: (value: unknown) => (
+							<Link
+								className="link link-hover link-primary"
+								to={`/state/${encodeURIComponent(value as string)}?tab=Models`}
+							>
+								{value as string}
+							</Link>
+						),
+					}}
+				/>
+			}
+		/>
 	);
 };
 

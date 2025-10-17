@@ -1,3 +1,4 @@
+import Card from "../../Card";
 import Table from "../../Table";
 
 interface ProvisionalBallotTableItem {
@@ -30,11 +31,18 @@ const fakeData: ProvisionalBallotTableItem[] = Array.from(
 	}),
 );
 
+interface ProvisionalBallotTableProps {
+	className?: string;
+}
+
 // Use case: GUI-4. Provisional ballot table (required)
-const ProvisionalBallotTable = () => {
+const ProvisionalBallotTable = ({
+	className = "",
+}: ProvisionalBallotTableProps) => {
 	return (
-		<div className="card bg-base-200 shadow-sm overflow-auto">
-			<figure className="p-4 h-full">
+		<Card
+			className={className}
+			feature={
 				<Table
 					className="h-full"
 					data={fakeData}
@@ -50,16 +58,8 @@ const ProvisionalBallotTable = () => {
 					pagination={true}
 					pageSize={10}
 				/>
-			</figure>
-			{/* <div className="card-body">
-				<h2 className="card-title">Provisional Ballots Cast by Region</h2>
-				<p>
-					Provisional ballots cast by county, providing a regional breakdown.
-					Higher counts may reflect larger populations or differing election-day
-					circumstances.
-				</p>
-			</div> */}
-		</div>
+			}
+		/>
 	);
 };
 

@@ -2,6 +2,7 @@ import type { ChartData } from "chart.js";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
+import Card from "../../Card";
 
 interface MailBallotRejectedChartField {
 	label: string;
@@ -178,46 +179,47 @@ const MailBallotRejectedChart = ({
 		useState<MailBallotRejectedChartField | null>(null);
 
 	return (
-		<div className={`card bg-base-200 shadow-sm ${className}`}>
-			<figure className="min-h-80 p-4 pb-0">
-				{isLoading && <div>Loading...</div>}
-				{!!error && <div>Error loading data.</div>}
-				{data && data.length === 0 && <div>No data available.</div>}
-				{data && data.length > 0 && (
-					<Bar
-						data={chartData}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							onHover: (_event, chartElement) => {
-								if (chartElement.length > 0) {
-									const index = chartElement[0].index;
-									if (index === undefined || !fields[index]?.description) {
-										setHoveredField(null);
-										return;
-									}
-									if (hoveredField?.label !== fields[index].label)
-										setHoveredField(fields[index]);
-								} else setHoveredField(null);
-							},
-						}}
-					/>
-				)}
-			</figure>
-			<div className="card-body">
-				<h2 className="card-title">Mail Ballots Rejected by Type</h2>
-				<p>
-					{!hoveredField ? (
-						"Hover over a quantity to see its description."
-					) : (
-						<>
-							<span className="font-bold">{hoveredField.label}</span>:{" "}
-							{hoveredField.description}
-						</>
+		<Card
+			className={className}
+			feature={
+				<>
+					{isLoading && <div>Loading...</div>}
+					{!!error && <div>Error loading data.</div>}
+					{data && data.length === 0 && <div>No data available.</div>}
+					{data && data.length > 0 && (
+						<Bar
+							data={chartData}
+							options={{
+								responsive: true,
+								maintainAspectRatio: false,
+								onHover: (_event, chartElement) => {
+									if (chartElement.length > 0) {
+										const index = chartElement[0].index;
+										if (index === undefined || !fields[index]?.description) {
+											setHoveredField(null);
+											return;
+										}
+										if (hoveredField?.label !== fields[index].label)
+											setHoveredField(fields[index]);
+									} else setHoveredField(null);
+								},
+							}}
+						/>
 					)}
-				</p>
-			</div>
-		</div>
+				</>
+			}
+			title="Mail Ballots Rejected by Type"
+			description={
+				!hoveredField ? (
+					"Hover over a quantity to see its description."
+				) : (
+					<>
+						<span className="font-bold">{hoveredField.label}</span>:{" "}
+						{hoveredField.description}
+					</>
+				)
+			}
+		/>
 	);
 };
 

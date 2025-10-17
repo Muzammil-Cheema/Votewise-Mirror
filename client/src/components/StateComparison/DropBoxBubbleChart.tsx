@@ -1,6 +1,7 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
 import { randomFloat } from "../../utils";
+import Card from "../Card";
 
 // Each EAVS geographic unit (e.g., county)
 interface DropBoxUnitData {
@@ -63,57 +64,64 @@ const fakeChartData: ChartData<"bubble", BubbleDataPoint[], unknown> = {
 	],
 };
 
+interface DropBoxBubbleChartProps {
+	className?: string;
+}
+
 // Use case: GUI – Drop Box Voting Bubble Chart
-const DropBoxBubbleChart = () => {
+const DropBoxBubbleChart = ({ className = "" }: DropBoxBubbleChartProps) => {
 	return (
-		<div className="card bg-base-200 shadow-sm flex-1 min-h-0">
-			<Bubble
-				data={fakeChartData}
-				options={{
-					responsive: true,
-					maintainAspectRatio: false,
-					plugins: {
-						title: {
-							display: true,
-							text: "Republican Vote % vs. Drop Box Voting % (2024)",
-						},
-						tooltip: {
-							callbacks: {
-								label: (context) => {
-									const p = context.raw as BubbleDataPoint & {
-										county: string;
-									};
-									return `${p.county}: GOP=${p.x.toFixed(
-										2,
-									)}%, Drop Box=${p.y.toFixed(2)}%`;
+		<Card
+			className={className}
+			feature={
+				<Bubble
+					data={fakeChartData}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						plugins: {
+							title: {
+								display: true,
+								text: "Republican Vote % vs. Drop Box Voting % (2024)",
+							},
+							tooltip: {
+								callbacks: {
+									label: (context) => {
+										const p = context.raw as BubbleDataPoint & {
+											county: string;
+										};
+										return `${p.county}: GOP=${p.x.toFixed(
+											2,
+										)}%, Drop Box=${p.y.toFixed(2)}%`;
+									},
 								},
 							},
-						},
-						legend: {
-							display: false,
-						},
-					},
-					scales: {
-						x: {
-							title: {
-								display: true,
-								text: "% Republican Votes",
+							legend: {
+								display: false,
 							},
-							min: 0,
-							max: 100,
 						},
-						y: {
-							title: {
-								display: true,
-								text: "% Drop Box Voting (C6a)",
+						scales: {
+							x: {
+								title: {
+									display: true,
+									text: "% Republican Votes",
+								},
+								min: 0,
+								max: 100,
 							},
-							min: 0,
-							max: 20,
+							y: {
+								title: {
+									display: true,
+									text: "% Drop Box Voting (C6a)",
+								},
+								min: 0,
+								max: 20,
+							},
 						},
-					},
-				}}
-			/>
-		</div>
+					}}
+				/>
+			}
+		/>
 	);
 };
 

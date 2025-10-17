@@ -74,7 +74,7 @@ const StateView = () => {
 					</>
 				);
 			case "Voter Registration":
-				return <VoterRegistrationChart />;
+				return <VoterRegistrationChart className="col-span-2" />;
 			case "Pollbook Deletions":
 				return (
 					<>
@@ -100,29 +100,23 @@ const StateView = () => {
 					</>
 				);
 			case "Models":
-				return (
-					<div className="row-span-2 col-span-2">
-						<VotingEquipmentTable />
-					</div>
-				);
+				return <VotingEquipmentTable className="row-span-2 col-span-2" />;
 			case "Map":
 				return (
-					<div className="row-span-2 col-span-2">
-						<VotingEquipmentMap selectedState={selectedState} />
-					</div>
+					<VotingEquipmentMap
+						className="row-span-2 col-span-2"
+						selectedState={selectedState}
+					/>
 				);
 			case "Equipment Trends":
 				return (
-					<div className="row-span-2 col-span-2">
-						<EquipmentTrends selectedState={selectedState} />
-					</div>
+					<EquipmentTrends
+						className="row-span-2 col-span-2"
+						selectedState={selectedState}
+					/>
 				);
 			case "Quality & Rejected Ballots":
-				return (
-					<div className="row-span-2 col-span-2">
-						<QualityRejectedBallotChart />
-					</div>
-				);
+				return <QualityRejectedBallotChart className="row-span-2 col-span-2" />;
 			default:
 				return <div>Please select a tab.</div>;
 		}

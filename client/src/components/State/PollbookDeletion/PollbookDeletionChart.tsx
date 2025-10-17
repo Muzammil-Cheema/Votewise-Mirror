@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetPollbookDeletions } from "../../../api/state-controller/state-controller";
+import Card from "../../Card";
 
 interface PollbookDeletionChartField {
 	label: string;
@@ -9,11 +10,15 @@ interface PollbookDeletionChartField {
 }
 
 interface PollbookDeletionChartProps {
+	className?: string;
 	stateAbbr: string;
 }
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
-const PollbookDeletionChart = ({ stateAbbr }: PollbookDeletionChartProps) => {
+const PollbookDeletionChart = ({
+	className = "",
+	stateAbbr,
+}: PollbookDeletionChartProps) => {
 	const { data, isLoading, error } = useGetPollbookDeletions({
 		stateAbbr,
 	});
@@ -81,55 +86,56 @@ const PollbookDeletionChart = ({ stateAbbr }: PollbookDeletionChartProps) => {
 		useState<PollbookDeletionChartField | null>(null);
 
 	return (
-		<div className="card bg-base-200 shadow-sm">
-			<figure className="p-4 pb-0">
-				{isLoading && <div>Loading...</div>}
-				{!!error && <div>Error loading data.</div>}
-				{data && data.length === 0 && <div>No data available.</div>}
-				{data && data.length > 0 && (
-					<Bar
-						data={{
-							labels: fields.map((field) => field.label),
-							datasets: [
-								{
-									label: "Deletions",
-									data: fields.map((field) => field.value),
-									backgroundColor: "rgba(150, 150, 150, 0.7)",
+		<Card
+			className={className}
+			feature={
+				<>
+					{isLoading && <div>Loading...</div>}
+					{!!error && <div>Error loading data.</div>}
+					{data && data.length === 0 && <div>No data available.</div>}
+					{data && data.length > 0 && (
+						<Bar
+							data={{
+								labels: fields.map((field) => field.label),
+								datasets: [
+									{
+										label: "Deletions",
+										data: fields.map((field) => field.value),
+										backgroundColor: "rgba(150, 150, 150, 0.7)",
+									},
+								],
+							}}
+							options={{
+								responsive: true,
+								maintainAspectRatio: false,
+								onHover: (_event, chartElement) => {
+									if (chartElement.length > 0) {
+										const index = chartElement[0].index;
+										if (index === undefined || !fields[index]?.description) {
+											setHoveredField(null);
+											return;
+										}
+										if (hoveredField?.label !== fields[index].label)
+											setHoveredField(fields[index]);
+									} else setHoveredField(null);
 								},
-							],
-						}}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							onHover: (_event, chartElement) => {
-								if (chartElement.length > 0) {
-									const index = chartElement[0].index;
-									if (index === undefined || !fields[index]?.description) {
-										setHoveredField(null);
-										return;
-									}
-									if (hoveredField?.label !== fields[index].label)
-										setHoveredField(fields[index]);
-								} else setHoveredField(null);
-							},
-						}}
-					/>
-				)}
-			</figure>
-			<div className="card-body">
-				<h2 className="card-title">Pollbook Deletions by Type</h2>
-				<p>
-					{!hoveredField ? (
-						"Reasons why voters were removed from registration rolls (pollbook deletions). Hover over a quantity to see its description."
-					) : (
-						<>
-							<span className="font-bold">{hoveredField.label}</span>:{" "}
-							{hoveredField.description}
-						</>
+							}}
+						/>
 					)}
-				</p>
-			</div>
-		</div>
+				</>
+			}
+			title="Pollbook Deletions by Type"
+			description={
+				!hoveredField ? (
+					"Reasons why voters were removed from registration rolls (pollbook deletions). Hover over a quantity to see its description."
+				) : (
+					<>
+						<span className="font-bold">{hoveredField.label}</span>:{" "}
+						{hoveredField.description}
+					</>
+				)
+			}
+		/>
 	);
 };
 

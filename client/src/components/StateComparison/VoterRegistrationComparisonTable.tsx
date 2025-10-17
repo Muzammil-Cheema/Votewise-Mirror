@@ -1,5 +1,6 @@
 import statesMetadata from "../../data/statesMetadata.json";
 import { randomFloat } from "../../utils";
+import Card from "../Card";
 import Table from "../Table";
 
 const formatNumber = (value: unknown) => (value as number).toLocaleString();
@@ -42,10 +43,17 @@ const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
 		};
 	});
 
-const VoterRegistrationComparisonTable = () => {
+interface VoterRegistrationComparisonTableProps {
+	className?: string;
+}
+
+const VoterRegistrationComparisonTable = ({
+	className = "",
+}: VoterRegistrationComparisonTableProps) => {
 	return (
-		<div className="card bg-base-200 shadow-sm">
-			<figure className="flex-grow p-3 pb-0">
+		<Card
+			className={className}
+			feature={
 				<Table
 					fields={[
 						"state",
@@ -74,10 +82,10 @@ const VoterRegistrationComparisonTable = () => {
 						turnoutPercent: formatPercent,
 					}}
 				/>
-			</figure>
-			<div className="card-body flex-grow-0">
-				<h2 className="card-title"> Voter Registration Comparison</h2>
-				<p>
+			}
+			title="Voter Registration Comparison"
+			description={
+				<>
 					A comparison of voter registration statistics between a Republican
 					dominated state ({statesMetadata.votingAnalysisRepublican}) and a
 					Democrat dominated state ({statesMetadata.votingAnalysisDemocrat}). We
@@ -86,13 +94,12 @@ const VoterRegistrationComparisonTable = () => {
 						className="link"
 						href="https://election.lab.ufl.edu/2024-general-election-turnout/"
 					>
-						{" "}
 						UF Election Project
 					</a>
 					.
-				</p>
-			</div>
-		</div>
+				</>
+			}
+		/>
 	);
 };
 

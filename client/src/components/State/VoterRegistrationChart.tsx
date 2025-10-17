@@ -1,5 +1,6 @@
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
+import Card from "../Card";
 
 interface VoterRegistrationDataPoint {
 	id: number;
@@ -44,34 +45,45 @@ const fakeChartData: ChartData<"line", number[], unknown> = {
 	],
 };
 
-const VoterRegistrationChart = () => {
+interface VoterRegistrationChartProps {
+	className?: string;
+}
+
+const VoterRegistrationChart = ({
+	className = "",
+}: VoterRegistrationChartProps) => {
 	return (
-		<Line
-			data={fakeChartData}
-			options={{
-				responsive: true,
-				maintainAspectRatio: false,
-				plugins: {
-					title: {
-						display: true,
-						text: "Registered Voters by Jurisdiction (2016-2024)",
-					},
-				},
-				scales: {
-					x: {
-						title: {
-							display: true,
-							text: "Jurisdictions (sorted by 2024 size)",
+		<Card
+			className={className}
+			feature={
+				<Line
+					data={fakeChartData}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						plugins: {
+							title: {
+								display: true,
+								text: "Registered Voters by Jurisdiction (2016-2024)",
+							},
 						},
-					},
-					y: {
-						title: {
-							display: true,
-							text: "Number of Registered Voters",
+						scales: {
+							x: {
+								title: {
+									display: true,
+									text: "Jurisdictions (sorted by 2024 size)",
+								},
+							},
+							y: {
+								title: {
+									display: true,
+									text: "Number of Registered Voters",
+								},
+							},
 						},
-					},
-				},
-			}}
+					}}
+				/>
+			}
 		/>
 	);
 };

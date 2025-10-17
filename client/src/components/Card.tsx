@@ -2,7 +2,7 @@ interface CardProps {
 	className?: string;
 	feature?: React.ReactNode;
 	title?: string;
-	description?: string;
+	description?: string | React.ReactNode;
 }
 
 const Card = ({ className = "", feature, title, description }: CardProps) => (
