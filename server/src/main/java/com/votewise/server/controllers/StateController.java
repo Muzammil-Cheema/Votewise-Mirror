@@ -8,6 +8,7 @@ import com.votewise.jooq.tables.pojos.PollbookDeletions;
 import com.votewise.jooq.tables.daos.PollbookDeletionsDao;
 
 import org.jooq.DSLContext;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -31,6 +32,7 @@ public class StateController {
     }
 
     @GetMapping("/ActiveVoters")
+    @Cacheable(value = "activeVoters", key="#stateAbbr")
     public List<ActiveVoters> getAllActiveVoters(
             @RequestParam() String stateAbbr
     ) {
@@ -38,6 +40,7 @@ public class StateController {
     }
 
     @GetMapping("/MailBallotsRejected")
+    @Cacheable(value = "mailBallotsRejected", key="#stateAbbr")
     public List<MailBallotsRejected> getMailBallotsRejected(
             @RequestParam() String stateAbbr
     ) {
@@ -45,6 +48,7 @@ public class StateController {
     }
 
     @GetMapping("/PollbookDeletions")
+    @Cacheable(value = "pollbookDeletions", key="#stateAbbr")
     public List<PollbookDeletions> getPollbookDeletions(
             @RequestParam() String stateAbbr
     ) {
