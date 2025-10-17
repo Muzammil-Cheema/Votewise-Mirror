@@ -1,26 +1,29 @@
-import { useGetMailBallotsRejected } from "../../api/state-controller/state-controller";
-import { useGeoJSON } from "../../contexts/GeoJSONContext";
-import { type BrewerPaletteName, fadeColor } from "../../utils";
-import InteractiveMap from "../MapExplorer/InteractiveMap";
+import {
+	useGetAllActiveVoters,
+	useGetPollbookDeletions,
+} from "../../../api/state-controller/state-controller";
+import { useGeoJSON } from "../../../contexts/GeoJSONContext";
+import { type BrewerPaletteName, fadeColor } from "../../../utils";
+import InteractiveMap from "../../MapExplorer/InteractiveMap";
 
-interface MailBallotRejectedChoroplethProps {
-	selectedState: string;
-	buckets?: number;
-	color?: BrewerPaletteName;
+interface PollbookDeletionChoroplethProps {
 	className?: string;
+	selectedState: string;
+	color?: BrewerPaletteName;
 	stateAbbr: string;
 }
 
-// Use case: GUI-9. Display mail ballots rejected (preferred)
-const MailBallotRejectedChoropleth = ({
+// Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
+const PollbookDeletionChoropleth = ({
 	className = "",
 	selectedState,
-	color = "Purples",
+	color = "YlGnBu",
 	stateAbbr,
-}: MailBallotRejectedChoroplethProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected({
+}: PollbookDeletionChoroplethProps) => {
+	const { data, error, isLoading } = useGetPollbookDeletions({
 		stateAbbr,
 	});
+	const activeVoters = useGetAllActiveVoters({ stateAbbr });
 
 	const { getCountiesInState } = useGeoJSON();
 
@@ -31,15 +34,19 @@ const MailBallotRejectedChoropleth = ({
 			(item) =>
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
 		);
-		const totalReceived =
-			(match?.totalCounted ?? 0) + (match?.totalRejected ?? 0);
-		const totalRejected = match?.totalRejected ?? 0;
-		const percent = totalReceived === 0 ? 0 : totalRejected / totalReceived;
+		const activeVotersMatch = activeVoters.data?.find(
+			(item) =>
+				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
+		);
+
+		const totalRemoved = match?.totalRemoved ?? 0;
+		const totalVoters = activeVotersMatch?.totalRegisteredVoters ?? 0;
+		const percent = totalVoters === 0 ? 0 : totalRemoved / totalVoters;
 		acc[county.properties?.GEO_ID ?? ""] = percent;
 		return acc;
 	}, {});
 
-	const shades = Array.from({ length: 6 }, (_, i) => i * 0.01);
+	const shades = Array.from({ length: 6 }, (_, i) => i * 0.04);
 
 	const getValueColor = (value: number) => {
 		const normalizedValue = value / (shades.at(-1) ?? 1);
@@ -85,4 +92,4 @@ const MailBallotRejectedChoropleth = ({
 	);
 };
 
-export default MailBallotRejectedChoropleth;
+export default PollbookDeletionChoropleth;

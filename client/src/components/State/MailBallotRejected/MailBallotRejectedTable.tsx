@@ -1,5 +1,5 @@
-import { useGetMailBallotsRejected } from "../../api/state-controller/state-controller";
-import Table from "../Table";
+import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
+import Table from "../../Table";
 
 interface MailBallotRejectedTableProps {
 	className?: string;

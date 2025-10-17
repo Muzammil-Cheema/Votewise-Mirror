@@ -1,21 +1,21 @@
 import { useState } from "react";
 import { useParams, useSearchParams } from "react-router";
-import ActiveVoterChart from "../components/Visualizations/ActiveVoterChart";
-import ActiveVoterChoropleth from "../components/Visualizations/ActiveVoterChoropleth";
-import ActiveVoterTable from "../components/Visualizations/ActiveVoterTable";
-import EquipmentTrends from "../components/Visualizations/EquipmentTrends";
-import MailBallotRejectedChart from "../components/Visualizations/MailBallotRejectedChart";
-import MailBallotRejectedChoropleth from "../components/Visualizations/MailBallotRejectedChoropleth";
-import MailBallotRejectedTable from "../components/Visualizations/MailBallotRejectedTable";
-import PollbookDeletionChart from "../components/Visualizations/PollbookDeletionChart";
-import PollbookDeletionChoropleth from "../components/Visualizations/PollbookDeletionChoropleth";
-import ProvisionalBallotChart from "../components/Visualizations/ProvisionalBallotChart";
-import ProvisionalBallotChoropleth from "../components/Visualizations/ProvisionalBallotChoropleth";
-import ProvisionalBallotTable from "../components/Visualizations/ProvisionalBallotTable";
-import QualityRejectedBallotChart from "../components/Visualizations/QualityRejectedBallotChart";
-import VoterRegistrationChart from "../components/Visualizations/VoterRegistrationChart";
-import VotingEquipmentMap from "../components/Visualizations/VotingEquipmentMap";
-import VotingEquipmentTable from "../components/Visualizations/VotingEquipmentTable";
+import ActiveVoterChart from "../components/State/ActiveVoter/ActiveVoterChart";
+import ActiveVoterChoropleth from "../components/State/ActiveVoter/ActiveVoterChoropleth";
+import ActiveVoterTable from "../components/State/ActiveVoter/ActiveVoterTable";
+import EquipmentTrends from "../components/State/EquipmentTrends";
+import MailBallotRejectedChart from "../components/State/MailBallotRejected/MailBallotRejectedChart";
+import MailBallotRejectedChoropleth from "../components/State/MailBallotRejected/MailBallotRejectedChoropleth";
+import MailBallotRejectedTable from "../components/State/MailBallotRejected/MailBallotRejectedTable";
+import PollbookDeletionChart from "../components/State/PollbookDeletion/PollbookDeletionChart";
+import PollbookDeletionChoropleth from "../components/State/PollbookDeletion/PollbookDeletionChoropleth";
+import ProvisionalBallotChart from "../components/State/ProvisionalBallot/ProvisionalBallotChart";
+import ProvisionalBallotChoropleth from "../components/State/ProvisionalBallot/ProvisionalBallotChoropleth";
+import ProvisionalBallotTable from "../components/State/ProvisionalBallot/ProvisionalBallotTable";
+import QualityRejectedBallotChart from "../components/State/QualityRejectedBallotChart";
+import VoterRegistrationChart from "../components/State/VoterRegistrationChart";
+import VotingEquipmentMap from "../components/State/VotingEquipmentMap";
+import VotingEquipmentTable from "../components/State/VotingEquipmentTable";
 import statesMetadata from "../data/statesMetadata.json";
 
 const StateView = () => {

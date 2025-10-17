@@ -1,6 +1,6 @@
-import DropBoxBubbleChart from "../components/Visualizations/DropBoxBubbleChart";
-import EarlyVotingComparisonTable from "../components/Visualizations/EarlyVotingComparisonTable";
-import VoterRegistrationComparisonTable from "../components/Visualizations/VoterRegistrationComparisonTable";
+import DropBoxBubbleChart from "../components/StateComparison/DropBoxBubbleChart";
+import EarlyVotingComparisonTable from "../components/StateComparison/EarlyVotingComparisonTable";
+import VoterRegistrationComparisonTable from "../components/StateComparison/VoterRegistrationComparisonTable";
 
 const StateComparisons = () => {
 	return (

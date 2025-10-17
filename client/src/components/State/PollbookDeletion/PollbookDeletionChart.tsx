@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetPollbookDeletions } from "../../api/state-controller/state-controller";
+import { useGetPollbookDeletions } from "../../../api/state-controller/state-controller";
 
 interface PollbookDeletionChartField {
 	label: string;

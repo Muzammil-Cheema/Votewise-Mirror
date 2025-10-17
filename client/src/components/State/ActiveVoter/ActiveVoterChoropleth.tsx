@@ -1,7 +1,7 @@
-import { useGetAllActiveVoters } from "../../api/state-controller/state-controller";
-import { useGeoJSON } from "../../contexts/GeoJSONContext";
-import { type BrewerPaletteName, fadeColor } from "../../utils";
-import InteractiveMap from "../MapExplorer/InteractiveMap";
+import { useGetAllActiveVoters } from "../../../api/state-controller/state-controller";
+import { useGeoJSON } from "../../../contexts/GeoJSONContext";
+import { type BrewerPaletteName, fadeColor } from "../../../utils";
+import InteractiveMap from "../../MapExplorer/InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;

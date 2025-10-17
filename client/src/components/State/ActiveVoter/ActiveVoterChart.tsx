@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetAllActiveVoters } from "../../api/state-controller/state-controller";
+import { useGetAllActiveVoters } from "../../../api/state-controller/state-controller";
 
 interface ActiveVoterChartField {
 	label: string;

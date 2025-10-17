@@ -1,5 +1,5 @@
-import { useGetAllActiveVoters } from "../../api/state-controller/state-controller";
-import Table from "../Table";
+import { useGetAllActiveVoters } from "../../../api/state-controller/state-controller";
+import Table from "../../Table";
 
 interface ActiveVoterTableProps {
 	stateAbbr: string;

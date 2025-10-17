@@ -1,5 +1,5 @@
 import InteractiveMap from "../components/MapExplorer/InteractiveMap";
-import VotingEquipmentStateTable from "../components/Visualizations/VotingEquipmentStateTable";
+import VotingEquipmentStateTable from "../components/VotingEquipment/VotingEquipmentStateTable";
 import { fadeColor } from "../utils";
 
 const buckets = 11;
