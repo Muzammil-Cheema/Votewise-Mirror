@@ -74,28 +74,35 @@ const StateGeoJSON = ({
 		});
 	};
 
+	const getFillColor = (
+		feature: Feature<Geometry, GeoJsonProperties> | undefined,
+	) => {
+		if (!feature) return "transparent";
+		if (stateChoroplethData)
+			return (
+				stateChoroplethColorScale?.(
+					feature?.properties?.GEO_ID
+						? (stateChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+						: 0,
+				) ?? "transparent"
+			);
+		if (statesMetadata.detailedStates.includes(feature?.properties?.NAME || ""))
+			return "#888888";
+		return "transparent";
+	};
+	const getFillOpacity = () => {
+		if (stateChoroplethData) return 1;
+		return 0.5;
+	};
+
 	return (
 		<GeoJSON
 			data={stateData}
 			onEachFeature={onEachFeature}
 			style={(feature) => ({
-				fillColor:
-					stateChoroplethColorScale?.(
-						feature?.properties?.GEO_ID
-							? (stateChoroplethData?.[feature.properties.GEO_ID] ?? 0)
-							: 0,
-					) ?? "transparent",
-				fillOpacity:
-					feature?.properties.GEO_ID in (stateChoroplethData ?? {}) ? 1 : 0,
-				weight:
-					(selectedState &&
-						feature?.properties?.STATE ===
-							getStateFeature(stateData, selectedState)?.properties?.STATE) ||
-					statesMetadata.detailedStates.includes(
-						feature?.properties?.NAME || "",
-					)
-						? 4
-						: 1,
+				fillColor: getFillColor(feature),
+				fillOpacity: getFillOpacity(),
+				weight: selectedState === feature?.properties?.NAME ? 5 : 0.5,
 				color: "#666",
 				outline: "none",
 			})}
