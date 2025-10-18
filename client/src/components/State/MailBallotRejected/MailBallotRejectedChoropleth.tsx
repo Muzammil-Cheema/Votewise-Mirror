@@ -2,7 +2,7 @@ import { useGetMailBallotsRejected } from "../../../api/state-controller/state-c
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, fadeColor } from "../../../utils";
 import Card from "../../Card";
-import InteractiveMap from "../../MapExplorer/InteractiveMap";
+import InteractiveMap from "../../InteractiveMap";
 
 interface MailBallotRejectedChoroplethProps {
 	selectedState: string;

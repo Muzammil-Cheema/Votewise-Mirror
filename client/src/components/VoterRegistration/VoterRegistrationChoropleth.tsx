@@ -1,6 +1,6 @@
 import { type BrewerPaletteName, fadeColor } from "../../utils";
 import Card from "../Card";
-import InteractiveMap from "../MapExplorer/InteractiveMap";
+import InteractiveMap from "../InteractiveMap";
 
 interface VoterRegistrationChoroplethProps {
 	className?: string;

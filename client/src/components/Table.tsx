@@ -120,8 +120,8 @@ const Table = <T extends object>({
 					</tbody>
 				</table>
 			</div>
-			{pagination && totalPages > 1 && (
-				<div className="flex justify-between items-center mt-auto">
+			{pagination && (
+				<div className="flex justify-between items-center mt-auto p-4">
 					<div className="flex items-center gap-2">
 						<select
 							className="select select-sm select-bordered"

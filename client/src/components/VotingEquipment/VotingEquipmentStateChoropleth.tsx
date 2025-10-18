@@ -1,6 +1,6 @@
 import { fadeColor } from "../../utils";
 import Card from "../Card";
-import InteractiveMap from "../MapExplorer/InteractiveMap";
+import InteractiveMap from "../InteractiveMap";
 
 const buckets = 11;
 const shades = Array.from({ length: buckets }, (_, i) => i / (buckets - 1));

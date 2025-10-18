@@ -18,7 +18,7 @@ const ActiveVoterTable = ({
 
 	return (
 		<Card
-			className={className}
+			className={`overflow-auto ${className}`}
 			feature={
 				<>
 					{isLoading && <div>Loading...</div>}

@@ -1,6 +1,6 @@
 import { useGeoJSON } from "../../contexts/GeoJSONContext";
 import Card from "../Card";
-import InteractiveMap from "../MapExplorer/InteractiveMap";
+import InteractiveMap from "../InteractiveMap";
 
 const equipmentTypes = [
 	"DRE w/o VVPAT",

@@ -41,7 +41,7 @@ const ProvisionalBallotTable = ({
 }: ProvisionalBallotTableProps) => {
 	return (
 		<Card
-			className={className}
+			className={`overflow-auto ${className}`}
 			feature={
 				<Table
 					className="h-full"

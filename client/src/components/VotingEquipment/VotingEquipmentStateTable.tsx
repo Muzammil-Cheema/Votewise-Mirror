@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import statesMetadata from "../../data/statesMetadata.json";
-import Table from "../Table";
 import Card from "../Card";
+import Table from "../Table";
 
 interface VotingEquipmentStateTableItem {
 	id: number;
