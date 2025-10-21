@@ -14,7 +14,7 @@ class BaseTableCreator(ABC):
         pass
 
     @abstractmethod
-    def get_insert_sql(self, cursor) -> None:
+    def get_insert_sql(self, cursor, df) -> None:
         pass
 
     def execute(self, config, *args, **kwargs):
