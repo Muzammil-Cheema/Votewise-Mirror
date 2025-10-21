@@ -1,8 +1,11 @@
 plugins {
-    id 'java'
     id 'org.springframework.boot' version '3.5.5'
     id 'io.spring.dependency-management' version '1.1.7'
+    id 'java'
+    id 'nu.studer.jooq' version '8.2.1'
 }
+
+def jooqVersion = "3.18.5"
 
 group = 'com.votewise'
 version = '0.0.1-SNAPSHOT'
@@ -19,14 +22,77 @@ repositories {
 }
 
 dependencies {
-    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
-    implementation 'org.springframework.boot:spring-boot-starter-web'
-    runtimeOnly 'org.postgresql:postgresql'
-    testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-    implementation 'org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0'
+    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-jooq"
+    runtimeOnly "org.postgresql:postgresql"
+    testImplementation "org.springframework.boot:spring-boot-starter-test"
+
+    // JOOQ runtime
+    implementation "org.jooq:jooq:${jooqVersion}"
+
+    // JOOQ code generation
+    jooqGenerator "org.jooq:jooq-codegen:${jooqVersion}"
+    jooqGenerator "org.postgresql:postgresql"
+
+    implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:2.6.0"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 tasks.named('test') {
     useJUnitPlatform()
+}
+
+springBoot {
+    mainClass = 'com.votewise.server.ServerApplication'
+}
+
+jooq {
+    version = jooqVersion
+    configurations {
+        main {
+            generationTool {
+                jdbc {
+                    driver = 'org.postgresql.Driver'
+                    url = 'jdbc:postgresql://localhost:5432/VoteWise'
+                    user = 'postgres'
+                    password = 'password'
+                }
+                generator {
+                    name = 'org.jooq.codegen.JavaGenerator'
+                    database {
+                        name = 'org.jooq.meta.postgres.PostgresDatabase'
+                        inputSchema = 'public'
+                        includes = '.*'
+                        includeForeignKeys = false
+                        properties {
+                            property {
+                                key = 'dialect'
+                                value = 'POSTGRES'
+                            }
+                        }
+                    }
+                    generate {
+                        daos = true
+                        pojos = true
+                        records = true
+                    }
+                    strategy {
+                        name = 'org.jooq.codegen.DefaultGeneratorStrategy'
+                    }
+                    target {
+                        packageName = 'com.votewise.jooq'
+                        directory = 'build/generated-src/jooq'
+                    }
+                }
+            }
+        }
+    }
+}
+
+sourceSets {
+    main {
+        java {
+            srcDir 'build/generated-src/jooq'
+        }
+    }
 }

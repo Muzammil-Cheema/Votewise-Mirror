@@ -26,7 +26,7 @@ export interface TableProps<T extends object> {
 }
 
 const Table = <T extends object>({
-	className,
+	className = "",
 	fields,
 	headers = {},
 	data,
@@ -86,7 +86,7 @@ const Table = <T extends object>({
 	};
 
 	return (
-		<div className={`flex flex-col w-full ${className ?? ""}`}>
+		<div className={`flex flex-col w-full ${className}`}>
 			<div className="overflow-x-auto">
 				<table className="table table-sm table-pin-rows w-full" style={style}>
 					<thead>
@@ -120,8 +120,8 @@ const Table = <T extends object>({
 					</tbody>
 				</table>
 			</div>
-			{pagination && totalPages > 1 && (
-				<div className="flex justify-between items-center">
+			{pagination && (
+				<div className="flex justify-between items-center mt-auto p-4">
 					<div className="flex items-center gap-2">
 						<select
 							className="select select-sm select-bordered"

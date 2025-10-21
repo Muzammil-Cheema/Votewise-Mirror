@@ -1,5 +1,16 @@
-import MapExplorer from "../components/MapExplorer/MapExplorer";
+import { useNavigate } from "react-router";
+import InteractiveMap from "../components/InteractiveMap";
 
-const HomeView = () => <MapExplorer style={{ height: "100%" }} />;
+const HomeView = () => {
+	const navigate = useNavigate();
+
+	return (
+		<InteractiveMap
+			selectedCounty={null}
+			selectedState={null}
+			onStateClick={(selectedState) => navigate(`/state/${selectedState}`)}
+		/>
+	);
+};
 
 export default HomeView;

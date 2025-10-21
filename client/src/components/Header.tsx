@@ -12,8 +12,8 @@ const Header = () => (
 		</div>
 		<div className="flex-1 flex gap-4 justify-center">
 			<Link to="/">Home</Link>
+			<Link to="/state-comparison">State Comparison</Link>
 			<Link to="/voting-equipment">Voting Equipment</Link>
-			<Link to="/state-comparisons">State Comparisons</Link>
 			<Link to="/voter-registration">Voter Registration</Link>
 		</div>
 		<div className="flex-1 flex justify-end">
