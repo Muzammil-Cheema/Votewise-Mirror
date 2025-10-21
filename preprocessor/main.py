@@ -66,11 +66,12 @@ def main():
         # Run jOOQ code generation via gradle
         import subprocess
         print("\n🔄 Running jOOQ code generation...")
-        result = subprocess.run(["gradlew", "generateJooq"], cwd="../server", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        result = subprocess.run(["./gradlew", "generateJooq"], cwd="../server", check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
         if result.returncode == 0:
             print("✅ jOOQ code generation completed successfully!")
         else:
+            print(result.returncode)
             print("❌ jOOQ code generation failed!")
 
     except Exception as e:
