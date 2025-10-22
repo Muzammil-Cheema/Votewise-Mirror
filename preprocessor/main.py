@@ -71,7 +71,6 @@ def main():
         if result.returncode == 0:
             print("✅ jOOQ code generation completed successfully!")
         else:
-            print(result.returncode)
             print("❌ jOOQ code generation failed!")
 
     except Exception as e:
