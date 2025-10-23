@@ -41,9 +41,9 @@ def main():
             filename="2024_EAVS.xlsx"
         )
 
-        print("📥 Loading EAVS data...")
-        df = pd.read_excel("./data/2024_EAVS.xlsx")
-        df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
+        print("📥 Loading csv data into dataframes...")
+        eavs_df = pd.read_excel("./data/2024_EAVS.xlsx")
+        eavs_df = eavs_df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
 
         if args.recreate_db:
             conn = connect_db(config)
@@ -55,13 +55,13 @@ def main():
 
         # Import and run table creation scripts
         from tables import create_pollbook_deletions_table
-        create_pollbook_deletions_table.main(config, df)
+        create_pollbook_deletions_table.main(config, eavs_df)
         from tables import create_mail_ballots_rejected_table
-        create_mail_ballots_rejected_table.main(config, df)
+        create_mail_ballots_rejected_table.main(config, eavs_df)
         from tables import create_early_voting_state_comparison_table
-        create_early_voting_state_comparison_table.main(config, df)
+        create_early_voting_state_comparison_table.main(config, eavs_df)
         from tables import create_active_voters_table
-        create_active_voters_table.main(config, df)
+        create_active_voters_table.main(config, eavs_df)
 
         # Run jOOQ code generation via gradle
         import subprocess

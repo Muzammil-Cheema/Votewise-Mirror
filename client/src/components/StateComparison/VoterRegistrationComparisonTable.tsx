@@ -4,7 +4,7 @@ import Card from "../Card";
 import Table from "../Table";
 
 
-// Compare our two chosen Democratic v. Republican states' early voting stats
+// Compare our two chosen Democratic v. Republican states' voter registration stats
 interface VoterRegistrationComparisonTableItem {
 	id: number;
 	state: string;
@@ -102,8 +102,6 @@ const VoterRegistrationComparisonTable = ({
 };
 
 /* EAVS Columns
-F1a: total votes counted
-F1d: mail-in voting (will count as early)
-F1f: In-person early voting 
+F1a: 
 */
 export default VoterRegistrationComparisonTable;
