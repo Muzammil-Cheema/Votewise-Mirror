@@ -64,7 +64,7 @@ def main():
         create_active_voters_table.main(config, df)
 
         # Run jOOQ code generation via gradle
-        import subprocess, os, platform
+        import subprocess, platform
         print("\n🔄 Running jOOQ code generation...")
         gradlew = "gradlew.bat" if platform.system() == "Windows" else "./gradlew"
         result = subprocess.run([gradlew, "generateJooq"], cwd="../server", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
