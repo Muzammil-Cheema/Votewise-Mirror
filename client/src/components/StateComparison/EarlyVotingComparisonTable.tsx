@@ -1,6 +1,7 @@
 import { useGetAllComparisons } from "../../api/comparison-controller/comparison-controller";
 import statesMetadata from "../../data/statesMetadata.json";
 import { capitalizeWords } from "../../utils";
+import { formatNumber, formatPercent } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 
@@ -81,11 +82,11 @@ const EarlyVotingComparisonTable = ({
 							rowKey={"stateAbbr"}
 							pageSize={2}
 							renderers={{
-								earlyVotingRate: (value: unknown) => `${((value as number) * 100).toFixed(2)}%`,
+								earlyVotingRate: formatPercent,
 								stateFull: (value: unknown) => capitalizeWords(value as string),
-								earlyVotingTotal: (value: unknown) => (value as number).toLocaleString(),
-								inPersonEarlyVoters: (value: unknown) => (value as number).toLocaleString(),
-								mailInVoters: (value: unknown) => (value as number).toLocaleString(),
+								earlyVotingTotal: formatNumber,
+								inPersonEarlyVoters: formatNumber,
+								mailInVoters: formatNumber,
 							}}
 						/>
 					)}

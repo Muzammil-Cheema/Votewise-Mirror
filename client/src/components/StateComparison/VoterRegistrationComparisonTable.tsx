@@ -1,10 +1,8 @@
 import statesMetadata from "../../data/statesMetadata.json";
-import { randomFloat } from "../../utils";
+import { formatNumber, formatPercent, randomFloat } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 
-const formatNumber = (value: unknown) => (value as number).toLocaleString();
-const formatPercent = (value: unknown) => `${(value as number).toFixed(2)}%`;
 
 // Compare our two chosen Democratic v. Republican states' early voting stats
 interface VoterRegistrationComparisonTableItem {
