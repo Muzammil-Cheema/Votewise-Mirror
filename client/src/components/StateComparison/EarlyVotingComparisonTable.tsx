@@ -1,43 +1,46 @@
+import { useGetAllComparisons } from "../../api/comparison-controller/comparison-controller";
 import statesMetadata from "../../data/statesMetadata.json";
-import { randomFloat } from "../../utils";
+import { capitalizeWords } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 
 // Compare our two chosen Democratic v. Republican states' early voting stats
-interface EarlyVotingComparisonTableItem {
-	id: number;
-	state: string;
-	totalEarly: number;
-	totalEarlyRate: number;
-	inPersonEarly: number;
-	mailEarly: number;
-}
+// interface EarlyVotingComparisonTableItem {
+// 	id: number;
+// 	state: string;
+// 	totalEarly: number;
+// 	totalEarlyRate: number;
+// 	inPersonEarly: number;
+// 	mailEarly: number;
+// }
 
-const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
-	statesMetadata.states,
-)
-	.filter(
-		(state) =>
-			state === statesMetadata.votingAnalysisDemocrat ||
-			state === statesMetadata.votingAnalysisRepublican,
-	)
-	.map((state, i) => {
-		const totalVotes = Math.floor(5000 + Math.random() * 50000);
-		const totalEarly = Math.floor(totalVotes * randomFloat(0.2, 0.5));
-		const inPersonEarly = Math.floor(totalEarly * randomFloat(0.3, 0.9));
-		const mailEarly = totalEarly - inPersonEarly;
-		const totalEarlyRate = (totalEarly / totalVotes) * 100;
+// const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
+// 	statesMetadata.states,
+// )
+// 	.filter(
+// 		(state) =>
+// 			state === statesMetadata.votingAnalysisDemocrat ||
+// 			state === statesMetadata.votingAnalysisRepublican,
+// 	)
+// 	.map((state, i) => {
+// 		const totalVotes = Math.floor(5000 + Math.random() * 50000);
+// 		const totalEarly = Math.floor(totalVotes * randomFloat(0.2, 0.5));
+// 		const inPersonEarly = Math.floor(totalEarly * randomFloat(0.3, 0.9));
+// 		const mailEarly = totalEarly - inPersonEarly;
+// 		const totalEarlyRate = (totalEarly / totalVotes) * 100;
 
-		return {
-			id: i,
-			state,
-			totalEarly,
-			totalEarlyRate,
-			inPersonEarly,
-			mailEarly,
-		};
-	});
+// 		return {
+// 			id: i,
+// 			state,
+// 			totalEarly,
+// 			totalEarlyRate,
+// 			inPersonEarly,
+// 			mailEarly
+// 		};
+// 	});
 
+const democrat = statesMetadata.votingAnalysisDemocrat.toUpperCase();
+const republican = statesMetadata.votingAnalysisRepublican.toUpperCase();
 interface EarlyVotingComparisonTableProps {
 	className?: string;
 }
@@ -45,37 +48,48 @@ interface EarlyVotingComparisonTableProps {
 const EarlyVotingComparisonTable = ({
 	className = "",
 }: EarlyVotingComparisonTableProps) => {
+	const { data, isLoading, error } = useGetAllComparisons();
+	console.log(data)
+	console.log(statesMetadata.votingAnalysisDemocrat.toUpperCase())
+	const filteredData = data?.filter((state) => state.stateFull?.toUpperCase() === republican || state.stateFull?.toUpperCase() === democrat )
+
 	return (
 		<Card
 			className={className}
 			feature={
-				<Table
-					fields={[
-						"state",
-						"totalEarly",
-						"totalEarlyRate",
-						"inPersonEarly",
-						"mailEarly",
-					]}
-					headers={{
-						state: "State",
-						totalEarly: "Early Voting Total",
-						totalEarlyRate: "Early Voting Rate",
-						inPersonEarly: "In-Person Early Voters",
-						mailEarly: "Mail-In Voters",
-					}}
-					data={fakeData}
-					rowKey={"id"}
-					pageSize={2}
-					renderers={{
-						totalEarlyRate: (value: unknown) =>
-							`${(value as number).toFixed(2)}%`,
-						totalEarly: (value: unknown) => (value as number).toLocaleString(),
-						inPersonEarly: (value: unknown) =>
-							(value as number).toLocaleString(),
-						mailEarly: (value: unknown) => (value as number).toLocaleString(),
-					}}
-				/>
+				<>
+					{isLoading && <div>Loading...</div>}
+					{!!error && <div>Error loading data.</div>}
+					{filteredData && filteredData.length === 0 && <div>No data available.</div>}
+					{filteredData && filteredData.length > 0 && (
+						<Table
+							fields={[
+								"stateFull",
+								"earlyVotingTotal",
+								"earlyVotingRate",
+								"inPersonEarlyVoters",
+								"mailInVoters",
+							]}
+							headers={{
+								stateFull: "State",
+								earlyVotingTotal: "Early Voting Total",
+								earlyVotingRate: "Early Voting Rate",
+								inPersonEarlyVoters: "In-Person Early Voters",
+								mailInVoters: "Mail-In Voters",
+							}}
+							data={filteredData}
+							rowKey={"stateAbbr"}
+							pageSize={2}
+							renderers={{
+								earlyVotingRate: (value: unknown) => `${((value as number) * 100).toFixed(2)}%`,
+								stateFull: (value: unknown) => capitalizeWords(value as string),
+								earlyVotingTotal: (value: unknown) => (value as number).toLocaleString(),
+								inPersonEarlyVoters: (value: unknown) => (value as number).toLocaleString(),
+								mailInVoters: (value: unknown) => (value as number).toLocaleString(),
+							}}
+						/>
+					)}
+				</>
 			}
 			title="Early Voting Comparison"
 			description={
