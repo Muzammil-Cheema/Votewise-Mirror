@@ -1,5 +1,6 @@
 import json
 import os
+import psycopg2
 
 def load_config(path="config.json"):
     # Default configuration
@@ -20,3 +21,15 @@ def load_config(path="config.json"):
 
     with open(path, 'r') as f:
         return json.load(f)
+
+def connect_db(root=False):
+    config = load_config()
+    conn = psycopg2.connect(
+        dbname=config["root_dbname"] if root else config["dbname"],
+        user=config["user"],
+        password=config["password"],
+        host=config["host"],
+        port=config["port"]
+    )
+    conn.autocommit = True
+    return conn

@@ -1,5 +1,4 @@
 from io import StringIO
-from db_config import load_config
 from tables.create_table import BaseTableCreator
 import pandas as pd
 
@@ -12,8 +11,8 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
         'Mail_In_Voters': 'INTEGER'
     }
 
-    def __init__(self):
-        super().__init__("early_voting_state_comparison")
+    def __init__(self, conn):
+        super().__init__(conn, "early_voting_state_comparison")
 
     def get_drop_sql(self) -> str:
         return f"DROP TABLE IF EXISTS {self.table_name}"
@@ -25,7 +24,7 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
             )
         """
     
-    def get_insert_sql(self, cursor, df) -> None:
+    def insert(self, cursor, df) -> None:
         df_copy = df.copy()
         # df_copy['total_counted'] = df_copy['C8a']
         # df_copy['total_rejected'] = df_copy['C9a']
@@ -66,20 +65,27 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
     result = grouped[['State_Full', 'State_Abbr', 'Early_Voting_Total', 'In_Person_Early_Voters', 'Mail_In_Voters']]
     return result
 
-def main(config, df):
+def main(conn, df):
     if df is None or df.empty:
         print("❌ Failed to write data: DataFrame is empty or None.")
         return
-    
+
     print("🔢 Aggregating EAVS data by state...")
     aggregated_df = aggregate_by_state(df)
     print(f"✅ Aggregated {len(aggregated_df)} state-level rows.")
 
-    table = EarlyVotingStateComparisonTable()
-    table.execute(config, aggregated_df)
+    table = EarlyVotingStateComparisonTable(conn)
+    table.execute(aggregated_df)
 
 if __name__ == "__main__":
-    config = load_config()
-    print("📥 Loading EAVS data...")
-    df = pd.read_excel("../data/2024_EAVS.xlsx")
-    main(config, df)
+    from eavs import get_eavs
+    from db_config import connect_db
+
+    conn = connect_db()
+    df = get_eavs()
+    try:
+        main(conn, df)
+    except Exception as e:
+        print("❌ Failed to create early_voting_state_comparison table:", e)
+    finally:
+        conn.close()

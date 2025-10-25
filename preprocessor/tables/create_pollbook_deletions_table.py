@@ -1,5 +1,4 @@
 from io import StringIO
-from db_config import load_config
 from tables.create_table import BaseTableCreator
 
 class PollbookDeletionsTable(BaseTableCreator):
@@ -54,8 +53,8 @@ class PollbookDeletionsTable(BaseTableCreator):
         }
     }
 
-    def __init__(self):
-        super().__init__("pollbook_deletions")
+    def __init__(self, conn):
+        super().__init__(conn, "pollbook_deletions")
 
     def get_drop_sql(self) -> str:
         return f"DROP TABLE IF EXISTS {self.table_name}"
@@ -67,7 +66,7 @@ class PollbookDeletionsTable(BaseTableCreator):
             )
         """
     
-    def get_insert_sql(self, cursor, df) -> None:
+    def insert(self, cursor, df) -> None:
         # Copy source df to avoid modifying the original
         df_copy = df.copy()
         # Rename columns based on eavs mapping
@@ -82,13 +81,23 @@ class PollbookDeletionsTable(BaseTableCreator):
         buffer.seek(0)
         cursor.copy_expert(f"COPY {self.table_name} FROM STDIN WITH CSV", buffer)
 
-def main(config, df):
+def main(conn, df):
     if df is None or df.empty:
         print("❌ Failed to write data: DataFrame is empty or None.")
         return
-    table = PollbookDeletionsTable()
-    table.execute(config, df)
+
+    table = PollbookDeletionsTable(conn)
+    table.execute(df)
 
 if __name__ == "__main__":
-    config = load_config()
-    main(config)
+    from eavs import get_eavs
+    from db_config import connect_db
+
+    conn = connect_db()
+    df = get_eavs()
+    try:
+        main(conn, df)
+    except Exception as e:
+        print("❌ Failed to create pollbook_deletions table:", e)
+    finally:
+        conn.close()

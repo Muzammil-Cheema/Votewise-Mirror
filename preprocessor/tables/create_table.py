@@ -2,7 +2,8 @@ import psycopg2
 from abc import ABC, abstractmethod
 
 class BaseTableCreator(ABC):
-    def __init__(self, table_name: str):
+    def __init__(self, conn, table_name: str):
+        self.conn = conn
         self.table_name = table_name
 
     @abstractmethod
@@ -14,22 +15,15 @@ class BaseTableCreator(ABC):
         pass
 
     @abstractmethod
-    def get_insert_sql(self, cursor, df) -> None:
+    def insert(self, cursor, df) -> None:
         pass
 
-    def execute(self, config, *args, **kwargs):
+    def execute(self, *args, **kwargs):
         try:
-            # Connect to the VoteWise database
-            conn = psycopg2.connect(
-                dbname=config["dbname"],
-                user=config["user"],
-                password=config["password"],
-                host=config["host"],
-                port=config["port"]
-            )
-            conn.autocommit = True
+            if self.conn is None:
+                raise ValueError("Database connection must be provided")
 
-            with conn.cursor() as cur:
+            with self.conn.cursor() as cur:
                 print(f"✏️ Writing data into {self.table_name}...")
                 # Drop
                 cur.execute(self.get_drop_sql())
@@ -38,9 +32,8 @@ class BaseTableCreator(ABC):
                 cur.execute(self.get_create_sql())
 
                 # Insert
-                self.get_insert_sql(cur, *args, **kwargs)
+                self.insert(cur, *args, **kwargs)
 
-            conn.close()
             print(f"✅ Successfully wrote to {self.table_name}!")
 
         except Exception as e:

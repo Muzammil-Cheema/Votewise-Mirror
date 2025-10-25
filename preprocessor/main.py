@@ -1,23 +1,11 @@
-import psycopg2
 import argparse
-import pandas as pd
 from psycopg2 import sql
-from db_config import load_config
-from download_eavs import download_file
+from db_config import load_config, connect_db
+from eavs import get_eavs
 
-def connect_db(config):
-    conn = psycopg2.connect(
-        dbname=config["root_dbname"],
-        user=config["user"],
-        password=config["password"],
-        host=config["host"],
-        port=config["port"]
-    )
-    conn.autocommit = True
-    return conn
-
-def recreate_db(conn, config):
-    db_name = config["dbname"]
+def recreate_db():
+    conn = connect_db(root=True)
+    db_name = load_config()["dbname"]
     with conn.cursor() as cur:
         cur.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(db_name)))
         print(f"ℹ️ Dropped database {db_name} if it existed.")
@@ -30,38 +18,24 @@ def main():
     parser.add_argument("--recreate-db", action="store_true", help="Drop and recreate the database")
     args = parser.parse_args()
 
-    config = load_config()
+    df = get_eavs()
     try:
-        download_file(
-            url="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx",
-            filename="2024_EAVS_Codebook.xlsx"
-        )
-        download_file(
-            url="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_xlsx.xlsx",
-            filename="2024_EAVS.xlsx"
-        )
-
-        print("📥 Loading EAVS data...")
-        df = pd.read_excel("./data/2024_EAVS.xlsx")
-        df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
-
         if args.recreate_db:
-            conn = connect_db(config)
-            conn.autocommit = True
-            recreate_db(conn, config)
-            conn.close()
+            recreate_db()
 
         print("")
 
+        conn = connect_db()
         # Import and run table creation scripts
         from tables import create_pollbook_deletions_table
-        create_pollbook_deletions_table.main(config, df)
+        create_pollbook_deletions_table.main(conn, df)
         from tables import create_mail_ballots_rejected_table
-        create_mail_ballots_rejected_table.main(config, df)
+        create_mail_ballots_rejected_table.main(conn, df)
         from tables import create_early_voting_state_comparison_table
-        create_early_voting_state_comparison_table.main(config, df)
+        create_early_voting_state_comparison_table.main(conn, df)
         from tables import create_active_voters_table
-        create_active_voters_table.main(config, df)
+        create_active_voters_table.main(conn, df)
+        conn.close()
 
         # Run jOOQ code generation via gradle
         import subprocess, platform
