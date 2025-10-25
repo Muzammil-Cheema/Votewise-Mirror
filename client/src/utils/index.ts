@@ -51,9 +51,9 @@ export const fadeColor = (
 	const scale = Array.isArray(scaleName)
 		? chroma.scale(scaleName)
 		: typeof scaleName === "string" && scaleName.startsWith("#")
-		? chroma.scale(["#ffffff", scaleName]) // fade from white to given color if argument is a single color
-		: chroma.scale(scaleName);	
-	
+			? chroma.scale(["#ffffff", scaleName]) // fade from white to given color if argument is a single color
+			: chroma.scale(scaleName);
+
 	return scale(normalizedValue).hex();
 };
 

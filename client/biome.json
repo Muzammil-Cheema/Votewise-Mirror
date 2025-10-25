@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/2.2.5/schema.json",
+	"$schema": "https://biomejs.dev/schemas/2.3.0/schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -7,7 +7,7 @@
 	},
 	"files": {
 		"ignoreUnknown": false,
-		"includes": ["**", "!public/geojson"]
+		"includes": ["**", "!public"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -17,9 +17,6 @@
 		"enabled": true,
 		"rules": {
 			"recommended": true,
-			"suspicious": {
-				"noUnknownAtRules": "off"
-			},
 			"a11y": {
 				"useValidAnchor": "off",
 				"noStaticElementInteractions": "off"
@@ -32,13 +29,23 @@
 		}
 	},
 	"html": {
+		"experimentalFullSupportEnabled": true,
 		"formatter": {
+			"enabled": true
+		},
+		"linter": {
 			"enabled": true
 		}
 	},
 	"css": {
 		"formatter": {
 			"enabled": true
+		},
+		"linter": {
+			"enabled": true
+		},
+		"parser": {
+			"tailwindDirectives": true
 		}
 	},
 	"assist": {
