@@ -1,6 +1,6 @@
 import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import { type BrewerPaletteName, fadeColor } from "../../../utils";
+import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
 import InteractiveMap from "../../InteractiveMap";
 
@@ -40,16 +40,13 @@ const MailBallotRejectedChoropleth = ({
 		return acc;
 	}, {});
 
-	const shades = Array.from({ length: 6 }, (_, i) => i * 0.01);
-
-	const getValueColor = (value: number) => {
-		const normalizedValue = value / (shades.at(-1) ?? 1);
-		if (Number.isNaN(normalizedValue)) return fadeColor(color, 0);
-		return fadeColor(
-			color,
-			Math.round(normalizedValue * shades.length) / shades.length,
-		);
-	};
+	const choroplethScale = getChoroplethScale({
+		palette: color,
+		buckets: 5,
+		max: 0.05,
+		showAboveMax: true,
+		label: (num) => `${Math.round(num * 100)}%`,
+	});
 
 	return (
 		<Card
@@ -64,22 +61,18 @@ const MailBallotRejectedChoropleth = ({
 							selectedCounty={null}
 							selectedState={selectedState}
 							countyChoroplethData={countyChoroplethData}
-							countyChoroplethColorScale={getValueColor}
+							countyChoroplethColorScale={choroplethScale.apply}
 						>
 							<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
-								{shades.map((shade, index) => (
-									<div key={shade} className="flex gap-2 items-center">
+								{choroplethScale.buckets.map((bucket, index) => (
+									<div key={bucket.color} className="flex gap-2 items-center">
 										<div
 											className="w-4 h-4 border-2"
-											style={{ backgroundColor: getValueColor(shade) }}
+											style={{
+												backgroundColor: choroplethScale.buckets[index].color,
+											}}
 										></div>
-										<div>
-											{index === shades.length - 1
-												? `>${Math.round(shade * 100)}%`
-												: `${Math.round(shade * 100)}% - ${Math.round(
-														shades[index + 1] * 100,
-													)}%`}
-										</div>
+										<div>{choroplethScale.buckets[index].label}</div>
 									</div>
 								))}
 							</div>

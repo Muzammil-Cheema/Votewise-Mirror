@@ -1,4 +1,4 @@
-import { type BrewerPaletteName, fadeColor } from "../../utils";
+import { type BrewerPaletteName, getChoroplethScale } from "../../utils";
 import Card from "../Card";
 import InteractiveMap from "../InteractiveMap";
 
@@ -19,8 +19,13 @@ const VoterRegistrationChoropleth = ({
 	setSelectedCounty,
 	color = "YlGnBu",
 }: VoterRegistrationChoroplethProps) => {
-	const buckets = 5;
-	const shades = Array.from({ length: buckets }, (_, i) => i / (buckets - 1));
+	const choroplethScale = getChoroplethScale({
+		palette: color,
+		buckets: 5,
+		max: 0.2,
+		showAboveMax: true,
+		label: (num) => `${Math.round(num * 100)}%`,
+	});
 
 	return (
 		<Card
@@ -34,13 +39,13 @@ const VoterRegistrationChoropleth = ({
 					setSelectedCounty={setSelectedCounty}
 				>
 					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
-						{shades.map((shade) => (
-							<div key={shade} className="flex gap-2 items-center">
+						{choroplethScale.buckets.map((bucket) => (
+							<div key={bucket.color} className="flex gap-2 items-center">
 								<div
 									className="w-4 h-4 border-2"
-									style={{ backgroundColor: fadeColor(color, shade) }}
+									style={{ backgroundColor: bucket.color }}
 								></div>
-								<div>{Math.round(shade * 100)}%</div>
+								<div>{bucket.label}</div>
 							</div>
 						))}
 					</div>

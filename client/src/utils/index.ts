@@ -42,46 +42,42 @@ export type BrewerPaletteName =
 	| "Pastel2"
 	| "Pastel1";
 
-export const fadeColor = (
-	scaleName: BrewerPaletteName | ChromaInput[],
-	value: number,
-	min = 0,
-	max = 1,
-) => {
-	const adjustedValue = max ? value / max : value;
-	const normalizedValue = Math.max(0, Math.min(1, adjustedValue));
-
-	const scale = Array.isArray(scaleName)
-		? chroma.scale(scaleName)
-		: typeof scaleName === "string" && scaleName.startsWith("#")
-			? chroma.scale(["#ffffff", scaleName]) // fade from white to given color if argument is a single color
-			: chroma.scale(scaleName);
-
-	scale.domain([min, max]);
-
-	return scale(normalizedValue).hex();
-};
-
 interface Bucket {
 	color: string;
 	label: string;
 	min: number;
 	max: number;
 }
+interface ChoroplethScale {
+	apply: (value: number) => string;
+	buckets: Bucket[];
+}
+interface ChoroplethScaleOptions {
+	palette: BrewerPaletteName | ChromaInput[];
+	buckets?: number;
+	min?: number;
+	max?: number;
+	showAboveMax?: boolean;
+	minAdditive?: number;
+	label?: (value: number) => string;
+}
 export const getChoroplethScale = (
-	paletteName: BrewerPaletteName | ChromaInput[],
-	buckets = 5,
-	min = 0,
-	max = 1,
-	showAboveMax = false,
-	minAdditive = 0,
-): { apply: (value: number) => string; buckets: Bucket[] } => {
-	const scale = Array.isArray(paletteName)
-		? chroma.scale(paletteName)
-		: typeof paletteName === "string" && paletteName.startsWith("#")
-			? chroma.scale(["#ffffff", paletteName]) // fade from white to given color if argument is a single color
-			: chroma.scale(paletteName);
-
+	options: ChoroplethScaleOptions,
+): ChoroplethScale => {
+	const {
+		palette,
+		buckets = 5,
+		min = 0,
+		max = 1,
+		showAboveMax = false,
+		minAdditive = 0,
+		label = (value: number) => `${Math.round(value)}`,
+	} = options;
+	const scale = Array.isArray(palette)
+		? chroma.scale(palette)
+		: typeof palette === "string" && palette.startsWith("#")
+			? chroma.scale(["#ffffff", palette]) // fade from white to given color if argument is a single color
+			: chroma.scale(palette);
 	scale.domain([min, max]);
 
 	const bucketArray: Bucket[] = Array.from({ length: buckets }, (_, i) => {
@@ -93,7 +89,7 @@ export const getChoroplethScale = (
 			color,
 			min: bucketMin,
 			max: bucketMax,
-			label: `${Math.round(bucketMin + (i === 0 ? 0 : minAdditive))} - ${Math.round(bucketMax)}`,
+			label: `${label(bucketMin + minAdditive)} - ${label(bucketMax)}`,
 		};
 	});
 
@@ -102,7 +98,7 @@ export const getChoroplethScale = (
 			color: scale(max + (max - min) / buckets).hex(),
 			min: max,
 			max: Infinity,
-			label: `> ${Math.round(max)}`,
+			label: `> ${label(max)}`,
 		});
 
 	return {

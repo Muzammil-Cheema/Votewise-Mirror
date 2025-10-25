@@ -37,7 +37,14 @@ const ProvisionalBallotChoropleth = ({
 		return acc;
 	}, {});
 
-	const choroplethScale = getChoroplethScale(color, buckets, 0, 50, true, 1);
+	const choroplethScale = getChoroplethScale({
+		palette: color,
+		buckets: buckets,
+		min: 0,
+		max: 50,
+		showAboveMax: true,
+		minAdditive: 1,
+	});
 
 	return (
 		<Card
@@ -52,9 +59,7 @@ const ProvisionalBallotChoropleth = ({
 							selectedCounty={null}
 							selectedState={selectedState}
 							countyChoroplethData={countyChoroplethData}
-							countyChoroplethColorScale={(value) =>
-								choroplethScale.apply(value)
-							}
+							countyChoroplethColorScale={choroplethScale.apply}
 						>
 							<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
 								{choroplethScale.buckets.map((bucket) => (

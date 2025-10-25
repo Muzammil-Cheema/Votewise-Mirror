@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import Card from "../../Card";
 import { useGetProvisionalBallots } from "../../../api/state-controller/state-controller";
+import Card from "../../Card";
 
 interface ProvisionalBallotChartField {
 	label: string;
