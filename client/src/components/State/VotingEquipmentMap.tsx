@@ -50,19 +50,20 @@ const VotingEquipmentMap = ({
 							? equipmentTypeColors[equipmentTypes[value]]
 							: "#cccccc"
 					}
-				>
-					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
-						{equipmentTypes.map((type) => (
-							<div key={type} className="flex gap-2 items-center">
-								<div
-									className="w-4 h-4 border-2"
-									style={{ backgroundColor: equipmentTypeColors[type] }}
-								></div>
-								<div>{type}</div>
-							</div>
-						))}
-					</div>
-				</InteractiveMap>
+					legend={
+						<div className="flex flex-col gap-2">
+							{equipmentTypes.map((type) => (
+								<div key={type} className="flex gap-2 items-center">
+									<div
+										className="w-4 h-4 border-2"
+										style={{ backgroundColor: equipmentTypeColors[type] }}
+									></div>
+									<div>{type}</div>
+								</div>
+							))}
+						</div>
+					}
+				/>
 			}
 		/>
 	);

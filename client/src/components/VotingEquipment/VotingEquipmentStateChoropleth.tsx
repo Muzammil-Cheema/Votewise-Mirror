@@ -22,6 +22,7 @@ const VotingEquipmentStateChoropleth = ({
 		buckets: 6,
 		max: 1,
 		label: (num) => `${Math.round(num)}`,
+		legendLabel: (num) => `${num} years old`,
 	});
 
 	return (
@@ -34,19 +35,8 @@ const VotingEquipmentStateChoropleth = ({
 					selectedCounty={null}
 					stateChoroplethColorScale={choroplethScale.apply}
 					stateChoroplethData={fakeData}
-				>
-					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
-						{choroplethScale.buckets.slice(0, -1).map((bucket) => (
-							<div key={bucket.color} className="flex gap-2 items-center">
-								<div
-									className="w-4 h-4 border-2"
-									style={{ backgroundColor: bucket.color }}
-								></div>
-								<div>{bucket.label} years old</div>
-							</div>
-						))}
-					</div>
-				</InteractiveMap>
+					legend={choroplethScale.legend}
+				/>
 			}
 		/>
 	);

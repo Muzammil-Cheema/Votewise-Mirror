@@ -5,6 +5,7 @@ import type {
 	Geometry,
 } from "geojson";
 import type L from "leaflet";
+import type { JSX } from "react";
 import { GeoJSON, MapContainer, TileLayer, useMap } from "react-leaflet";
 import { useGeoJSON } from "../contexts/GeoJSONContext";
 import { useTheme } from "../contexts/ThemeContext";
@@ -207,6 +208,7 @@ interface InteractiveMapProps {
 	countyChoroplethColorScale?: (value: number) => string;
 	onStateClick?: (stateName: string) => void;
 	onCountyClick?: (countyName: string) => void;
+	legend?: JSX.Element;
 }
 
 const InteractiveMap = ({
@@ -223,6 +225,7 @@ const InteractiveMap = ({
 	countyChoroplethColorScale,
 	onStateClick,
 	onCountyClick,
+	legend,
 }: InteractiveMapProps) => {
 	const { theme } = useTheme();
 	const { stateData, countyData } = useGeoJSON();
@@ -281,6 +284,11 @@ const InteractiveMap = ({
 				/>
 			</MapContainer>
 			{children}
+			{legend && (
+				<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445">
+					{legend}
+				</div>
+			)}
 		</div>
 	);
 };

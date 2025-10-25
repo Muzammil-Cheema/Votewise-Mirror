@@ -9,7 +9,7 @@ const Card = ({ className = "", feature, title, description }: CardProps) => (
 	<div className={`card bg-base-200 shadow-sm ${className}`}>
 		{feature && (
 			<figure
-				className="flex-grow-1"
+				className="grow"
 				style={{
 					borderRadius:
 						description || title

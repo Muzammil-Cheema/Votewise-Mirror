@@ -1,9 +1,8 @@
 import chroma, { type Color } from "chroma-js";
+import type { JSX } from "react";
 
-// define acceptable scale inputs
 export type ChromaInput = string | number | Color;
 
-// optional: define your supported Brewer palette names
 export type BrewerPaletteName =
 	| "OrRd"
 	| "PuBu"
@@ -51,6 +50,7 @@ interface Bucket {
 interface ChoroplethScale {
 	apply: (value: number) => string;
 	buckets: Bucket[];
+	legend: JSX.Element;
 }
 interface ChoroplethScaleOptions {
 	palette: BrewerPaletteName | ChromaInput[];
@@ -60,6 +60,7 @@ interface ChoroplethScaleOptions {
 	showAboveMax?: boolean;
 	minAdditive?: number;
 	label?: (value: number) => string;
+	legendLabel?: (value: string) => string;
 }
 export const getChoroplethScale = (
 	options: ChoroplethScaleOptions,
@@ -72,6 +73,7 @@ export const getChoroplethScale = (
 		showAboveMax = false,
 		minAdditive = 0,
 		label = (value: number) => `${Math.round(value)}`,
+		legendLabel = (value: string) => value,
 	} = options;
 	const scale = Array.isArray(palette)
 		? chroma.scale(palette)
@@ -104,6 +106,19 @@ export const getChoroplethScale = (
 	return {
 		apply: (value: number) => scale(value).hex(),
 		buckets: bucketArray,
+		legend: (
+			<div className="flex flex-col gap-2">
+				{bucketArray.map((bucket) => (
+					<div key={bucket.color} className="flex gap-2 items-center">
+						<div
+							className="w-4 h-4 border-2"
+							style={{ backgroundColor: bucket.color }}
+						></div>
+						<div>{legendLabel(bucket.label)}</div>
+					</div>
+				))}
+			</div>
+		),
 	};
 };
 
