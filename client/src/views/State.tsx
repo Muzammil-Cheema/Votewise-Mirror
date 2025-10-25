@@ -55,10 +55,11 @@ const StateView = () => {
 					<>
 						<ProvisionalBallotChoropleth
 							selectedState={selectedState}
+							stateAbbr={selectedStateAbbr}
 							className="row-span-2"
 						/>
-						<ProvisionalBallotChart />
-						<ProvisionalBallotTable />
+						<ProvisionalBallotChart stateAbbr={selectedStateAbbr} />
+						<ProvisionalBallotTable stateAbbr={selectedStateAbbr} />
 					</>
 				);
 			case "Active Voters":

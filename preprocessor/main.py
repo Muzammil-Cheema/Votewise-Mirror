@@ -35,6 +35,8 @@ def main():
         create_early_voting_state_comparison_table.main(conn, df)
         from tables import create_active_voters_table
         create_active_voters_table.main(conn, df)
+        from tables import create_provisional_ballots_table
+        create_provisional_ballots_table.main(conn, df)
         conn.close()
 
         # Run jOOQ code generation via gradle

@@ -23,9 +23,166 @@ import type {
 	GetAllActiveVotersParams,
 	GetMailBallotsRejectedParams,
 	GetPollbookDeletionsParams,
+	GetProvisionalBallotsParams,
 	MailBallotsRejected,
 	PollbookDeletions,
+	ProvisionalBallots,
 } from "../openAPIDefinition.schemas";
+
+export const getProvisionalBallots = (
+	params: GetProvisionalBallotsParams,
+	signal?: AbortSignal,
+) => {
+	return axiosInstance<ProvisionalBallots[]>({
+		url: `/State/ProvisionalBallots`,
+		method: "GET",
+		params,
+		signal,
+	});
+};
+
+export const getGetProvisionalBallotsQueryKey = (
+	params?: GetProvisionalBallotsParams,
+) => {
+	return [`/State/ProvisionalBallots`, ...(params ? [params] : [])] as const;
+};
+
+export const getGetProvisionalBallotsQueryOptions = <
+	TData = Awaited<ReturnType<typeof getProvisionalBallots>>,
+	TError = unknown,
+>(
+	params: GetProvisionalBallotsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getProvisionalBallots>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
+	const { query: queryOptions } = options ?? {};
+
+	const queryKey =
+		queryOptions?.queryKey ?? getGetProvisionalBallotsQueryKey(params);
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getProvisionalBallots>>
+	> = ({ signal }) => getProvisionalBallots(params, signal);
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof getProvisionalBallots>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetProvisionalBallotsQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getProvisionalBallots>>
+>;
+export type GetProvisionalBallotsQueryError = unknown;
+
+export function useGetProvisionalBallots<
+	TData = Awaited<ReturnType<typeof getProvisionalBallots>>,
+	TError = unknown,
+>(
+	params: GetProvisionalBallotsParams,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getProvisionalBallots>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getProvisionalBallots>>,
+					TError,
+					Awaited<ReturnType<typeof getProvisionalBallots>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetProvisionalBallots<
+	TData = Awaited<ReturnType<typeof getProvisionalBallots>>,
+	TError = unknown,
+>(
+	params: GetProvisionalBallotsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getProvisionalBallots>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getProvisionalBallots>>,
+					TError,
+					Awaited<ReturnType<typeof getProvisionalBallots>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetProvisionalBallots<
+	TData = Awaited<ReturnType<typeof getProvisionalBallots>>,
+	TError = unknown,
+>(
+	params: GetProvisionalBallotsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getProvisionalBallots>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+
+export function useGetProvisionalBallots<
+	TData = Awaited<ReturnType<typeof getProvisionalBallots>>,
+	TError = unknown,
+>(
+	params: GetProvisionalBallotsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getProvisionalBallots>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+} {
+	const queryOptions = getGetProvisionalBallotsQueryOptions(params, options);
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+	query.queryKey = queryOptions.queryKey;
+
+	return query;
+}
 
 export const getPollbookDeletions = (
 	params: GetPollbookDeletionsParams,

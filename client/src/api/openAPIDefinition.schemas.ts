@@ -4,6 +4,35 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+export interface EarlyVotingStateComparison {
+	stateFull?: string;
+	stateAbbr?: string;
+	earlyVotingTotal?: number;
+	inPersonEarlyVoters?: number;
+	mailInVoters?: number;
+}
+
+export interface ProvisionalBallots {
+	fipsCode?: string;
+	jurisdictionName?: string;
+	stateFull?: string;
+	stateAbbr?: string;
+	totalCast?: number;
+	fullyCounted?: number;
+	partiallyCounted?: number;
+	rejected?: number;
+	other?: number;
+	voterNotOnList?: number;
+	voterLackedId?: number;
+	electionOfficialChallengedEligibility?: number;
+	anotherPersonChallengedEligibility?: number;
+	voterNotResident?: number;
+	voterRegistrationNotUpdated?: number;
+	voterDidNotSurrenderMailBallot?: number;
+	judgeExtendedVotingHours?: number;
+	voterUsedSdr?: number;
+}
+
 export interface PollbookDeletions {
 	fipsCode?: string;
 	jurisdictionName?: string;
@@ -54,6 +83,18 @@ export interface ActiveVoters {
 	totalInactiveVoters?: number;
 	other?: number;
 }
+
+export type GetComparisonsByStatesParams = {
+	stateAbbrs: string[];
+};
+
+export type GetStateComparisonParams = {
+	stateAbbr: string;
+};
+
+export type GetProvisionalBallotsParams = {
+	stateAbbr: string;
+};
 
 export type GetPollbookDeletionsParams = {
 	stateAbbr: string;

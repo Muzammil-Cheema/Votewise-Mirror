@@ -4,7 +4,7 @@ import { type BrewerPaletteName, fadeColor } from "../../../utils";
 import Card from "../../Card";
 import InteractiveMap from "../../InteractiveMap";
 
-interface ProvisionalBallotChoroplethProps {
+interface ActiveVoterChoroplethProps {
 	className?: string;
 	selectedState: string;
 	stateAbbr: string;
@@ -12,12 +12,12 @@ interface ProvisionalBallotChoroplethProps {
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ProvisionalBallotChoropleth = ({
+const ActiveVoterChoropleth = ({
 	className = "",
 	selectedState,
 	stateAbbr,
 	color = "YlGnBu",
-}: ProvisionalBallotChoroplethProps) => {
+}: ActiveVoterChoroplethProps) => {
 	const { data, error, isLoading } = useGetAllActiveVoters({ stateAbbr });
 
 	const { getCountiesInState } = useGeoJSON();
@@ -90,4 +90,4 @@ const ProvisionalBallotChoropleth = ({
 	);
 };
 
-export default ProvisionalBallotChoropleth;
+export default ActiveVoterChoropleth;

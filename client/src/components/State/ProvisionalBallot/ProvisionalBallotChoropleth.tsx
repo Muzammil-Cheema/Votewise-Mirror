@@ -1,11 +1,13 @@
+import { useGetProvisionalBallots } from "../../../api/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import { type BrewerPaletteName, fadeColor } from "../../../utils";
+import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
 import InteractiveMap from "../../InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;
 	selectedState: string;
+	stateAbbr: string;
 	buckets?: number;
 	color?: BrewerPaletteName;
 }
@@ -14,43 +16,60 @@ interface ProvisionalBallotChoroplethProps {
 const ProvisionalBallotChoropleth = ({
 	className = "",
 	selectedState,
+	stateAbbr,
 	buckets = 6,
 	color = "YlGnBu",
 }: ProvisionalBallotChoroplethProps) => {
+	const { data, error, isLoading } = useGetProvisionalBallots({
+		stateAbbr: stateAbbr,
+	});
+
 	const { getCountiesInState } = useGeoJSON();
+
 	const countyChoroplethData = getCountiesInState(
 		selectedState,
 	)?.features.reduce<Record<string, number>>((acc, county) => {
-		acc[county.properties?.GEO_ID ?? ""] = Math.random();
+		const match = data?.find(
+			(item) =>
+				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
+		);
+		acc[county.properties?.GEO_ID ?? ""] = match?.totalCast ?? 0;
 		return acc;
 	}, {});
 
-	const shades = Array.from({ length: buckets }, (_, i) => i / (buckets - 1));
+	const choroplethScale = getChoroplethScale(color, buckets, 0, 50, true, 1);
 
 	return (
 		<Card
 			className={className}
 			feature={
-				<InteractiveMap
-					selectedCounty={null}
-					selectedState={selectedState}
-					countyChoroplethData={countyChoroplethData}
-					countyChoroplethColorScale={(value) =>
-						fadeColor(color, Math.round(value * buckets) / buckets)
-					}
-				>
-					<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
-						{shades.map((shade) => (
-							<div key={shade} className="flex gap-2 items-center">
-								<div
-									className="w-4 h-4 border-2"
-									style={{ backgroundColor: fadeColor(color, shade) }}
-								></div>
-								<div>{Math.round(shade * 100)}%</div>
+				<>
+					{isLoading && <div className="m-auto">Loading...</div>}
+					{!!error && <div className="m-auto">Error loading data.</div>}
+					{data && data.length === 0 && <div>No data available.</div>}
+					{data && data.length > 0 && (
+						<InteractiveMap
+							selectedCounty={null}
+							selectedState={selectedState}
+							countyChoroplethData={countyChoroplethData}
+							countyChoroplethColorScale={(value) =>
+								choroplethScale.apply(value)
+							}
+						>
+							<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
+								{choroplethScale.buckets.map((bucket) => (
+									<div key={bucket.color} className="flex gap-2 items-center">
+										<div
+											className="w-4 h-4 border-2"
+											style={{ backgroundColor: bucket.color }}
+										></div>
+										<div>{bucket.label}</div>
+									</div>
+								))}
 							</div>
-						))}
-					</div>
-				</InteractiveMap>
+						</InteractiveMap>
+					)}
+				</>
 			}
 		/>
 	);
