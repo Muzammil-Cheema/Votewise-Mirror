@@ -73,7 +73,7 @@ const PollbookDeletionChoropleth = ({
 							countyChoroplethData={countyChoroplethData}
 							countyChoroplethColorScale={getValueColor}
 						>
-							<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-[445] flex flex-col gap-2">
+							<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445 flex flex-col gap-2">
 								{shades.map((shade, index) => (
 									<div key={shade} className="flex gap-2 items-center">
 										<div
