@@ -42,12 +42,14 @@ def main():
         )
         download_file(
             url="https://github.com/tonmcg/US_County_Level_Election_Results_08-24/raw/master/2024_US_County_Level_Presidential_Results.csv",
-            filename="2024_Presidential_Election_Results.csv"
+            filename="Election_2024.csv"
         )
 
         print("📥 Loading csv data into dataframes...")
         eavs_df = pd.read_excel("./data/2024_EAVS.xlsx")
         eavs_df = eavs_df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
+        election_2024_df = pd.read_csv("./data/Election_2024.csv")
+
 
         if args.recreate_db:
             conn = connect_db(config)
@@ -64,6 +66,8 @@ def main():
         create_mail_ballots_rejected_table.main(config, eavs_df)
         from tables import create_early_voting_state_comparison_table
         create_early_voting_state_comparison_table.main(config, eavs_df)
+        from tables import create_drop_box_state_comparison_table
+        create_drop_box_state_comparison_table.main(config, eavs_df, election_2024_df)
         from tables import create_active_voters_table
         create_active_voters_table.main(config, eavs_df)
 
