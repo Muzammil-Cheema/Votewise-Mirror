@@ -7,7 +7,7 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
     columns = {
         'State_Full': 'TEXT',
         'State_Abbr': 'VARCHAR(2) PRIMARY KEY',
-        'Early_Voting_Rate': 'DECIMAL(5,4)',
+        'Early_Voting_Rate': 'DECIMAL(6,4)',
         'Early_Voting_Total': 'INTEGER',
         'In_Person_Early_Voters': 'INTEGER',
         'Mail_In_Voters': 'INTEGER'
@@ -59,6 +59,8 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
 
     # Safe calculation of rate
     grouped['Early_Voting_Rate'] = grouped['Early_Voting_Total'] / grouped['F1a'].replace(0, pd.NA)
+    # Clip between 0 and 1 to prevent out-of-bounds floating errors
+    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Rate'].clip(lower=0, upper=1)
     grouped['Early_Voting_Rate'] = grouped['Early_Voting_Rate'].fillna(0).round(4)
 
     grouped['In_Person_Early_Voters'] = grouped['F1f']
