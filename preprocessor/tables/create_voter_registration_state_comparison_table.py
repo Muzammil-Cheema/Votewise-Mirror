@@ -8,9 +8,9 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
         'State_Full': 'TEXT',
         'State_Abbr': 'VARCHAR(2) PRIMARY KEY',
         'Total_Registered_Voters': 'INTEGER',
-        'Registration_Rate': 'DECIMAL(5, 4)',
+        'Registration_Rate': 'DECIMAL(6, 4)',
         'Voter_Turnout': 'INTEGER',
-        'Voter_Turnout_Rate': 'DECIMAL(5, 4)',
+        'Voter_Turnout_Rate': 'DECIMAL(6, 4)',
     }
 
     def __init__(self):
@@ -35,7 +35,7 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
         buffer.seek(0)
         cursor.copy_expert(f"COPY {self.table_name} FROM STDIN WITH CSV", buffer)
 
-def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
+def aggregate_by_state(eavs_df: pd.DataFrame, vep_df: pd.DataFrame) -> pd.DataFrame:
     """
     Group by State and sum voter registration metrics.
     EAVS df
@@ -46,29 +46,30 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
     VEP: voter eligible population
     """
     # Ensure numeric columns
-    for col in ['F1a', 'F1d', 'F1f']:
-        df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
+    for col in ['F1a', 'A1a']:
+        eavs_df[col] = pd.to_numeric(eavs_df[col], errors='coerce').fillna(0)
 
     # Group and sum by state
-    grouped = df.groupby(
+    eavs_grouped = eavs_df.groupby(
         ['State_Full', 'State_Abbr'], as_index=False
-    )[['F1a', 'F1d', 'F1f']].sum()
+    )[['F1a', 'A1a']].sum()
 
     # Convert sums to integers
-    grouped[['F1a', 'F1d', 'F1f']] = grouped[['F1a', 'F1d', 'F1f']].astype(int)
+    eavs_grouped[['F1a', 'A1a']] = eavs_grouped[['F1a', 'A1a']].astype(int)
 
     # Compute totals
-    grouped['Early_Voting_Total'] = grouped['F1d'] + grouped['F1f']
+    eavs_grouped['Voter_Turnout_Rate'] = eavs_grouped['F1a'] + eavs_grouped['A1a']
+    eavs_grouped['Voter_Turnout'] = eavs_grouped['F1a']
 
     # Safe calculation of rate
-    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Total'] / grouped['F1a'].replace(0, pd.NA)
-    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Rate'].fillna(0).round(4)
+    eavs_grouped['Early_Voting_Rate'] = eavs_grouped['Early_Voting_Total'] / eavs_grouped['F1a'].replace(0, pd.NA)
+    eavs_grouped['Early_Voting_Rate'] = eavs_grouped['Early_Voting_Rate'].fillna(0).round(4)
 
-    grouped['In_Person_Early_Voters'] = grouped['F1f']
-    grouped['Mail_In_Voters'] = grouped['F1d']
+    eavs_grouped['In_Person_Early_Voters'] = eavs_grouped['F1f']
+    eavs_grouped['Mail_In_Voters'] = eavs_grouped['F1d']
 
     # Keep only the relevant columns
-    result = grouped[[
+    result = eavs_grouped[[
         'State_Full',
         'State_Abbr',
         'Early_Voting_Rate',
@@ -79,13 +80,13 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
 
     return result
 
-def main(config, df):
-    if df is None or df.empty:
+def main(config, eavs_df, vep_df):
+    if eavs_df is None or eavs_df.empty:
         print("❌ Failed to write data: DataFrame is empty or None.")
         return
 
     print("🔢 Aggregating EAVS data by state...")
-    aggregated_df = aggregate_by_state(df)
+    aggregated_df = aggregate_by_state(eavs_df, vep_df)
     print(f"✅ Aggregated {len(aggregated_df)} state-level rows.")
 
     table = EarlyVotingStateComparisonTable()
