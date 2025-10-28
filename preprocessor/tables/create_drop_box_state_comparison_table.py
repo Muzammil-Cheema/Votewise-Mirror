@@ -37,59 +37,56 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
 
 
 
-def merger(eavs_df: pd.DataFrame, pe_df: pd.DataFrame) -> pd.DataFrame:
+def merger(eavs_df: pd.DataFrame, election_2024_df: pd.DataFrame) -> pd.DataFrame:
     """
     Merge EAVS Maryland data with Presidential Election GOP percentages.
-    Matches using county FIPS, ensuring pe_df FIPS is padded properly.
-
-    EAVS
-    C6a: Total Votes Submitted to Drop Boxes
-    F1a: Total Votes Counted
-
-    Presidential_Election
-    per_gop: Percentage of Republican Votes
     """
 
-    # Ensure numeric columns
-    for col in ['C6a', 'F1a']:
-        eavs_df[col] = pd.to_numeric(eavs_df[col], errors='coerce').fillna(0)
-    pe_df['per_gop'] = pd.to_numeric(pe_df['per_gop'], errors='coerce').fillna(0)
+    # Ensure numeric fields
+    eavs_df['C6a'] = pd.to_numeric(eavs_df['C6a'], errors='coerce').fillna(0)
+    eavs_df['F1a'] = pd.to_numeric(eavs_df['F1a'], errors='coerce').fillna(0)
+    election_2024_df['per_gop'] = pd.to_numeric(election_2024_df['per_gop'], errors='coerce').fillna(0)
 
     # Filter to Maryland only
-    eavs_md = eavs_df[eavs_df["State_Abbr"] == "MD"].copy()
+    eavs_md = eavs_df[eavs_df['State_Abbr'] == 'MD'].copy()
 
-    # Normalize FIPS formats:
-    # eavs: integer or string like "2190400000" -> take first 5 digits
-    eavs_md["County_FIPS"] = (
-        eavs_md["FIPS_Code"]
+    # Normalize FIPS formats
+    eavs_md['FIPS_Code'] = (
+        eavs_md['FIPSCode']
         .astype(str)
-        .str.zfill(10)  # Ensure consistent length
-        .str[:5]  # Extract first 5 digits (actual county code)
+        .str.zfill(10)
     )
 
-    # pe_df: integer/string like "21904" → ensure 5 digits
-    pe_df["County_FIPS"] = (
-        pe_df["county_fips"]
+    election_2024_df['FIPS_Code'] = (
+        election_2024_df['county_fips']
         .astype(str)
-        .str.zfill(5)
+        .str.zfill(10)
     )
 
-    # Merge only with needed column
-    merged_df = eavs_md.merge(
-        pe_df[["County_FIPS", "per_gop"]],
-        how="left",
-        on="County_FIPS"
+    # Merge
+    merged_df = eavs_md.merge(election_2024_df[['FIPS_Code', 'per_gop']], on='FIPS_Code', how='left')
+
+    # GOP %
+    merged_df['Republican_Voting_Rate'] = (
+        merged_df['per_gop']
+        .astype(float)
+        .clip(0, 1)
+        .fillna(0)
+        .round(4)
     )
-    merged_df['per_gop'] = merged_df['per_gop'].astype(float).fillna(0).clip(lower=0, upper=1).round(4)
 
-    # Rename column for consistency
-    merged_df.rename(columns={"per_gop": "Republican_Voting_Rate"}, inplace=True)
+    # Drop Box Rate
+    merged_df['Drop_Box_Voting_Rate'] = (
+        merged_df['C6a'] / merged_df['F1a'].replace(0, pd.NA)
+    )
+    merged_df['Drop_Box_Voting_Rate'] = (
+        merged_df['Drop_Box_Voting_Rate']
+        .fillna(0)
+        .clip(0, 1)
+        .round(4)
+    )
 
-    # Safe drop box usage rate calculation
-    merged_df['Drop_Box_Voting_Rate'] = merged_df['C6a'] / merged_df['F1a'].replace(0, pd.NA)
-    merged_df['Drop_Box_Voting_Rate'] = merged_df['Drop_Box_Voting_Rate'].astype(float).clip(lower=0, upper=1).fillna(0),round(4)
-
-    # Keep relevant output fields
+    # Final fields for DB
     result = merged_df[[
         "FIPS_Code",
         "Jurisdiction_Name",
@@ -102,20 +99,18 @@ def merger(eavs_df: pd.DataFrame, pe_df: pd.DataFrame) -> pd.DataFrame:
     return result
 
 
-def main(config, df):
-    if df is None or df.empty:
-        print("❌ Failed to write data: DataFrame is empty or None.")
+def main(config, eavs_df, election_2024_df):
+    if eavs_df is None or eavs_df.empty or election_2024_df is None or election_2024_df.empty:
+        print("❌ Failed to write data: DataFrame(s) is(are) empty or None.")
         return
 
-    # print("🔢 Aggregating EAVS data by state...")
-    # aggregated_df = aggregate_by_state(df)
-    # print(f"✅ Aggregated {len(aggregated_df)} state-level rows.")
-
     table = EarlyVotingStateComparisonTable()
-    table.execute(config, aggregated_df)
+    merged_df = merger(eavs_df, election_2024_df)
+    table.execute(config, merged_df)
 
 if __name__ == "__main__":
     config = load_config()
-    print("📥 Loading EAVS data...")
-    df = pd.read_excel("../data/2024_EAVS.xlsx")
-    main(config, df)
+    print("📥 Loading EAVS data and 2024 election data...")
+    eavs_df = pd.read_excel("../data/2024_EAVS.xlsx")
+    election_2024_df = pd.read_csv("../data/Election_2024.csv")
+    main(config, eavs_df, election_2024_df)
