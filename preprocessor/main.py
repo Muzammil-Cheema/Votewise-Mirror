@@ -40,6 +40,10 @@ def main():
             url="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_xlsx.xlsx",
             filename="2024_EAVS.xlsx"
         )
+        download_file(
+            url="https://github.com/tonmcg/US_County_Level_Election_Results_08-24/raw/master/2024_US_County_Level_Presidential_Results.csv",
+            filename="2024_Presidential_Election_Results.csv"
+        )
 
         print("📥 Loading csv data into dataframes...")
         eavs_df = pd.read_excel("./data/2024_EAVS.xlsx")
