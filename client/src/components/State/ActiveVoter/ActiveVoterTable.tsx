@@ -1,4 +1,4 @@
-import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
+import { useGetActiveVotersByYear } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
 import Table from "../../Table";
 
@@ -12,7 +12,7 @@ const ActiveVoterTable = ({
 	className = "",
 	stateAbbr,
 }: ActiveVoterTableProps) => {
-	const { data, isLoading, error } = useGetAllActiveVoters(stateAbbr);
+	const { data, isLoading, error } = useGetActiveVotersByYear(stateAbbr, 2024);
 
 	return (
 		<Card

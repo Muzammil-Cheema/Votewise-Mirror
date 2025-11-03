@@ -1,5 +1,5 @@
 import {
-	useGetAllActiveVoters,
+	useGetActiveVotersByYear,
 	useGetPollbookDeletions,
 } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
@@ -22,7 +22,7 @@ const PollbookDeletionChoropleth = ({
 	stateAbbr,
 }: PollbookDeletionChoroplethProps) => {
 	const { data, error, isLoading } = useGetPollbookDeletions(stateAbbr);
-	const activeVoters = useGetAllActiveVoters(stateAbbr);
+	const activeVoters = useGetActiveVotersByYear(stateAbbr, 2024);
 
 	const { getCountiesInState } = useGeoJSON();
 

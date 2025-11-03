@@ -1,4 +1,4 @@
-import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
+import { useGetActiveVotersByYear } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
@@ -18,7 +18,7 @@ const ActiveVoterChoropleth = ({
 	stateAbbr,
 	color = "YlGnBu",
 }: ActiveVoterChoroplethProps) => {
-	const { data, error, isLoading } = useGetAllActiveVoters(stateAbbr);
+	const { data, error, isLoading } = useGetActiveVotersByYear(stateAbbr, 2024);
 
 	const { getCountiesInState } = useGeoJSON();
 

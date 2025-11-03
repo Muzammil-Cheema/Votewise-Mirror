@@ -1,8 +1,8 @@
 import type { ChartData } from "chart.js";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import Card from "../../Card";
 import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
+import Card from "../../Card";
 
 interface MailBallotRejectedChartField {
 	label: string;

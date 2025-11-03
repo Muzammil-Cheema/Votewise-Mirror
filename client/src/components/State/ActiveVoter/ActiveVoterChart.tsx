@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
+import { useGetActiveVotersByYear } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
-import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
 
 interface ActiveVoterChartField {
 	label: string;
@@ -19,7 +19,7 @@ const ActiveVoterChart = ({
 	className = "",
 	stateAbbr,
 }: ActiveVoterChartProps) => {
-	const { data, isLoading, error } = useGetAllActiveVoters(stateAbbr);
+	const { data, isLoading, error } = useGetActiveVotersByYear(stateAbbr, 2024);
 
 	const fields: ActiveVoterChartField[] = [
 		{
