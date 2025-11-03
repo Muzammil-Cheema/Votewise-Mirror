@@ -1,5 +1,6 @@
-import { createBrowserRouter } from "react-router-dom";
-import Layout from "./layout";
+import { createBrowserRouter, Outlet } from "react-router-dom";
+import Header from "./components/Header";
+import Intro from "./components/Intro/Intro";
 import HomeView from "./views/Home";
 import StateView from "./views/State";
 import StateComparison from "./views/StateComparison";
@@ -9,7 +10,15 @@ import VotingEquipment from "./views/VotingEquipment";
 export const router = createBrowserRouter([
 	{
 		path: "/",
-		element: <Layout />,
+		element: (
+			<>
+				<Intro />
+				<Header />
+				<div className="outlet-container">
+					<Outlet />
+				</div>
+			</>
+		),
 		children: [
 			{ index: true, element: <HomeView /> },
 			{ path: "state/:name", element: <StateView /> },
