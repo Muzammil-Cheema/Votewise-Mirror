@@ -1,5 +1,6 @@
 from io import StringIO
 from tables.create_table import BaseTableCreator
+from data_injector import DataInjector
 import pandas as pd
 
 class EarlyVotingStateComparisonTable(BaseTableCreator):
@@ -11,8 +12,8 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
         'Mail_In_Voters': 'INTEGER'
     }
 
-    def __init__(self, conn):
-        super().__init__(conn, "early_voting_state_comparison")
+    def __init__(self, di: DataInjector):
+        super().__init__(di, "early_voting_state_comparison")
 
     def get_drop_sql(self) -> str:
         return f"DROP TABLE IF EXISTS {self.table_name}"
@@ -24,13 +25,14 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
             )
         """
     
-    def insert(self, cursor, df) -> None:
-        df_copy = df.copy()
-        # df_copy['total_counted'] = df_copy['C8a']
-        # df_copy['total_rejected'] = df_copy['C9a']
-        df_copy = df_copy[[
-            *self.columns.keys()
-        ]]
+    def insert(self, cursor) -> None:
+        # Get dataframe from DI container
+        df = self.di.get_eavs_df(2024)
+
+        # Aggregate by state
+        aggregated_df = aggregate_by_state(df)
+
+        df_copy = aggregated_df[[*self.columns.keys()]]
         df_copy = df_copy.replace(["Data not available", "Does not apply"], None)
         buffer = StringIO()
         df_copy.to_csv(buffer, index=False, header=False)
@@ -65,27 +67,17 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
     result = grouped[['State_Full', 'State_Abbr', 'Early_Voting_Total', 'In_Person_Early_Voters', 'Mail_In_Voters']]
     return result
 
-def main(conn, df):
-    if df is None or df.empty:
-        print("❌ Failed to write data: DataFrame is empty or None.")
-        return
-
-    print("🔢 Aggregating EAVS data by state...")
-    aggregated_df = aggregate_by_state(df)
-    print(f"✅ Aggregated {len(aggregated_df)} state-level rows.")
-
-    table = EarlyVotingStateComparisonTable(conn)
-    table.execute(aggregated_df)
+def main(di):
+    table = EarlyVotingStateComparisonTable(di)
+    table.execute()
 
 if __name__ == "__main__":
-    from eavs import get_eavs
-    from db_config import connect_db
+    from data_injector import DataInjector
 
-    conn = connect_db()
-    df = get_eavs()
+    di = DataInjector()
     try:
-        main(conn, df)
+        main(di)
     except Exception as e:
         print("❌ Failed to create early_voting_state_comparison table:", e)
     finally:
-        conn.close()
+        di.close()

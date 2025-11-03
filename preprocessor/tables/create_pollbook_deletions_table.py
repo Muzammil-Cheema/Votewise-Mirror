@@ -1,5 +1,6 @@
 from io import StringIO
 from tables.create_table import BaseTableCreator
+from data_injector import DataInjector
 
 class PollbookDeletionsTable(BaseTableCreator):
     columns = {
@@ -53,8 +54,8 @@ class PollbookDeletionsTable(BaseTableCreator):
         }
     }
 
-    def __init__(self, conn):
-        super().__init__(conn, "pollbook_deletions")
+    def __init__(self, di: DataInjector):
+        super().__init__(di, "pollbook_deletions")
 
     def get_drop_sql(self) -> str:
         return f"DROP TABLE IF EXISTS {self.table_name}"
@@ -66,7 +67,10 @@ class PollbookDeletionsTable(BaseTableCreator):
             )
         """
     
-    def insert(self, cursor, df) -> None:
+    def insert(self, cursor) -> None:
+        # Get dataframe from DI container
+        df = self.di.get_eavs_df(2024)
+
         # Copy source df to avoid modifying the original
         df_copy = df.copy()
         # Rename columns based on eavs mapping
@@ -81,23 +85,17 @@ class PollbookDeletionsTable(BaseTableCreator):
         buffer.seek(0)
         cursor.copy_expert(f"COPY {self.table_name} FROM STDIN WITH CSV", buffer)
 
-def main(conn, df):
-    if df is None or df.empty:
-        print("❌ Failed to write data: DataFrame is empty or None.")
-        return
-
-    table = PollbookDeletionsTable(conn)
-    table.execute(df)
+def main(di):
+    table = PollbookDeletionsTable(di)
+    table.execute()
 
 if __name__ == "__main__":
-    from eavs import get_eavs
-    from db_config import connect_db
+    from data_injector import DataInjector
 
-    conn = connect_db()
-    df = get_eavs()
+    di = DataInjector()
     try:
-        main(conn, df)
+        main(di)
     except Exception as e:
         print("❌ Failed to create pollbook_deletions table:", e)
     finally:
-        conn.close()
+        di.close()

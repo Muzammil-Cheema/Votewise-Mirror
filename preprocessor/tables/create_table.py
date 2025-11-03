@@ -1,9 +1,16 @@
-import psycopg2
 from abc import ABC, abstractmethod
+from data_injector import DataInjector
 
 class BaseTableCreator(ABC):
-    def __init__(self, conn, table_name: str):
-        self.conn = conn
+    def __init__(self, di: DataInjector, table_name: str):
+        """
+        Initialize table creator with dependency injector.
+
+        Args:
+            di: DataInjector instance for accessing connections and data
+            table_name: Name of the table to create
+        """
+        self.di = di
         self.table_name = table_name
 
     @abstractmethod
@@ -15,27 +22,38 @@ class BaseTableCreator(ABC):
         pass
 
     @abstractmethod
-    def insert(self, cursor, df) -> None:
+    def insert(self, cursor) -> None:
+        """
+        Insert data into the table.
+
+        Args:
+            cursor: Database cursor
+        """
         pass
 
-    def execute(self, *args, **kwargs):
+    def execute(self):
+        """
+        Execute table creation and data insertion.
+        """
         try:
-            if self.conn is None:
+            conn = self.di.get_conn()
+            if conn is None:
                 raise ValueError("Database connection must be provided")
 
-            with self.conn.cursor() as cur:
+            with conn.cursor() as cur:
                 print(f"✏️ Writing data into {self.table_name}...")
-                # Drop
+                # Drop table only on first execution
                 cur.execute(self.get_drop_sql())
 
-                # Create
+                # Create table
                 cur.execute(self.get_create_sql())
 
-                # Insert
-                self.insert(cur, *args, **kwargs)
+                # Insert data
+                self.insert(cur)
 
-            print(f"✅ Successfully wrote to {self.table_name}!")
+            conn.commit()
+            print(f"✅ Successfully wrote data to {self.table_name}!")
 
         except Exception as e:
-            print(f"❌ Failed to write to {self.table_name}: {e}")
+            print(f"❌ Failed to write data to {self.table_name}: {e}")
             raise

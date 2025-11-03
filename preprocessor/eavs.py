@@ -24,21 +24,41 @@ def download_file(url: str, filename: str, folder: str = "data"):
     print(f"✅ Download complete: {filepath}")
     return filepath
 
-def get_eavs():
+def get_eavs(year: int = 2024):
+    """
+    Download and load EAVS data for a specific election year.
+
+    Args:
+        year: Election year (2016, 2020, or 2024). Defaults to 2024.
+
+    Returns:
+        pandas DataFrame with EAVS data
+    """
+    # URL mappings for different years
+    year_urls = {
+        2024: {
+            "codebook": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx",
+            "data": "https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_xlsx.xlsx"
+        },
+    }
+
+    if year not in year_urls:
+        raise ValueError(f"Year {year} not supported. Available years: {list(year_urls.keys())}")
+
     try:
+        urls = year_urls[year]
         download_file(
-            url="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_Codebook.xlsx",
-            filename="2024_EAVS_Codebook.xlsx"
+            url=urls["codebook"],
+            filename=f"{year}_EAVS_Codebook.xlsx"
         )
         download_file(
-            url="https://www.eac.gov/sites/default/files/2025-06/2024_EAVS_for_Public_Release_V1_xlsx.xlsx",
-            filename="2024_EAVS.xlsx"
+            url=urls["data"],
+            filename=f"{year}_EAVS.xlsx"
         )
 
-        print("📥 Loading EAVS data...")
-        df = pd.read_excel("./data/2024_EAVS.xlsx")
+        df = pd.read_excel(f"./data/{year}_EAVS.xlsx")
         df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING"], None)
         return df
     except Exception as e:
-        print(f"❌ Failed to download or load EAVS data: {e}")
+        print(f"❌ Failed to download or load {year} EAVS data: {e}")
         raise
