@@ -64,7 +64,7 @@ def get_eavs(year: int = 2024):
             filename=f"{year}_EAVS.xlsx"
         )
 
-        df = pd.read_excel(f"./data/{year}_EAVS.xlsx")
+        df = pd.read_excel(f"./data/{year}_EAVS.xlsx", dtype={'FIPSCode': str})
         df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING", "-888888", "-999999", "-888888: Not Applicable", "-999999: Data Not Available"], None)
 
         # Standardize column names for 2016 to match 2020/2024 format
@@ -75,6 +75,10 @@ def get_eavs(year: int = 2024):
                 'JurisdictionName': 'Jurisdiction_Name'
             }
             df = df.rename(columns=column_mapping)
+
+        # Ensure FIPSCode is always a string and remove any decimal points
+        if 'FIPSCode' in df.columns:
+            df['FIPSCode'] = df['FIPSCode'].astype(str).str.split('.').str[0]
 
         return df
     except Exception as e:

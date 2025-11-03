@@ -5,7 +5,7 @@ import { useGetAllActiveVoters } from "../../api/votewise/state-controller/state
 
 interface VoterRegistrationDataPoint {
 	id: number;
-	county: string;
+	jurisdiction_name: string;
 	voters_2016: number;
 	voters_2020: number;
 	voters_2024: number;
@@ -22,8 +22,16 @@ const VoterRegistrationChart = ({
 }: VoterRegistrationChartProps) => {
 	const { data, isLoading, error } = useGetAllActiveVoters(stateAbbr);
 
-	const jurisdictions = new Set<string>(
-		data?.map((item) => item.jurisdictionName ?? "") || [],
+	const jurisdictions = Array.from(
+		new Map(
+			(data ?? []).map((item) => [
+				`${item.fipsCode ?? ""}-${item.jurisdictionName ?? ""}`,
+				{
+					fipsCode: item.fipsCode ?? "",
+					jurisdictionName: item.jurisdictionName ?? "",
+				},
+			]),
+		).values(),
 	);
 
 	const dataPoints: VoterRegistrationDataPoint[] = Array.from(jurisdictions)
@@ -31,22 +39,36 @@ const VoterRegistrationChart = ({
 			const voters_2016 =
 				data?.find(
 					(item) =>
-						item.jurisdictionName === jurisdiction && item.year === 2016,
+						(item.fipsCode === jurisdiction.fipsCode ||
+							item.jurisdictionName === jurisdiction.jurisdictionName) &&
+						item.year === 2016,
 				)?.totalRegisteredVoters || 0;
 			const voters_2020 =
 				data?.find(
 					(item) =>
-						item.jurisdictionName === jurisdiction && item.year === 2020,
+						(item.fipsCode === jurisdiction.fipsCode ||
+							item.jurisdictionName === jurisdiction.jurisdictionName) &&
+						item.year === 2020,
 				)?.totalRegisteredVoters || 0;
 			const voters_2024 =
 				data?.find(
 					(item) =>
-						item.jurisdictionName === jurisdiction && item.year === 2024,
+						(item.fipsCode === jurisdiction.fipsCode ||
+							item.jurisdictionName === jurisdiction.jurisdictionName) &&
+						item.year === 2024,
 				)?.totalRegisteredVoters || 0;
+
+			const jurisdiction_name =
+				data?.find(
+					(item) =>
+						(item.fipsCode === jurisdiction.fipsCode ||
+							item.jurisdictionName === jurisdiction.jurisdictionName) &&
+						item.year === 2024,
+				)?.jurisdictionName || "Unknown";
 
 			return {
 				id: index,
-				county: jurisdiction,
+				jurisdiction_name,
 				voters_2016,
 				voters_2020,
 				voters_2024,
@@ -55,7 +77,7 @@ const VoterRegistrationChart = ({
 		.sort((a, b) => a.voters_2024 - b.voters_2024);
 
 	const chartData: ChartData<"line", number[]> = {
-		labels: dataPoints.map((point) => point.county),
+		labels: dataPoints.map((point) => point.jurisdiction_name),
 		datasets: [
 			{
 				label: "2024",
@@ -93,7 +115,7 @@ const VoterRegistrationChart = ({
 								responsive: true,
 								maintainAspectRatio: false,
 								interaction: {
-									mode: 'index',
+									mode: "index",
 									intersect: false,
 								},
 								plugins: {
@@ -110,7 +132,7 @@ const VoterRegistrationChart = ({
 										},
 									},
 									y: {
-										type: 'logarithmic',
+										type: "logarithmic",
 										title: {
 											display: true,
 											text: "Number of Registered Voters (log scale)",
