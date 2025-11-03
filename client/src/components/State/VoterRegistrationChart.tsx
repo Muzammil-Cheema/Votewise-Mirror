@@ -1,6 +1,7 @@
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
 import Card from "../Card";
+import { useGetAllActiveVoters } from "../../api/votewise/state-controller/state-controller";
 
 interface VoterRegistrationDataPoint {
 	id: number;
@@ -10,79 +11,116 @@ interface VoterRegistrationDataPoint {
 	voters_2024: number;
 }
 
-const fakeData: VoterRegistrationDataPoint[] = Array.from(
-	{ length: 100 },
-	(_, i) => {
-		const voters_2024 = Math.floor(Math.random() * 10000) + 1000;
-		return {
-			id: i + 1,
-			county: `County ${i + 1}`,
-			voters_2016: voters_2024 + Math.floor((Math.random() - 0.5) * 1500),
-			voters_2020: voters_2024 + Math.floor((Math.random() - 0.5) * 1500),
-			voters_2024,
-		};
-	},
-).sort((a, b) => a.voters_2024 - b.voters_2024);
-
-const fakeChartData: ChartData<"line", number[], unknown> = {
-	labels: fakeData.map((d) => d.county),
-	datasets: [
-		{
-			data: fakeData.map((d) => d.voters_2016),
-			label: "2016",
-			borderColor: "rgba(75, 192, 192, 1)",
-		},
-		{
-			data: fakeData.map((d) => d.voters_2020),
-			label: "2020",
-			borderColor: "rgba(153, 102, 255, 1)",
-		},
-		{
-			data: fakeData.map((d) => d.voters_2024),
-			label: "2024",
-			borderColor: "rgba(255, 159, 64, 1)",
-		},
-	],
-};
-
 interface VoterRegistrationChartProps {
 	className?: string;
+	stateAbbr: string;
 }
 
 const VoterRegistrationChart = ({
 	className = "",
+	stateAbbr,
 }: VoterRegistrationChartProps) => {
+	const { data, isLoading, error } = useGetAllActiveVoters(stateAbbr);
+
+	const jurisdictions = new Set<string>(
+		data?.map((item) => item.jurisdictionName ?? "") || [],
+	);
+
+	const dataPoints: VoterRegistrationDataPoint[] = Array.from(jurisdictions)
+		.map((jurisdiction, index) => {
+			const voters_2016 =
+				data?.find(
+					(item) =>
+						item.jurisdictionName === jurisdiction && item.year === 2016,
+				)?.totalRegisteredVoters || 0;
+			const voters_2020 =
+				data?.find(
+					(item) =>
+						item.jurisdictionName === jurisdiction && item.year === 2020,
+				)?.totalRegisteredVoters || 0;
+			const voters_2024 =
+				data?.find(
+					(item) =>
+						item.jurisdictionName === jurisdiction && item.year === 2024,
+				)?.totalRegisteredVoters || 0;
+
+			return {
+				id: index,
+				county: jurisdiction,
+				voters_2016,
+				voters_2020,
+				voters_2024,
+			};
+		})
+		.sort((a, b) => a.voters_2024 - b.voters_2024);
+
+	const chartData: ChartData<"line", number[]> = {
+		labels: dataPoints.map((point) => point.county),
+		datasets: [
+			{
+				label: "2024",
+				data: dataPoints.map((point) => point.voters_2024),
+				borderColor: "rgba(255, 159, 64, 1)",
+				backgroundColor: "rgba(255, 159, 64, 0.2)",
+			},
+			{
+				label: "2020",
+				data: dataPoints.map((point) => point.voters_2020),
+				borderColor: "rgba(153, 102, 255, 1)",
+				backgroundColor: "rgba(153, 102, 255, 0.2)",
+			},
+			{
+				label: "2016",
+				data: dataPoints.map((point) => point.voters_2016),
+				borderColor: "rgba(75, 192, 192, 1)",
+				backgroundColor: "rgba(75, 192, 192, 0.2)",
+			},
+		],
+	};
+
 	return (
 		<Card
 			className={className}
 			feature={
-				<Line
-					data={fakeChartData}
-					options={{
-						responsive: true,
-						maintainAspectRatio: false,
-						plugins: {
-							title: {
-								display: true,
-								text: "Registered Voters by Jurisdiction (2016-2024)",
-							},
-						},
-						scales: {
-							x: {
-								title: {
-									display: true,
-									text: "Jurisdictions (sorted by 2024 size)",
+				<>
+					{isLoading && <div>Loading...</div>}
+					{!!error && <div>Error loading data.</div>}
+					{data && data.length === 0 && <div>No data available.</div>}
+					{data && data.length > 0 && (
+						<Line
+							data={chartData}
+							options={{
+								responsive: true,
+								maintainAspectRatio: false,
+								interaction: {
+									mode: 'index',
+									intersect: false,
 								},
-							},
-							y: {
-								title: {
-									display: true,
-									text: "Number of Registered Voters",
+								plugins: {
+									title: {
+										display: true,
+										text: "Registered Voters by Jurisdiction (2016-2024)",
+									},
 								},
-							},
-						},
-					}}
-				/>
+								scales: {
+									x: {
+										title: {
+											display: true,
+											text: "Jurisdictions (sorted by 2024 size)",
+										},
+									},
+									y: {
+										type: 'logarithmic',
+										title: {
+											display: true,
+											text: "Number of Registered Voters (log scale)",
+										},
+									},
+								},
+							}}
+						/>
+					)}
+				</>
 			}
 		/>
 	);

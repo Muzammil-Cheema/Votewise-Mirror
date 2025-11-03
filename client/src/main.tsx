@@ -10,6 +10,7 @@ import {
 	Legend,
 	LinearScale,
 	LineElement,
+	LogarithmicScale,
 	PointElement,
 	Title,
 	Tooltip,
@@ -24,6 +25,7 @@ ChartJS.register(
 	// Scales
 	CategoryScale,
 	LinearScale,
+	LogarithmicScale,
 
 	// Controllers
 	BubbleController,

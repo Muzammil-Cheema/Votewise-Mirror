@@ -75,7 +75,12 @@ const StateView = () => {
 					</>
 				);
 			case "Voter Registration":
-				return <VoterRegistrationChart className="col-span-2" />;
+				return (
+					<VoterRegistrationChart
+						className="col-span-2"
+						stateAbbr={selectedStateAbbr}
+					/>
+				);
 			case "Pollbook Deletions":
 				return (
 					<>
