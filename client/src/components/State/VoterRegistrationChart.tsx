@@ -1,7 +1,7 @@
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
-import Card from "../Card";
 import { useGetAllActiveVoters } from "../../api/votewise/state-controller/state-controller";
+import Card from "../Card";
 
 interface VoterRegistrationDataPoint {
 	id: number;
