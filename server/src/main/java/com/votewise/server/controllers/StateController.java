@@ -11,12 +11,14 @@ import com.votewise.jooq.tables.pojos.MailBallotsRejected;
 
 import org.jooq.DSLContext;
 import org.springframework.cache.annotation.Cacheable;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import java.util.List;
+
+import static com.votewise.jooq.tables.ActiveVoters.ACTIVE_VOTERS;
 
 @RestController
 @RequestMapping("/State")
@@ -35,34 +37,46 @@ public class StateController {
         this.mailBallotsRejectedDao = new MailBallotsRejectedDao(dsl.configuration());
     }
 
-    @GetMapping("/ProvisionalBallots")
+    @GetMapping("/{stateAbbr}/ProvisionalBallots")
     @Cacheable(value = "provisionalBallots", key="#stateAbbr")
     public List<ProvisionalBallots> getProvisionalBallots(
-            @RequestParam() String stateAbbr
+            @PathVariable String stateAbbr
     ) {
         return provisionalBallotsDao.fetchByStateAbbr(stateAbbr);
     }
 
-    @GetMapping("/ActiveVoters")
+    @GetMapping("/{stateAbbr}/ActiveVoters")
     @Cacheable(value = "activeVoters", key="#stateAbbr")
     public List<ActiveVoters> getAllActiveVoters(
-            @RequestParam() String stateAbbr
+            @PathVariable String stateAbbr
     ) {
         return activeVotersDao.fetchByStateAbbr(stateAbbr);
     }
 
-    @GetMapping("/PollbookDeletions")
+    @GetMapping("/{stateAbbr}/ActiveVoters/{year}")
+    @Cacheable(value = "activeVotersByYear", key="#stateAbbr + '_' + #year")
+    public List<ActiveVoters> getActiveVotersByYear(
+            @PathVariable String stateAbbr,
+            @PathVariable Integer year
+    ) {
+        return dsl.selectFrom(ACTIVE_VOTERS)
+                .where(ACTIVE_VOTERS.STATE_ABBR.eq(stateAbbr))
+                .and(ACTIVE_VOTERS.YEAR.eq(year))
+                .fetchInto(ActiveVoters.class);
+    }
+
+    @GetMapping("/{stateAbbr}/PollbookDeletions")
     @Cacheable(value = "pollbookDeletions", key="#stateAbbr")
     public List<PollbookDeletions> getPollbookDeletions(
-            @RequestParam() String stateAbbr
+            @PathVariable String stateAbbr
     ) {
         return pollbookDeletionsDao.fetchByStateAbbr(stateAbbr);
     }
 
-    @GetMapping("/MailBallotsRejected")
+    @GetMapping("/{stateAbbr}/MailBallotsRejected")
     @Cacheable(value = "mailBallotsRejected", key="#stateAbbr")
     public List<MailBallotsRejected> getMailBallotsRejected(
-            @RequestParam() String stateAbbr
+            @PathVariable String stateAbbr
     ) {
         return mailBallotsRejectedDao.fetchByStateAbbr(stateAbbr);
     }

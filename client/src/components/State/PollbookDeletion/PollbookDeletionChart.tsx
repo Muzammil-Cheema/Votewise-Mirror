@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetPollbookDeletions } from "../../../api/state-controller/state-controller";
+import { useGetPollbookDeletions } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
 
 interface PollbookDeletionChartField {
@@ -19,9 +19,7 @@ const PollbookDeletionChart = ({
 	className = "",
 	stateAbbr,
 }: PollbookDeletionChartProps) => {
-	const { data, isLoading, error } = useGetPollbookDeletions({
-		stateAbbr,
-	});
+	const { data, isLoading, error } = useGetPollbookDeletions(stateAbbr);
 
 	const fields: PollbookDeletionChartField[] = [
 		{

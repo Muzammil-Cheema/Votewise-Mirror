@@ -1,4 +1,4 @@
-import { useGetProvisionalBallots } from "../../../api/state-controller/state-controller";
+import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
 import Table from "../../Table";
 
@@ -12,9 +12,7 @@ const ProvisionalBallotTable = ({
 	className = "",
 	stateAbbr,
 }: ProvisionalBallotTableProps) => {
-	const { data, isLoading, error } = useGetProvisionalBallots({
-		stateAbbr,
-	});
+	const { data, isLoading, error } = useGetProvisionalBallots(stateAbbr);
 
 	return (
 		<Card

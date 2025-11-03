@@ -1,4 +1,4 @@
-import { useGetProvisionalBallots } from "../../../api/state-controller/state-controller";
+import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
@@ -20,9 +20,7 @@ const ProvisionalBallotChoropleth = ({
 	buckets = 6,
 	color = "YlGnBu",
 }: ProvisionalBallotChoroplethProps) => {
-	const { data, error, isLoading } = useGetProvisionalBallots({
-		stateAbbr: stateAbbr,
-	});
+	const { data, error, isLoading } = useGetProvisionalBallots(stateAbbr);
 
 	const { getCountiesInState } = useGeoJSON();
 

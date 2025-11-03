@@ -8,7 +8,7 @@
 		"build": "npx tsc -b && npx vite build",
 		"preview": "npx vite preview",
 		"check": "npx biome check --write",
-		"orval": "npx orval"
+		"orval": "rm -rf src/api/votewise && npx orval"
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.1.16",

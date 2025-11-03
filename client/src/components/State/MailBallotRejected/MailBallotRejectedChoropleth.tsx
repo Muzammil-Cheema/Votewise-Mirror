@@ -1,4 +1,4 @@
-import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
+import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
@@ -19,9 +19,7 @@ const MailBallotRejectedChoropleth = ({
 	color = "Purples",
 	stateAbbr,
 }: MailBallotRejectedChoroplethProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected({
-		stateAbbr,
-	});
+	const { data, error, isLoading } = useGetMailBallotsRejected(stateAbbr);
 
 	const { getCountiesInState } = useGeoJSON();
 

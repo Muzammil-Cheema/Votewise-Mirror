@@ -1,7 +1,7 @@
 import {
 	useGetAllActiveVoters,
 	useGetPollbookDeletions,
-} from "../../../api/state-controller/state-controller";
+} from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import { type BrewerPaletteName, getChoroplethScale } from "../../../utils";
 import Card from "../../Card";
@@ -21,10 +21,8 @@ const PollbookDeletionChoropleth = ({
 	color = "YlGnBu",
 	stateAbbr,
 }: PollbookDeletionChoroplethProps) => {
-	const { data, error, isLoading } = useGetPollbookDeletions({
-		stateAbbr,
-	});
-	const activeVoters = useGetAllActiveVoters({ stateAbbr });
+	const { data, error, isLoading } = useGetPollbookDeletions(stateAbbr);
+	const activeVoters = useGetAllActiveVoters(stateAbbr);
 
 	const { getCountiesInState } = useGeoJSON();
 

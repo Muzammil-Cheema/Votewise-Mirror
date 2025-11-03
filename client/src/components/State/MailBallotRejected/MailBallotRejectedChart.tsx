@@ -1,8 +1,8 @@
 import type { ChartData } from "chart.js";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
 import Card from "../../Card";
+import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
 
 interface MailBallotRejectedChartField {
 	label: string;
@@ -20,9 +20,7 @@ const MailBallotRejectedChart = ({
 	className = "",
 	stateAbbr,
 }: MailBallotRejectedChartProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected({
-		stateAbbr,
-	});
+	const { data, error, isLoading } = useGetMailBallotsRejected(stateAbbr);
 
 	const fields: MailBallotRejectedChartField[] = [
 		{

@@ -1,4 +1,4 @@
-import { useGetMailBallotsRejected } from "../../../api/state-controller/state-controller";
+import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
 import Table from "../../Table";
 
@@ -12,9 +12,7 @@ const MailBallotRejectedTable = ({
 	className = "",
 	stateAbbr,
 }: MailBallotRejectedTableProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected({
-		stateAbbr,
-	});
+	const { data, error, isLoading } = useGetMailBallotsRejected(stateAbbr);
 
 	return (
 		<Card
