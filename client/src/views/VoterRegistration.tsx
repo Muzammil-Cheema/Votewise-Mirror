@@ -5,24 +5,21 @@ import VoterRegistrationList from "../components/VoterRegistration/VoterRegistra
 import VoterRegistrationTable from "../components/VoterRegistration/VoterRegistrationTable";
 
 const VoterRegistration = () => {
-	const [selectedState, setSelectedState] = useState<string | null>(null);
-	const [selectedCounty, setSelectedCounty] = useState<string | null>(null);
+	const [state, setState] = useState<string | null>(null);
+	const [county, setCounty] = useState<string | null>(null);
 
 	return (
 		<div className="p-4 flex-1 grid grid-cols-2 gap-4 h-full overflow-auto">
 			<VoterRegistrationChoropleth
 				className="row-span-3"
-				selectedState={selectedState}
-				selectedCounty={selectedCounty}
-				setSelectedState={setSelectedState}
-				setSelectedCounty={setSelectedCounty}
+				state={state}
+				county={county}
+				setState={setState}
+				setCounty={setCounty}
 			/>
 			<VoterRegistrationComparison />
 			<VoterRegistrationTable />
-			<VoterRegistrationList
-				selectedState={selectedState}
-				selectedCounty={selectedCounty}
-			/>
+			<VoterRegistrationList state={state} county={county} />
 		</div>
 	);
 };

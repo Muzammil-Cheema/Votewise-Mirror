@@ -9,26 +9,24 @@ import InteractiveMap from "../../InteractiveMap";
 
 interface PollbookDeletionChoroplethProps {
 	className?: string;
-	selectedState: string;
 	color?: BrewerPaletteName;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
 const PollbookDeletionChoropleth = ({
 	className = "",
-	selectedState,
 	color = "YlGnBu",
-	stateAbbr,
+	state,
 }: PollbookDeletionChoroplethProps) => {
-	const { data, error, isLoading } = useGetPollbookDeletions(stateAbbr);
-	const activeVoters = useGetActiveVotersByYear(stateAbbr, 2024);
+	const { data, error, isLoading } = useGetPollbookDeletions(state);
+	const activeVoters = useGetActiveVotersByYear(state, 2024);
 
 	const { getCountiesInState } = useGeoJSON();
 
-	const countyChoroplethData = getCountiesInState(
-		selectedState,
-	)?.features.reduce<Record<string, number>>((acc, county) => {
+	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
+		Record<string, number>
+	>((acc, county) => {
 		const match = data?.find(
 			(item) =>
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
@@ -63,8 +61,8 @@ const PollbookDeletionChoropleth = ({
 					{data && data.length === 0 && <div>No data available.</div>}
 					{data && data.length > 0 && (
 						<InteractiveMap
-							selectedCounty={null}
-							selectedState={selectedState}
+							county={null}
+							state={state}
 							countyChoroplethData={countyChoroplethData}
 							countyChoroplethColorScale={choroplethScale.apply}
 							legend={choroplethScale.legend}

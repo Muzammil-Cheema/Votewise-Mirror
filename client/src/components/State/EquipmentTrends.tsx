@@ -28,14 +28,11 @@ const fakeData = ["2016", "2020", "2024"].reduce<
 
 interface EquipmentTrendsProps {
 	className?: string;
-	selectedState: string;
+	state: string;
 }
 
 // Use case: GUI-14. Display voting equipment history for a state (required)
-const EquipmentTrends = ({
-	className = "",
-	selectedState,
-}: EquipmentTrendsProps) => {
+const EquipmentTrends = ({ className = "", state }: EquipmentTrendsProps) => {
 	return (
 		<Card
 			className={className}
@@ -49,8 +46,8 @@ const EquipmentTrends = ({
 							<div className="card-body">
 								<h2 className="card-title">Voting Equipment in {year}</h2>
 								<p>
-									Distribution of voting equipment types used in {selectedState}{" "}
-									in the {year}.
+									Distribution of voting equipment types used in {state} in the{" "}
+									{year}.
 								</p>
 							</div>
 						</div>

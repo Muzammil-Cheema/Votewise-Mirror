@@ -11,15 +11,12 @@ interface ActiveVoterChartField {
 
 interface ActiveVoterChartProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ActiveVoterChart = ({
-	className = "",
-	stateAbbr,
-}: ActiveVoterChartProps) => {
-	const { data, isLoading, error } = useGetActiveVotersByYear(stateAbbr, 2024);
+const ActiveVoterChart = ({ className = "", state }: ActiveVoterChartProps) => {
+	const { data, isLoading, error } = useGetActiveVotersByYear(state, 2024);
 
 	const fields: ActiveVoterChartField[] = [
 		{

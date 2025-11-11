@@ -6,25 +6,23 @@ import InteractiveMap from "../../InteractiveMap";
 
 interface ActiveVoterChoroplethProps {
 	className?: string;
-	selectedState: string;
-	stateAbbr: string;
+	state: string;
 	color?: BrewerPaletteName;
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
 const ActiveVoterChoropleth = ({
 	className = "",
-	selectedState,
-	stateAbbr,
+	state,
 	color = "YlGnBu",
 }: ActiveVoterChoroplethProps) => {
-	const { data, error, isLoading } = useGetActiveVotersByYear(stateAbbr, 2024);
+	const { data, error, isLoading } = useGetActiveVotersByYear(state, 2024);
 
 	const { getCountiesInState } = useGeoJSON();
 
-	const countyChoroplethData = getCountiesInState(
-		selectedState,
-	)?.features.reduce<Record<string, number>>((acc, county) => {
+	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
+		Record<string, number>
+	>((acc, county) => {
 		const match = data?.find(
 			(item) =>
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
@@ -57,8 +55,8 @@ const ActiveVoterChoropleth = ({
 					{data && data.length === 0 && <div>No data available.</div>}
 					{data && data.length > 0 && (
 						<InteractiveMap
-							selectedCounty={null}
-							selectedState={selectedState}
+							county={null}
+							state={state}
 							countyChoroplethData={countyChoroplethData}
 							countyChoroplethColorScale={choroplethScale.apply}
 							legend={choroplethScale.legend}

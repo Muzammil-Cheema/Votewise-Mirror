@@ -13,14 +13,14 @@ interface VoterRegistrationDataPoint {
 
 interface VoterRegistrationChartProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 const VoterRegistrationChart = ({
 	className = "",
-	stateAbbr,
+	state,
 }: VoterRegistrationChartProps) => {
-	const { data, isLoading, error } = useGetAllActiveVoters(stateAbbr);
+	const { data, isLoading, error } = useGetAllActiveVoters(state);
 
 	const jurisdictions = Array.from(
 		new Map(

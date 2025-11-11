@@ -1,4 +1,4 @@
-import statesMetadata from "../../data/statesMetadata.json";
+import states from "../../data/states.json";
 import { randomFloat } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
@@ -13,13 +13,11 @@ interface EarlyVotingComparisonTableItem {
 	mailEarly: number;
 }
 
-const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(
-	statesMetadata.states,
-)
+const fakeData: EarlyVotingComparisonTableItem[] = Object.keys(states.names)
 	.filter(
 		(state) =>
-			state === statesMetadata.votingAnalysisDemocrat ||
-			state === statesMetadata.votingAnalysisRepublican,
+			state === states.votingAnalysisDemocrat ||
+			state === states.votingAnalysisRepublican,
 	)
 	.map((state, i) => {
 		const totalVotes = Math.floor(5000 + Math.random() * 50000);
@@ -81,8 +79,8 @@ const EarlyVotingComparisonTable = ({
 			description={
 				<>
 					A comparison of early voting statistics between a Republican dominated
-					state ({statesMetadata.votingAnalysisRepublican}) and a Democrat
-					dominated state ({statesMetadata.votingAnalysisDemocrat}).
+					state ({states.votingAnalysisRepublican}) and a Democrat dominated
+					state ({states.votingAnalysisDemocrat}).
 				</>
 			}
 		/>

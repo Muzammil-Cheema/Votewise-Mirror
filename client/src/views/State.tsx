@@ -16,20 +16,19 @@ import QualityRejectedBallotChart from "../components/State/QualityRejectedBallo
 import VoterRegistrationChart from "../components/State/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/State/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/State/VotingEquipmentTable";
-import statesMetadata from "../data/statesMetadata.json";
+import states from "../data/states.json";
 
 const StateView = () => {
 	const { name } = useParams();
-	const selectedState = decodeURIComponent(name || "");
-	const selectedStateAbbr = (statesMetadata.states as Record<string, string>)[
-		selectedState
-	];
+	const state = decodeURIComponent(name || "");
+	const fullStateName =
+		states.names[state as keyof typeof states.names] ?? "Unknown State";
 	const [searchParams] = useSearchParams();
 	const tabParam = searchParams.get("tab");
 
 	const options = {
 		// GUI-20 is just a map with voting regions. Should be seen on many state pages.
-		[selectedState]: [
+		[fullStateName]: [
 			"Provisional Ballots", // GUI 3-5
 			"Active Voters", // GUI-7
 			"Voter Registration", // GUI-16
@@ -53,73 +52,49 @@ const StateView = () => {
 			case "Provisional Ballots":
 				return (
 					<>
-						<ProvisionalBallotChoropleth
-							selectedState={selectedState}
-							stateAbbr={selectedStateAbbr}
-							className="row-span-2"
-						/>
-						<ProvisionalBallotChart stateAbbr={selectedStateAbbr} />
-						<ProvisionalBallotTable stateAbbr={selectedStateAbbr} />
+						<ProvisionalBallotChoropleth state={state} className="row-span-2" />
+						<ProvisionalBallotChart state={state} />
+						<ProvisionalBallotTable state={state} />
 					</>
 				);
 			case "Active Voters":
 				return (
 					<>
-						<ActiveVoterChoropleth
-							selectedState={selectedState}
-							stateAbbr={selectedStateAbbr}
-							className="row-span-2"
-						/>
-						<ActiveVoterChart stateAbbr={selectedStateAbbr} />
-						<ActiveVoterTable stateAbbr={selectedStateAbbr} />
+						<ActiveVoterChoropleth state={state} className="row-span-2" />
+						<ActiveVoterChart state={state} />
+						<ActiveVoterTable state={state} />
 					</>
 				);
 			case "Voter Registration":
-				return (
-					<VoterRegistrationChart
-						className="col-span-2"
-						stateAbbr={selectedStateAbbr}
-					/>
-				);
+				return <VoterRegistrationChart className="col-span-2" state={state} />;
 			case "Pollbook Deletions":
 				return (
 					<>
-						<PollbookDeletionChoropleth
-							selectedState={selectedState}
-							stateAbbr={selectedStateAbbr}
-							className="row-span-2"
-						/>
-						<PollbookDeletionChart stateAbbr={selectedStateAbbr} />
-						<ActiveVoterTable stateAbbr={selectedStateAbbr} />
+						<PollbookDeletionChoropleth state={state} className="row-span-2" />
+						<PollbookDeletionChart state={state} />
+						<ActiveVoterTable state={state} />
 					</>
 				);
 			case "Mail Ballots Rejected":
 				return (
 					<>
 						<MailBallotRejectedChoropleth
-							selectedState={selectedState}
-							stateAbbr={selectedStateAbbr}
+							state={state}
 							className="row-span-2"
 						/>
-						<MailBallotRejectedChart stateAbbr={selectedStateAbbr} />
-						<MailBallotRejectedTable stateAbbr={selectedStateAbbr} />
+						<MailBallotRejectedChart state={state} />
+						<MailBallotRejectedTable state={state} />
 					</>
 				);
 			case "Models":
 				return <VotingEquipmentTable className="row-span-2 col-span-2" />;
 			case "Map":
 				return (
-					<VotingEquipmentMap
-						className="row-span-2 col-span-2"
-						selectedState={selectedState}
-					/>
+					<VotingEquipmentMap className="row-span-2 col-span-2" state={state} />
 				);
 			case "Equipment Trends":
 				return (
-					<EquipmentTrends
-						className="row-span-2 col-span-2"
-						selectedState={selectedState}
-					/>
+					<EquipmentTrends className="row-span-2 col-span-2" state={state} />
 				);
 			case "Quality & Rejected Ballots":
 				return <QualityRejectedBallotChart className="row-span-2 col-span-2" />;

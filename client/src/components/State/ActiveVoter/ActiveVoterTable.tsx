@@ -4,15 +4,12 @@ import Table from "../../Table";
 
 interface ActiveVoterTableProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ActiveVoterTable = ({
-	className = "",
-	stateAbbr,
-}: ActiveVoterTableProps) => {
-	const { data, isLoading, error } = useGetActiveVotersByYear(stateAbbr, 2024);
+const ActiveVoterTable = ({ className = "", state }: ActiveVoterTableProps) => {
+	const { data, isLoading, error } = useGetActiveVotersByYear(state, 2024);
 
 	return (
 		<Card

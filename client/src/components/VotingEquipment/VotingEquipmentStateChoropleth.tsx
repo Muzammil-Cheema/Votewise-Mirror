@@ -31,8 +31,8 @@ const VotingEquipmentStateChoropleth = ({
 			feature={
 				<InteractiveMap
 					className="card shadow-sm"
-					selectedState={null}
-					selectedCounty={null}
+					state={null}
+					county={null}
 					stateChoroplethColorScale={choroplethScale.apply}
 					stateChoroplethData={fakeData}
 					legend={choroplethScale.legend}

@@ -4,15 +4,15 @@ import Table from "../../Table";
 
 interface ProvisionalBallotTableProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-4. Provisional ballot table (required)
 const ProvisionalBallotTable = ({
 	className = "",
-	stateAbbr,
+	state,
 }: ProvisionalBallotTableProps) => {
-	const { data, isLoading, error } = useGetProvisionalBallots(stateAbbr);
+	const { data, isLoading, error } = useGetProvisionalBallots(state);
 
 	return (
 		<Card

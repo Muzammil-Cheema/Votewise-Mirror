@@ -1,5 +1,5 @@
 import { Link } from "react-router";
-import statesMetadata from "../../data/statesMetadata.json";
+import states from "../../data/states.json";
 import Card from "../Card";
 import Table from "../Table";
 
@@ -12,16 +12,16 @@ interface VotingEquipmentStateTableItem {
 	scanner: number;
 }
 
-const fakeData: VotingEquipmentStateTableItem[] = Object.keys(
-	statesMetadata.states,
-).map((state, i) => ({
-	id: i,
-	state,
-	DREWithoutVVPAT: Math.floor(Math.random() * 100),
-	DREWithVVPAT: Math.floor(Math.random() * 100),
-	ballotMarkingDevice: Math.floor(Math.random() * 100),
-	scanner: Math.floor(Math.random() * 100),
-}));
+const fakeData: VotingEquipmentStateTableItem[] = Object.keys(states.names).map(
+	(state, i) => ({
+		id: i,
+		state,
+		DREWithoutVVPAT: Math.floor(Math.random() * 100),
+		DREWithVVPAT: Math.floor(Math.random() * 100),
+		ballotMarkingDevice: Math.floor(Math.random() * 100),
+		scanner: Math.floor(Math.random() * 100),
+	}),
+);
 
 interface VotingEquipmentStateTableProps {
 	className?: string;

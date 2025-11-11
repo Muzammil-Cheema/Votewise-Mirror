@@ -1,16 +1,16 @@
-import statesMetaData from "../../data/statesMetadata.json";
+import states from "../../data/states.json";
 import Card from "../Card";
 import Table from "../Table";
 
 const VoterRegistrationComparison = () => {
 	const fakeData = [
 		{
-			state: `${statesMetaData.votingAnalysisDemocrat}`,
+			state: `${states.votingAnalysisDemocrat}`,
 			regRate: 44.534,
 			turnout: 56.923,
 		},
 		{
-			state: `${statesMetaData.votingAnalysisRepublican}`,
+			state: `${states.votingAnalysisRepublican}`,
 			regRate: 35.685,
 			turnout: 53.123,
 		},

@@ -6,9 +6,9 @@ const HomeView = () => {
 
 	return (
 		<InteractiveMap
-			selectedCounty={null}
-			selectedState={null}
-			onStateClick={(selectedState) => navigate(`/state/${selectedState}`)}
+			county={null}
+			state={null}
+			onStateClick={(state) => navigate(`/state/${state}`)}
 		/>
 	);
 };

@@ -1,4 +1,4 @@
-import statesMetadata from "../../data/statesMetadata.json";
+import states from "../../data/states.json";
 import { randomFloat } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
@@ -18,12 +18,12 @@ interface VoterRegistrationComparisonTableItem {
 }
 
 const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
-	statesMetadata.states,
+	states.names,
 )
 	.filter(
 		(state) =>
-			state === statesMetadata.votingAnalysisDemocrat ||
-			state === statesMetadata.votingAnalysisRepublican,
+			state === states.votingAnalysisDemocrat ||
+			state === states.votingAnalysisRepublican,
 	)
 	.map((state, i) => {
 		const VEP = Math.floor(500000 + Math.random() * 2000000);
@@ -87,9 +87,9 @@ const VoterRegistrationComparisonTable = ({
 			description={
 				<>
 					A comparison of voter registration statistics between a Republican
-					dominated state ({statesMetadata.votingAnalysisRepublican}) and a
-					Democrat dominated state ({statesMetadata.votingAnalysisDemocrat}). We
-					use voter eligible population (VEP) numbers from the{" "}
+					dominated state ({states.votingAnalysisRepublican}) and a Democrat
+					dominated state ({states.votingAnalysisDemocrat}). We use voter
+					eligible population (VEP) numbers from the{" "}
 					<a
 						className="link"
 						href="https://election.lab.ufl.edu/2024-general-election-turnout/"

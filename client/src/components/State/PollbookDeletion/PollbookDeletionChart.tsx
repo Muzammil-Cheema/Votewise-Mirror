@@ -11,15 +11,15 @@ interface PollbookDeletionChartField {
 
 interface PollbookDeletionChartProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
 const PollbookDeletionChart = ({
 	className = "",
-	stateAbbr,
+	state,
 }: PollbookDeletionChartProps) => {
-	const { data, isLoading, error } = useGetPollbookDeletions(stateAbbr);
+	const { data, isLoading, error } = useGetPollbookDeletions(state);
 
 	const fields: PollbookDeletionChartField[] = [
 		{

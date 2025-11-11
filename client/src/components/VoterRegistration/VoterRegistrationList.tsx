@@ -60,16 +60,16 @@ const allRows: VoterRow[] = Array.from({ length: 53 }, (_, i) => ({
 }));
 
 interface VoterRegistrationListProps {
-	selectedState: string | null;
-	selectedCounty: string | null;
+	state: string | null;
+	county: string | null;
 }
 
 const VoterRegistrationList = ({
-	selectedCounty,
-	selectedState,
+	county,
+	state,
 }: VoterRegistrationListProps) => {
 	let feature = null;
-	if (selectedState && selectedCounty) {
+	if (state && county) {
 		feature = (
 			<Table
 				data={allRows}

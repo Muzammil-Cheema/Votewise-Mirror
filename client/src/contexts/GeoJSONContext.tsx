@@ -1,6 +1,6 @@
 import type { FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
 import { createContext, useContext, useEffect, useState } from "react";
-import statesMetadata from "../data/statesMetadata.json";
+import states from "../data/states.json";
 
 interface GeoJSONContextType {
 	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null;
@@ -34,8 +34,7 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 				setStateData({
 					...data,
 					features: data.features.filter(
-						(feature) =>
-							!statesMetadata.blacklist.includes(feature.properties?.NAME),
+						(feature) => !states.blacklist.includes(feature.properties?.NAME),
 					),
 				}),
 			)

@@ -6,8 +6,7 @@ import InteractiveMap from "../../InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;
-	selectedState: string;
-	stateAbbr: string;
+	state: string;
 	buckets?: number;
 	color?: BrewerPaletteName;
 }
@@ -15,18 +14,17 @@ interface ProvisionalBallotChoroplethProps {
 // Use case: GUI-5. Provisional ballot choropleth map (required)
 const ProvisionalBallotChoropleth = ({
 	className = "",
-	selectedState,
-	stateAbbr,
+	state,
 	buckets = 6,
 	color = "YlGnBu",
 }: ProvisionalBallotChoroplethProps) => {
-	const { data, error, isLoading } = useGetProvisionalBallots(stateAbbr);
+	const { data, error, isLoading } = useGetProvisionalBallots(state);
 
 	const { getCountiesInState } = useGeoJSON();
 
-	const countyChoroplethData = getCountiesInState(
-		selectedState,
-	)?.features.reduce<Record<string, number>>((acc, county) => {
+	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
+		Record<string, number>
+	>((acc, county) => {
 		const match = data?.find(
 			(item) =>
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
@@ -54,8 +52,8 @@ const ProvisionalBallotChoropleth = ({
 					{data && data.length === 0 && <div>No data available.</div>}
 					{data && data.length > 0 && (
 						<InteractiveMap
-							selectedCounty={null}
-							selectedState={selectedState}
+							county={null}
+							state={state}
 							countyChoroplethData={countyChoroplethData}
 							countyChoroplethColorScale={choroplethScale.apply}
 							legend={choroplethScale.legend}

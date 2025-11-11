@@ -4,15 +4,15 @@ import Table from "../../Table";
 
 interface MailBallotRejectedTableProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 const MailBallotRejectedTable = ({
 	className = "",
-	stateAbbr,
+	state,
 }: MailBallotRejectedTableProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected(stateAbbr);
+	const { data, error, isLoading } = useGetMailBallotsRejected(state);
 
 	return (
 		<Card

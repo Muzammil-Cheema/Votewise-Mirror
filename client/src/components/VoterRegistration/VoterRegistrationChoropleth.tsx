@@ -4,19 +4,19 @@ import InteractiveMap from "../InteractiveMap";
 
 interface VoterRegistrationChoroplethProps {
 	className?: string;
-	selectedState: string | null;
-	selectedCounty: string | null;
-	setSelectedState: React.Dispatch<React.SetStateAction<string | null>>;
-	setSelectedCounty: React.Dispatch<React.SetStateAction<string | null>>;
+	state: string | null;
+	county: string | null;
+	setState: React.Dispatch<React.SetStateAction<string | null>>;
+	setCounty: React.Dispatch<React.SetStateAction<string | null>>;
 	color?: BrewerPaletteName;
 }
 
 const VoterRegistrationChoropleth = ({
 	className = "",
-	selectedState,
-	selectedCounty,
-	setSelectedState,
-	setSelectedCounty,
+	state,
+	county,
+	setState,
+	setCounty,
 	color = "YlGnBu",
 }: VoterRegistrationChoroplethProps) => {
 	const choroplethScale = getChoroplethScale({
@@ -33,10 +33,10 @@ const VoterRegistrationChoropleth = ({
 			feature={
 				<InteractiveMap
 					className={className}
-					selectedState={selectedState}
-					selectedCounty={selectedCounty}
-					setSelectedState={setSelectedState}
-					setSelectedCounty={setSelectedCounty}
+					state={state}
+					county={county}
+					setState={setState}
+					setCounty={setCounty}
 					legend={choroplethScale.legend}
 				/>
 			}

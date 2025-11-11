@@ -17,19 +17,19 @@ const equipmentTypeColors: Record<string, string> = {
 
 interface VotingEquipmentMapProps {
 	className?: string;
-	selectedState: string;
+	state: string;
 }
 
 // Use case: GUI-10. Display type of voting equipment (preferred)
 const VotingEquipmentMap = ({
 	className = "",
-	selectedState,
+	state,
 }: VotingEquipmentMapProps) => {
 	const { getCountiesInState } = useGeoJSON();
 
-	const countyChoroplethData = getCountiesInState(
-		selectedState,
-	)?.features.reduce<Record<string, number>>((acc, county) => {
+	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
+		Record<string, number>
+	>((acc, county) => {
 		acc[county.properties?.GEO_ID ?? ""] = Math.floor(
 			Math.random() * equipmentTypes.length,
 		);
@@ -42,8 +42,8 @@ const VotingEquipmentMap = ({
 			feature={
 				<InteractiveMap
 					className="card shadow-sm"
-					selectedCounty={null}
-					selectedState={selectedState}
+					county={null}
+					state={state}
 					countyChoroplethData={countyChoroplethData}
 					countyChoroplethColorScale={(value) =>
 						equipmentTypes[value]

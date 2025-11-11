@@ -11,15 +11,15 @@ interface ProvisionalBallotChartField {
 
 interface ProvisionalBallotChartProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-3. Provisional ballot bar chart (required)
 const ProvisionalBallotChart = ({
 	className = "",
-	stateAbbr,
+	state,
 }: ProvisionalBallotChartProps) => {
-	const { data, isLoading, error } = useGetProvisionalBallots(stateAbbr);
+	const { data, isLoading, error } = useGetProvisionalBallots(state);
 
 	const fields: ProvisionalBallotChartField[] = [
 		{

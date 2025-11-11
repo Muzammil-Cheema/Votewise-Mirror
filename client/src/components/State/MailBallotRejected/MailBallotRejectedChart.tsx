@@ -12,15 +12,15 @@ interface MailBallotRejectedChartField {
 
 interface MailBallotRejectedChartProps {
 	className?: string;
-	stateAbbr: string;
+	state: string;
 }
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 const MailBallotRejectedChart = ({
 	className = "",
-	stateAbbr,
+	state,
 }: MailBallotRejectedChartProps) => {
-	const { data, error, isLoading } = useGetMailBallotsRejected(stateAbbr);
+	const { data, error, isLoading } = useGetMailBallotsRejected(state);
 
 	const fields: MailBallotRejectedChartField[] = [
 		{
