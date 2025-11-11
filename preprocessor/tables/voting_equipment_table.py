@@ -5,7 +5,7 @@ from data_injector import DataInjector
 
 class VotingEquipmentTable(BaseTableCreator):
     def __init__(self, di: DataInjector):
-        super().__init__(di, "voting_equipment_table")
+        super().__init__(di, "voting_equipment")
     
     def get_drop_sql(self):
         return f"DROP TABLE IF EXISTS {self.table_name}"
@@ -188,6 +188,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create voting_equipment_table:", e)
+        print("❌ Failed to create voting_equipment table:", e)
     finally:
         di.close()
