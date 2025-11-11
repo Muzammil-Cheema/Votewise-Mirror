@@ -64,20 +64,25 @@ class VotingEquipmentTable(BaseTableCreator):
                 'presence_field': 'F4a',
             },
             {
-                'type_name': 'Optical/Digital Scan',
+                'type_name': 'Ballot Marking Device',
                 'prefix': 'F5',
                 'presence_field': 'F5a',
             },
             {
-                'type_name': 'Ballot Marking Device',
+                'type_name': 'Scanner',
                 'prefix': 'F6',
                 'presence_field': 'F6a',
             },
             {
-                'type_name': 'Electronic Ballot Return',
+                'type_name': 'Hand Count',
                 'prefix': 'F7',
                 'presence_field': 'F7a',
             },
+            {
+                'type_name': 'E-Poll Book',
+                'prefix': 'F8',
+                'presence_field': 'F8a',
+            }
         ]
 
         df_orig = self.di.get_eavs_df(2024)
