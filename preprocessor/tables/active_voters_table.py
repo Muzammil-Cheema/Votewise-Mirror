@@ -1,5 +1,5 @@
 from io import StringIO
-from tables.create_table import BaseTableCreator
+from create_table import BaseTableCreator
 from data_injector import DataInjector
 
 class ActiveVotersTable(BaseTableCreator):

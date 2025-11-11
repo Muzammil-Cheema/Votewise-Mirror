@@ -28,16 +28,18 @@ def main():
         di = DataInjector()
 
         # Import and run table creation scripts
-        from tables import create_pollbook_deletions_table
-        create_pollbook_deletions_table.main(di)
-        from tables import create_mail_ballots_rejected_table
-        create_mail_ballots_rejected_table.main(di)
-        from tables import create_early_voting_state_comparison_table
-        create_early_voting_state_comparison_table.main(di)
-        from tables import create_active_voters_table
-        create_active_voters_table.main(di)
-        from tables import create_provisional_ballots_table
-        create_provisional_ballots_table.main(di)
+        from tables import pollbook_deletions_table
+        pollbook_deletions_table.main(di)
+        from tables import mail_ballots_rejected_table
+        mail_ballots_rejected_table.main(di)
+        from tables import early_voting_state_comparison_table
+        early_voting_state_comparison_table.main(di)
+        from tables import active_voters_table
+        active_voters_table.main(di)
+        from tables import provisional_ballots_table
+        provisional_ballots_table.main(di)
+        from tables import voting_equipment_table
+        voting_equipment_table.main(di)
 
         # Close DI resources
         di.close()

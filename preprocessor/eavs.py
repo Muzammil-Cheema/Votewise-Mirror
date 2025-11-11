@@ -65,7 +65,16 @@ def get_eavs(year: int = 2024):
         )
 
         df = pd.read_excel(f"./data/{year}_EAVS.xlsx", dtype={'FIPSCode': str})
-        df = df.replace(["Data not available", "Does not apply", "Valid skip", "PENDING", "-888888", "-999999", "-888888: Not Applicable", "-999999: Data Not Available"], None)
+
+        # Replace null-like values (case-insensitive for text values)
+        null_values = ["Data not available", "Does not apply", "Valid skip", "PENDING",
+                      "-888888", "-999999", "-888888: Not Applicable", "-999999: Data Not Available"]
+
+        for col in df.columns:
+            if df[col].dtype == 'object':  # String columns
+                df[col] = df[col].apply(lambda x: None if isinstance(x, str) and x.strip().upper() in
+                                       map(str.upper, null_values)
+                                       else x)
 
         # Standardize column names for 2016 to match 2020/2024 format
         if year == 2016:
@@ -84,3 +93,4 @@ def get_eavs(year: int = 2024):
     except Exception as e:
         print(f"❌ Failed to download or load {year} EAVS data: {e}")
         raise
+    
