@@ -4,6 +4,17 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
+export interface VotingEquipment {
+	id?: number;
+	fipsCode?: string;
+	jurisdictionName?: string;
+	stateFull?: string;
+	stateAbbr?: string;
+	type?: string;
+	makeAndModel?: string;
+	quantity?: number;
+}
+
 export interface DropBoxStateComparison {
 	fipsCode?: string;
 	jurisdictionName?: string;
@@ -25,6 +36,27 @@ export interface EarlyVotingStateComparison {
 export interface StateComparisonData {
 	earlyVotingData?: EarlyVotingStateComparison[];
 	dropBoxData?: DropBoxStateComparison[];
+}
+
+export interface ProvisionalBallots {
+	fipsCode?: string;
+	jurisdictionName?: string;
+	stateFull?: string;
+	stateAbbr?: string;
+	totalCast?: number;
+	fullyCounted?: number;
+	partiallyCounted?: number;
+	rejected?: number;
+	other?: number;
+	voterNotOnList?: number;
+	voterLackedId?: number;
+	electionOfficialChallengedEligibility?: number;
+	anotherPersonChallengedEligibility?: number;
+	voterNotResident?: number;
+	voterRegistrationNotUpdated?: number;
+	voterDidNotSurrenderMailBallot?: number;
+	judgeExtendedVotingHours?: number;
+	voterUsedSdr?: number;
 }
 
 export interface PollbookDeletions {
@@ -69,6 +101,7 @@ export interface MailBallotsRejected {
 
 export interface ActiveVoters {
 	fipsCode?: string;
+	year?: number;
 	jurisdictionName?: string;
 	stateFull?: string;
 	stateAbbr?: string;
@@ -77,15 +110,3 @@ export interface ActiveVoters {
 	totalInactiveVoters?: number;
 	other?: number;
 }
-
-export type GetPollbookDeletionsParams = {
-	stateAbbr: string;
-};
-
-export type GetMailBallotsRejectedParams = {
-	stateAbbr: string;
-};
-
-export type GetAllActiveVotersParams = {
-	stateAbbr: string;
-};
