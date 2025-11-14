@@ -17,12 +17,10 @@ import java.util.List;
 @RequestMapping("/StateComparison")
 public class ComparisonController {
 
-    private final DSLContext dsl;
     private final EarlyVotingStateComparisonDao earlyVotingStateComparisonDao;
     private final DropBoxStateComparisonDao dropBoxStateComparisonDao;
 
     public ComparisonController(DSLContext dsl) {
-        this.dsl = dsl;
         this.earlyVotingStateComparisonDao = new EarlyVotingStateComparisonDao(dsl.configuration());
         this.dropBoxStateComparisonDao = new DropBoxStateComparisonDao(dsl.configuration());
     }

@@ -15,11 +15,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/VotingEquipment")
 public class VotingEquipmentController {
-    private final DSLContext dsl;
     private final VotingEquipmentDao votingEquipmentDao;
 
     public VotingEquipmentController(DSLContext dsl) {
-        this.dsl = dsl;
         this.votingEquipmentDao = new VotingEquipmentDao(dsl.configuration());
     }
 
