@@ -87,7 +87,7 @@ const DropBoxBubbleChart = ({ className = "", dropBoxData, isLoading, error}: Dr
 							plugins: {
 								title: {
 									display: true,
-									text: "Republican Vote % vs. Drop Box Voting % (2024)",
+									text: "Republican Vote % vs. Drop Box Voting % (Maryland, 2024)",
 								},
 								tooltip: {
 									callbacks: {
