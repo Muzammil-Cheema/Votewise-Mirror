@@ -3,27 +3,19 @@ class DataInjector:
     Dependency injection container for managing expensive resources.
     Provides lazy loading and caching for database connections and data files.
     """
+
     def __init__(self):
         self._conn = None
-        self._dataframes = {}  # Cache dataframes by year
+        self._dataframes = {}  # Cache EAVS data by year
+        self._extras = {}      # Cache non-EAVS external dataframes
 
     def get_conn(self):
-        """
-        Get database connection, create once and reuse.
-        Returns: psycopg2 connection object
-        """
         if self._conn is None:
             from db_config import connect_db
             self._conn = connect_db()
         return self._conn
 
     def get_eavs_df(self, year: int):
-        """
-        Get EAVS dataframe for a specific year, load once and cache.
-        Args:
-            year: Election year (e.g., 2016, 2020, 2024)
-        Returns: pandas DataFrame with EAVS data
-        """
         if year not in self._dataframes:
             print(f"📥 Loading {year} EAVS data...")
             from eavs import get_eavs
@@ -31,9 +23,21 @@ class DataInjector:
             print(f"✅ {year} EAVS data loaded and cached")
         return self._dataframes[year]
 
+    def get_external_df(self, name: str, loader_func):
+        """
+        Load an arbitrary external dataset (CSV, Excel, DB query, etc.)
+        name: key used to store/cache dataset
+        loader_func: function that returns a pandas DataFrame
+        """
+        if name not in self._extras:
+            print(f"📥 Loading external dataset: {name} ...")
+            self._extras[name] = loader_func()
+            print(f"✅ External dataset '{name}' loaded and cached")
+        return self._extras[name]
+
     def close(self):
-        """Clean up resources - close connection and clear caches"""
         if self._conn:
             self._conn.close()
             self._conn = None
         self._dataframes.clear()
+        self._extras.clear()
