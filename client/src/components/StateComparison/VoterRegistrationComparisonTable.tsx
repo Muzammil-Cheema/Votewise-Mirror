@@ -1,5 +1,5 @@
 import states from "../../data/states.json";
-import { randomFloat } from "../../utils";
+import { randomFloat, formatNumber, formatPercent } from "../../utils/index.ts";
 import Card from "../Card";
 import Table from "../Table";
 

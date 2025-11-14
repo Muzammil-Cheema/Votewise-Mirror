@@ -1,4 +1,4 @@
-import { getChoroplethScale } from "../../utils";
+import { getChoroplethScale } from "../../utils/index.tsx";
 import Card from "../Card";
 import InteractiveMap from "../InteractiveMap";
 
