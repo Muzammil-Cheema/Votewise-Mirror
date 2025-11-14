@@ -1,7 +1,8 @@
 from io import StringIO
-from db_config import load_config
-from tables.create_table import BaseTableCreator
+from create_table import BaseTableCreator
+from data_injector import DataInjector
 import pandas as pd
+
 
 class DropBoxStateComparisonTable(BaseTableCreator):
     columns = {
@@ -10,30 +11,45 @@ class DropBoxStateComparisonTable(BaseTableCreator):
         'State_Full': 'TEXT',
         'State_Abbr': 'VARCHAR(2)',
         'Drop_Box_Voting_Rate': 'DECIMAL(6,4)',
-        'Republican_Voting_Rate': 'DECIMAL(6, 4)'
+        'Republican_Voting_Rate': 'DECIMAL(6,4)'
     }
 
-    def __init__(self):
-        super().__init__("drop_box_state_comparison")
+    def __init__(self, di: DataInjector):
+        super().__init__(di, "drop_box_state_comparison")
 
-    def get_drop_sql(self) -> str:
+    def get_drop_sql(self):
         return f"DROP TABLE IF EXISTS {self.table_name}"
 
-    def get_create_sql(self) -> str:
+    def get_create_sql(self):
         return f"""
             CREATE TABLE {self.table_name} (
                 {', '.join([f"{col} {dtype}" for col, dtype in self.columns.items()])}
             )
         """
 
-    def get_insert_sql(self, cursor, df) -> None:
-        df_copy = df.copy()
-        df_copy = df_copy[list(self.columns.keys())]
+    def insert(self, cursor):
+        # --- Load EAVS 2024 ---
+        eavs_df = self.di.get_eavs_df(2024)
+
+        # --- Load external election results ---
+        election_2024_df = self.di.get_external_df(
+            "election_2024",
+            lambda: pd.read_csv("data/Election_2024.csv")
+        )
+
+        # --- Merge & compute metrics ---
+        merged_df = merger(eavs_df, election_2024_df)
+
+        # Prepare for COPY
+        df_copy = merged_df[list(self.columns.keys())]
         df_copy = df_copy.replace(["Data not available", "Does not apply"], None)
+
         buffer = StringIO()
         df_copy.to_csv(buffer, index=False, header=False)
         buffer.seek(0)
+
         cursor.copy_expert(f"COPY {self.table_name} FROM STDIN WITH CSV", buffer)
+
 
 
 
@@ -100,18 +116,16 @@ def merger(eavs_df: pd.DataFrame, election_2024_df: pd.DataFrame) -> pd.DataFram
     return result
 
 
-def main(config, eavs_df, election_2024_df):
-    if eavs_df is None or eavs_df.empty or election_2024_df is None or election_2024_df.empty:
-        print("❌ Failed to write data: DataFrame(s) is(are) empty or None.")
-        return
+def main(di: DataInjector):
+    table = DropBoxStateComparisonTable(di)
+    table.execute()
 
-    table = DropBoxStateComparisonTable()
-    merged_df = merger(eavs_df, election_2024_df)
-    table.execute(config, merged_df)
 
 if __name__ == "__main__":
-    config = load_config()
-    print("📥 Loading EAVS data and 2024 election data...")
-    eavs_df = pd.read_excel("../data/2024_EAVS.xlsx")
-    election_2024_df = pd.read_csv("../data/Election_2024.csv")
-    main(config, eavs_df, election_2024_df)
+    di = DataInjector()
+    try:
+        main(di)
+    except Exception as e:
+        print("❌ Failed to create drop_box_state_comparison table:", e)
+    finally:
+        di.close()
