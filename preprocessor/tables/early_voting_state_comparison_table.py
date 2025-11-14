@@ -7,6 +7,7 @@ class EarlyVotingStateComparisonTable(BaseTableCreator):
     columns = {
         'State_Full': 'TEXT',
         'State_Abbr': 'VARCHAR(2) PRIMARY KEY',
+        'Early_Voting_Rate': 'DECIMAL(6,4)',
         'Early_Voting_Total': 'INTEGER',
         'In_Person_Early_Voters': 'INTEGER',
         'Mail_In_Voters': 'INTEGER'
@@ -46,25 +47,40 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
     F1d: Mail-in Early Voting
     F1f: In-person Early Voting
     """
-    # Make sure numeric columns are numeric
+    # Ensure numeric columns
     for col in ['F1a', 'F1d', 'F1f']:
         df[col] = pd.to_numeric(df[col], errors='coerce').fillna(0)
 
-    # Group and sum by State
-    grouped = (
-        df.groupby(['State_Full', 'State_Abbr'], as_index=False)[['F1a', 'F1d', 'F1f']]
-        .sum()
-    )
+    # Group and sum by state
+    grouped = df.groupby(
+        ['State_Full', 'State_Abbr'], as_index=False
+    )[['F1a', 'F1d', 'F1f']].sum()
 
-    # Convert sums to int type from float
+    # Convert sums to integers
     grouped[['F1a', 'F1d', 'F1f']] = grouped[['F1a', 'F1d', 'F1f']].astype(int)
+
     # Compute totals
     grouped['Early_Voting_Total'] = grouped['F1d'] + grouped['F1f']
+
+    # Safe calculation of rate
+    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Total'] / grouped['F1a'].replace(0, pd.NA)
+    # Clip between 0 and 1 to prevent out-of-bounds floating errors
+    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Rate'].clip(lower=0, upper=1)
+    grouped['Early_Voting_Rate'] = grouped['Early_Voting_Rate'].fillna(0).round(4)
+
     grouped['In_Person_Early_Voters'] = grouped['F1f']
     grouped['Mail_In_Voters'] = grouped['F1d']
 
-    # Keep only relevant columns
-    result = grouped[['State_Full', 'State_Abbr', 'Early_Voting_Total', 'In_Person_Early_Voters', 'Mail_In_Voters']]
+    # Keep only the relevant columns
+    result = grouped[[
+        'State_Full',
+        'State_Abbr',
+        'Early_Voting_Rate',
+        'Early_Voting_Total',
+        'In_Person_Early_Voters',
+        'Mail_In_Voters'
+    ]]
+
     return result
 
 def main(di):

@@ -3,10 +3,8 @@ import { randomFloat } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 
-const formatNumber = (value: unknown) => (value as number).toLocaleString();
-const formatPercent = (value: unknown) => `${(value as number).toFixed(2)}%`;
 
-// Compare our two chosen Democratic v. Republican states' early voting stats
+// Compare our two chosen Democratic v. Republican states' voter registration stats
 interface VoterRegistrationComparisonTableItem {
 	id: number;
 	state: string;
@@ -28,9 +26,9 @@ const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
 	.map((state, i) => {
 		const VEP = Math.floor(500000 + Math.random() * 2000000);
 		const totalReg = Math.floor(randomFloat(0.29039851, 0.8308914) * VEP);
-		const totalRegPercent = (totalReg / VEP) * 100;
+		const totalRegPercent = (totalReg / VEP);
 		const turnout = Math.floor(randomFloat(0.378319075, 0.728489) * totalReg);
-		const turnoutPercent = (turnout / totalReg) * 100;
+		const turnoutPercent = (turnout / totalReg);
 
 		return {
 			id: i,
@@ -104,8 +102,9 @@ const VoterRegistrationComparisonTable = ({
 };
 
 /* EAVS Columns
-F1a: total votes counted
-F1d: mail-in voting (will count as early)
-F1f: In-person early voting 
+F1a: Total votes cast
+A1a: Total registered voters
+
+VEP:
 */
 export default VoterRegistrationComparisonTable;

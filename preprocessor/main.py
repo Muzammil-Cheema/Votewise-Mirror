@@ -43,6 +43,16 @@ def main():
 
         # Close DI resources
         di.close()
+        from tables import create_pollbook_deletions_table
+        create_pollbook_deletions_table.main(config, eavs_df)
+        from tables import create_mail_ballots_rejected_table
+        create_mail_ballots_rejected_table.main(config, eavs_df)
+        from tables import create_early_voting_state_comparison_table
+        create_early_voting_state_comparison_table.main(config, eavs_df)
+        from tables import create_drop_box_state_comparison_table
+        create_drop_box_state_comparison_table.main(config, eavs_df, election_2024_df)
+        from tables import create_active_voters_table
+        create_active_voters_table.main(config, eavs_df)
 
         # Run jOOQ code generation via gradle
         import subprocess, platform
