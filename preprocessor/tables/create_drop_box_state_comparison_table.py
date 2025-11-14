@@ -3,7 +3,7 @@ from db_config import load_config
 from tables.create_table import BaseTableCreator
 import pandas as pd
 
-class EarlyVotingStateComparisonTable(BaseTableCreator):
+class DropBoxStateComparisonTable(BaseTableCreator):
     columns = {
         'FIPS_Code': 'TEXT PRIMARY KEY',
         'Jurisdiction_Name': 'TEXT',
@@ -49,22 +49,23 @@ def merger(eavs_df: pd.DataFrame, election_2024_df: pd.DataFrame) -> pd.DataFram
 
     # Filter to Maryland only
     eavs_md = eavs_df[eavs_df['State_Abbr'] == 'MD'].copy()
+    election_2024_md = election_2024_df[election_2024_df['state_name'] == "Maryland"].copy()
 
     # Normalize FIPS formats
     eavs_md['FIPS_Code'] = (
         eavs_md['FIPSCode']
         .astype(str)
-        .str.zfill(10)
+        .str.ljust(10, "0")
     )
 
-    election_2024_df['FIPS_Code'] = (
-        election_2024_df['county_fips']
+    election_2024_md['FIPS_Code'] = (
+        election_2024_md['county_fips']
         .astype(str)
-        .str.zfill(10)
+        .str.ljust(10, "0")
     )
 
     # Merge
-    merged_df = eavs_md.merge(election_2024_df[['FIPS_Code', 'per_gop']], on='FIPS_Code', how='left')
+    merged_df = eavs_md.merge(election_2024_md[['FIPS_Code', 'per_gop']], on='FIPS_Code', how='left')
 
     # GOP %
     merged_df['Republican_Voting_Rate'] = (
@@ -104,7 +105,7 @@ def main(config, eavs_df, election_2024_df):
         print("❌ Failed to write data: DataFrame(s) is(are) empty or None.")
         return
 
-    table = EarlyVotingStateComparisonTable()
+    table = DropBoxStateComparisonTable()
     merged_df = merger(eavs_df, election_2024_df)
     table.execute(config, merged_df)
 
