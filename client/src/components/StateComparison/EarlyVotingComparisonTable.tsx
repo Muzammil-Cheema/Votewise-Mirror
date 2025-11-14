@@ -1,4 +1,4 @@
-import { useGetAllComparisons } from "../../api/comparison-controller/comparison-controller";
+import type { EarlyVotingStateComparison } from "../../api/openAPIDefinition.schemas";
 import statesMetadata from "../../data/statesMetadata.json";
 import { capitalizeWords } from "../../utils";
 import { formatNumber, formatPercent } from "../../utils";
@@ -44,15 +44,17 @@ const democrat = statesMetadata.votingAnalysisDemocrat.toUpperCase();
 const republican = statesMetadata.votingAnalysisRepublican.toUpperCase();
 interface EarlyVotingComparisonTableProps {
 	className?: string;
+	earlyVotingData?: EarlyVotingStateComparison[];
+	isLoading: boolean;
+	error: unknown
 }
 
 const EarlyVotingComparisonTable = ({
-	className = "",
+	className = "", earlyVotingData, isLoading, error
 }: EarlyVotingComparisonTableProps) => {
-	const { data, isLoading, error } = useGetAllComparisons();
-	console.log(data)
-	console.log(statesMetadata.votingAnalysisDemocrat.toUpperCase())
-	const filteredData = data?.filter((state) => state.stateFull?.toUpperCase() === republican || state.stateFull?.toUpperCase() === democrat )
+	const filteredData = (earlyVotingData ?? []).filter((state) => 
+		state.stateFull?.toUpperCase() === republican || 
+		state.stateFull?.toUpperCase() === democrat)
 
 	return (
 		<Card
