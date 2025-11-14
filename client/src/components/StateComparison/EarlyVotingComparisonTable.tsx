@@ -1,7 +1,5 @@
 import states from "../../data/states.json";
-import { randomFloat } from "../../utils";
-import type { EarlyVotingStateComparison } from "../../api/openAPIDefinition.schemas";
-import statesMetadata from "../../data/statesMetadata.json";
+import type { EarlyVotingStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 import { capitalizeWords } from "../../utils";
 import { formatNumber, formatPercent } from "../../utils";
 import Card from "../Card";
@@ -42,8 +40,8 @@ import Table from "../Table";
 // 		};
 // 	});
 
-const democrat = statesMetadata.votingAnalysisDemocrat.toUpperCase();
-const republican = statesMetadata.votingAnalysisRepublican.toUpperCase();
+const democrat = states.votingAnalysisDemocrat;
+const republican = states.votingAnalysisRepublican;
 interface EarlyVotingComparisonTableProps {
 	className?: string;
 	earlyVotingData?: EarlyVotingStateComparison[];
@@ -55,8 +53,9 @@ const EarlyVotingComparisonTable = ({
 	className = "", earlyVotingData, isLoading, error
 }: EarlyVotingComparisonTableProps) => {
 	const filteredData = (earlyVotingData ?? []).filter((state) =>
-		state.stateFull?.toUpperCase() === republican ||
-		state.stateFull?.toUpperCase() === democrat)
+		state.stateAbbr?.toUpperCase() === republican ||
+		state.stateAbbr?.toUpperCase() === democrat)
+	console.log(earlyVotingData)
 
 	return (
 		<Card

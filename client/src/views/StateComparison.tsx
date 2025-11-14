@@ -1,4 +1,4 @@
-import { useGetAllComparisons } from "../api/comparison-controller/comparison-controller";
+import { useGetAllComparisons } from "../api/votewise/comparison-controller/comparison-controller";
 import DropBoxBubbleChart from "../components/StateComparison/DropBoxBubbleChart";
 import EarlyVotingComparisonTable from "../components/StateComparison/EarlyVotingComparisonTable";
 import VoterRegistrationComparisonTable from "../components/StateComparison/VoterRegistrationComparisonTable";

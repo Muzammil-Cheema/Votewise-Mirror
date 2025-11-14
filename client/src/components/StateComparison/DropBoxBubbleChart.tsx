@@ -1,7 +1,7 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
 import Card from "../Card";
-import type { DropBoxStateComparison } from "../../api/openAPIDefinition.schemas";
+import type { DropBoxStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 
 // // Each EAVS geographic unit (e.g., county)
 // interface DropBoxUnitData {
@@ -95,9 +95,9 @@ const DropBoxBubbleChart = ({ className = "", dropBoxData, isLoading, error}: Dr
 											const p = context.raw as BubbleDataPoint & {
 												county: string;
 											};
-											return `${p.county}: GOP=${p.x.toFixed(
+											return `${p.county}: GOP=${p.x?.toFixed(
 												2,
-											)}%, Drop Box=${p.y.toFixed(2)}%`;
+											)}%, Drop Box=${p.y?.toFixed(2)}%`;
 										},
 									},
 								},
