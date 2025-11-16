@@ -1,4 +1,3 @@
-from turtle import pd
 import pandas as pd
 from data_injector import download_file
 
@@ -35,11 +34,11 @@ def get_eavs(year: int = 2024):
         urls = year_urls[year]
         download_file(
             url=urls["codebook"],
-            filename=f"{year}_EAVS_Codebook.xlsx"
+            path=f"{year}_EAVS_Codebook.xlsx"
         )
         download_file(
             url=urls["data"],
-            filename=f"{year}_EAVS.xlsx"
+            path=f"{year}_EAVS.xlsx"
         )
 
         df = pd.read_excel(f"./data/{year}_EAVS.xlsx", dtype={'FIPSCode': str})
@@ -69,5 +68,5 @@ def get_eavs(year: int = 2024):
 
         return df
     except Exception as e:
-        print(f"❌ Failed to download or load {year} EAVS data: {e}")
+        print(f"[-] Failed to download or load {year} EAVS data: {e}")
         raise

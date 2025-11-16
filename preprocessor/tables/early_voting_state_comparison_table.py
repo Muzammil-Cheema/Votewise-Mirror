@@ -5,8 +5,7 @@ import pandas as pd
 
 class EarlyVotingStateComparisonTable(BaseTableCreator):
     columns = {
-        'State_Full': 'TEXT',
-        'State_Abbr': 'VARCHAR(2) PRIMARY KEY',
+        'State_Abbr': 'VARCHAR(2) PRIMARY KEY REFERENCES states(State_Abbr)',
         'Early_Voting_Rate': 'DECIMAL(6,4)',
         'Early_Voting_Total': 'INTEGER',
         'In_Person_Early_Voters': 'INTEGER',
@@ -71,9 +70,8 @@ def aggregate_by_state(df: pd.DataFrame) -> pd.DataFrame:
     grouped['In_Person_Early_Voters'] = grouped['F1f']
     grouped['Mail_In_Voters'] = grouped['F1d']
 
-    # Keep only the relevant columns
+    # Keep only the relevant columns (removed State_Full)
     result = grouped[[
-        'State_Full',
         'State_Abbr',
         'Early_Voting_Rate',
         'Early_Voting_Total',
@@ -94,6 +92,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create early_voting_state_comparison table:", e)
+        print("[-] Failed to create early_voting_state_comparison table:", e)
     finally:
         di.close()

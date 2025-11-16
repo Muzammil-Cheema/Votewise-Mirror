@@ -15,17 +15,9 @@ class VotingEquipmentTable(BaseTableCreator):
             'type': 'TEXT',
             'eavs': 'FIPSCode'
         },
-        'Jurisdiction_Name': {
-            'type': 'TEXT',
-            'eavs': 'Jurisdiction_Name'
-        },
-        'State_Full': {
-            'type': 'TEXT',
-            'eavs': 'State_Full'
-        },
-        'State_Abbr': {
-            'type': 'VARCHAR(2)',
-            'eavs': 'State_Abbr'
+        'Year': {
+            'type': 'INTEGER',
+            'eavs': None  # Added programmatically
         },
         'Type': { # DRE no VVPAT, Optical Scan, etc.
             'type': 'TEXT',
@@ -44,7 +36,8 @@ class VotingEquipmentTable(BaseTableCreator):
         return f"""
             CREATE TABLE {self.table_name} (
                 ID SERIAL PRIMARY KEY,
-                {', '.join([f"{col} {v['type']}" for col, v in self.columns.items()])}
+                {', '.join([f"{col} {v['type']}" for col, v in self.columns.items()])},
+                FOREIGN KEY (FIPS_Code, Year) REFERENCES jurisdictions(FIPS_Code, Year)
             )
         """
     
@@ -92,9 +85,7 @@ class VotingEquipmentTable(BaseTableCreator):
 
         for _, row in df_orig.iterrows():
             fips_code = row.get('FIPSCode')
-            jurisdiction_name = row.get('Jurisdiction_Name')
-            state_full = row.get('State_Full')
-            state_abbr = row.get('State_Abbr')
+            year = 2024
 
             # Process each equipment type
             for eq_type in equipment_types:
@@ -145,9 +136,7 @@ class VotingEquipmentTable(BaseTableCreator):
 
                             all_rows.append({
                                 'FIPS_Code': fips_code,
-                                'Jurisdiction_Name': jurisdiction_name,
-                                'State_Full': state_full,
-                                'State_Abbr': state_abbr,
+                                'Year': year,
                                 'Type': type_name,
                                 'Make_And_Model': make_model,
                                 'Quantity': quantity
@@ -193,6 +182,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create voting_equipment table:", e)
+        print("[-] Failed to create voting_equipment table:", e)
     finally:
         di.close()

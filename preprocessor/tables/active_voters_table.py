@@ -12,18 +12,6 @@ class ActiveVotersTable(BaseTableCreator):
             'type': 'INTEGER',
             'eavs': None  # Added programmatically
         },
-        'Jurisdiction_Name': {
-            'type': 'TEXT',
-            'eavs': 'Jurisdiction_Name'
-        },
-        'State_Full': {
-            'type': 'TEXT',
-            'eavs': 'State_Full'
-        },
-        'State_Abbr': {
-            'type': 'VARCHAR(2)',
-            'eavs': 'State_Abbr'
-        },
         'Total_Registered_Voters': {
             'type': 'INTEGER',
             'eavs': 'A1a'
@@ -62,7 +50,8 @@ class ActiveVotersTable(BaseTableCreator):
         return f"""
             CREATE TABLE {self.table_name} (
                 {', '.join([f"{col} {v['type']}" for col, v in self.columns.items()])},
-                PRIMARY KEY (FIPS_Code, Year)
+                PRIMARY KEY (FIPS_Code, Year),
+                FOREIGN KEY (FIPS_Code, Year) REFERENCES jurisdictions(FIPS_Code, Year)
             )
         """
     
@@ -108,15 +97,11 @@ class ActiveVotersTable(BaseTableCreator):
             df_copy = df_copy[[*self.columns.keys()]]
 
             # Handle duplicate FIPS_Code + Year by aggregating
-            # Group by FIPS_Code and Year, summing numeric columns and taking first non-null for text columns
+            # Group by FIPS_Code and Year, summing numeric columns
             numeric_cols = ['Total_Registered_Voters', 'Total_Active_Voters', 'Total_Inactive_Voters', 'Other']
-            text_cols = ['Jurisdiction_Name', 'State_Full', 'State_Abbr']
 
             # Define aggregation rules
             agg_dict = {col: 'sum' for col in numeric_cols if col in df_copy.columns}
-            for col in text_cols:
-                if col in df_copy.columns:
-                    agg_dict[col] = 'first'
 
             # Group by FIPS_Code and Year
             df_copy = df_copy.groupby(['FIPS_Code', 'Year'], as_index=False).agg(agg_dict)
@@ -141,6 +126,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create active_voters table:", e)
+        print("[-] Failed to create active_voters table:", e)
     finally:
         di.close()

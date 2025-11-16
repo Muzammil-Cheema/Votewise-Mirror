@@ -10,7 +10,7 @@ def recreate_db():
         print(f"ℹ️ Dropped database {db_name} if it existed.")
 
         cur.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
-        print(f"✅ Created database {db_name}!")
+        print(f"[+] Created database {db_name}!")
 
 def main():
     parser = argparse.ArgumentParser(description="VoteWise data preprocessor")
@@ -28,6 +28,12 @@ def main():
         di = DataInjector()
 
         # Import and run table creation scripts
+        # Create normalized tables first (States -> Jurisdictions -> others)
+        from tables import states_table
+        states_table.main(di)
+        from tables import jurisdictions_table
+        jurisdictions_table.main(di)
+
         from tables import pollbook_deletions_table
         pollbook_deletions_table.main(di)
         from tables import mail_ballots_rejected_table
@@ -49,18 +55,15 @@ def main():
         di.close()
 
         # Run jOOQ code generation via gradle
-        import subprocess, platform
-        print("\n🔄 Running jOOQ code generation...")
-        gradlew = "gradlew.bat" if platform.system() == "Windows" else "./gradlew"
-        result = subprocess.run([gradlew, "generateJooq"], cwd="../server", shell=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        from scripts import generate_jooq
+        generate_jooq.run()
 
-        if result.returncode == 0:
-            print("✅ jOOQ code generation completed successfully!")
-        else:
-            print("❌ jOOQ code generation failed!")
+        # Generate ER diagram
+        from scripts import generate_er_diagram
+        generate_er_diagram.run()
 
     except Exception as e:
-        print("❌ Database operation failed:", e)
+        print("[-] Database operation failed:", e)
 
 if __name__ == "__main__":
     main()

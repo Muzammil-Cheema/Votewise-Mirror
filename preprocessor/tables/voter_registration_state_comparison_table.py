@@ -6,8 +6,7 @@ import pandas as pd
 
 class VoterRegistrationStateComparisonTable(BaseTableCreator):
     columns = {
-        'State_Full': 'TEXT',
-        'State_Abbr': 'VARCHAR(2) PRIMARY KEY',
+        'State_Abbr': 'VARCHAR(2) PRIMARY KEY REFERENCES states(State_Abbr)',
         'Eligible_Voters': "INTEGER",
         'Registered_Voters': 'INTEGER',
         'Registration_Rate': 'DECIMAL(6, 4)',
@@ -75,9 +74,8 @@ def aggregate_and_merge(eavs_df: pd.DataFrame, uf_df: pd.DataFrame) -> pd.DataFr
     merged_df['Registration_Rate'] = ((merged_df['Registered_Voters'] / merged_df['Eligible_Voters']).
                                       clip(lower=0, upper=1).round(4))
 
-    # Keep only the relevant columns
+    # Keep only the relevant columns (removed State_Full)
     result = merged_df[[
-        'State_Full',
         'State_Abbr',
         'Eligible_Voters',
         'Registered_Voters',
@@ -97,6 +95,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to voter_registration_state_comparison table:", e)
+        print("[-] Failed to voter_registration_state_comparison table:", e)
     finally:
         di.close()

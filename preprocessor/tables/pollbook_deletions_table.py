@@ -5,20 +5,12 @@ from data_injector import DataInjector
 class PollbookDeletionsTable(BaseTableCreator):
     columns = {
         'FIPS_Code': {
-            'type': 'TEXT PRIMARY KEY',
+            'type': 'TEXT',
             'eavs': 'FIPSCode'
         },
-        'Jurisdiction_Name': {
-            'type': 'TEXT',
-            'eavs': 'Jurisdiction_Name'
-        },
-        'State_Full': {
-            'type': 'TEXT',
-            'eavs': 'State_Full'
-        },
-        'State_Abbr': {
-            'type': 'VARCHAR(2)',
-            'eavs': 'State_Abbr'
+        'Year': {
+            'type': 'INTEGER',
+            'eavs': None  # Added programmatically
         },
         'Total_Removed': {
             'type': 'INTEGER',
@@ -63,7 +55,9 @@ class PollbookDeletionsTable(BaseTableCreator):
     def get_create_sql(self) -> str:
         return f"""
             CREATE TABLE {self.table_name} (
-                {', '.join([f"{col} {v['type']}" for col, v in self.columns.items()])}
+                {', '.join([f"{col} {v['type']}" for col, v in self.columns.items()])},
+                PRIMARY KEY (FIPS_Code, Year),
+                FOREIGN KEY (FIPS_Code, Year) REFERENCES jurisdictions(FIPS_Code, Year)
             )
         """
     
@@ -73,8 +67,12 @@ class PollbookDeletionsTable(BaseTableCreator):
 
         # Copy source df to avoid modifying the original
         df_copy = df.copy()
+
+        # Add year column
+        df_copy['Year'] = 2024
+
         # Rename columns based on eavs mapping
-        df_copy.rename(columns={v['eavs']: k for k, v in self.columns.items()}, inplace=True)
+        df_copy.rename(columns={v['eavs']: k for k, v in self.columns.items() if v['eavs'] is not None}, inplace=True)
         # Keep only the relevant columns
         df_copy = df_copy[[
             *self.columns.keys()
@@ -96,6 +94,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create pollbook_deletions table:", e)
+        print("[-] Failed to create pollbook_deletions table:", e)
     finally:
         di.close()

@@ -6,10 +6,8 @@ import pandas as pd
 
 class DropBoxStateComparisonTable(BaseTableCreator):
     columns = {
-        'FIPS_Code': 'TEXT PRIMARY KEY',
-        'Jurisdiction_Name': 'TEXT',
-        'State_Full': 'TEXT',
-        'State_Abbr': 'VARCHAR(2)',
+        'FIPS_Code': 'TEXT',
+        'Year': 'INTEGER',
         'Drop_Box_Voting_Rate': 'DECIMAL(6,4)',
         'Republican_Voting_Rate': 'DECIMAL(6,4)'
     }
@@ -23,7 +21,9 @@ class DropBoxStateComparisonTable(BaseTableCreator):
     def get_create_sql(self):
         return f"""
             CREATE TABLE {self.table_name} (
-                {', '.join([f"{col} {dtype}" for col, dtype in self.columns.items()])}
+                {', '.join([f"{col} {dtype}" for col, dtype in self.columns.items()])},
+                PRIMARY KEY (FIPS_Code, Year),
+                FOREIGN KEY (FIPS_Code, Year) REFERENCES jurisdictions(FIPS_Code, Year)
             )
         """
 
@@ -100,12 +100,13 @@ def merger(eavs_df: pd.DataFrame, election_2024_df: pd.DataFrame) -> pd.DataFram
         .round(4)
     )
 
-    # Final fields for DB
+    # Add year column
+    merged_df['Year'] = 2024
+
+    # Final fields for DB (removed Jurisdiction_Name, State_Full, State_Abbr)
     result = merged_df[[
         "FIPS_Code",
-        "Jurisdiction_Name",
-        "State_Full",
-        "State_Abbr",
+        "Year",
         "Drop_Box_Voting_Rate",
         "Republican_Voting_Rate"
     ]]
@@ -123,6 +124,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("❌ Failed to create drop_box_state_comparison table:", e)
+        print("[-] Failed to create drop_box_state_comparison table:", e)
     finally:
         di.close()

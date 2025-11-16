@@ -1,25 +1,30 @@
 import os
 import requests
 
-def download_file(url: str, filename: str, folder: str = "data"):
-    # Ensure folder exists
-    os.makedirs(folder, exist_ok=True)
-    filepath = os.path.join(folder, filename)
+def download_file(url: str, path: str, folder: str = "data"):
+    # Check if filename_or_filepath is an absolute path or just a filename
+    if os.path.isabs(path):
+        filepath = path
+        os.makedirs(os.path.dirname(filepath), exist_ok=True)
+    else:
+        # Ensure folder exists
+        os.makedirs(folder, exist_ok=True)
+        filepath = os.path.join(folder, path)
 
     # Skip if already downloaded
     if os.path.exists(filepath):
-        print(f"✅ File already exists: {filepath}")
+        print(f"[+] File already exists: {filepath}")
         return filepath
 
     # Download the file
-    print(f"⬇️ Downloading {filename}...")
+    print(f"[>] Downloading {os.path.basename(filepath)}...")
     with requests.get(url, stream=True) as r:
         r.raise_for_status()
         with open(filepath, "wb") as f:
             for chunk in r.iter_content(chunk_size=8192):
                 f.write(chunk)
 
-    print(f"✅ Download complete: {filepath}")
+    print(f"[+] Download complete: {filepath}")
     return filepath
 
 class DataInjector:
@@ -41,23 +46,23 @@ class DataInjector:
 
     def get_eavs_df(self, year: int):
         if year not in self._dataframes:
-            print(f"📥 Loading {year} EAVS data...")
+            print(f"[>] Loading {year} EAVS data...")
             from eavs import get_eavs
             self._dataframes[year] = get_eavs(year)
-            print(f"✅ {year} EAVS data loaded and cached")
+            print(f"[+] {year} EAVS data loaded and cached")
         return self._dataframes[year]
     
     def get_elections_2024_df(self):
         download_file(
             "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/refs/heads/master/2024_US_County_Level_Presidential_Results.csv",
-            filename="Election_2024.csv"
+            path="Election_2024.csv"
         )
         
         if "election_2024" not in self._extras:
-            print("📥 Loading 2024 election results data...")
+            print("[>] Loading 2024 election results data...")
             import pandas as pd
             self._extras["election_2024"] = pd.read_csv("data/Election_2024.csv")
-            print("✅ 2024 election results data loaded and cached")
+            print("[+] 2024 election results data loaded and cached")
 
         return self._extras["election_2024"]
 
@@ -68,9 +73,9 @@ class DataInjector:
         loader_func: function that returns a pandas DataFrame
         """
         if name not in self._extras:
-            print(f"📥 Loading external dataset: {name} ...")
+            print(f"[>] Loading external dataset: {name} ...")
             self._extras[name] = loader_func()
-            print(f"✅ External dataset '{name}' loaded and cached")
+            print(f"[+] External dataset '{name}' loaded and cached")
         return self._extras[name]
 
     def close(self):
