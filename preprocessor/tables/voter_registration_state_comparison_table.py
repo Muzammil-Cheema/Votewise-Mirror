@@ -18,6 +18,15 @@ class VoterRegistrationStateComparisonTable(BaseTableCreator):
     def __init__(self, di: DataInjector):
         super().__init__(di, "voter_registration_state_comparison")
 
+    def get_drop_sql(self):
+        return f"DROP TABLE IF EXISTS {self.table_name}"
+    def get_create_sql(self):
+        return f"""
+            CREATE TABLE {self.table_name} (
+                {', '.join([f"{col} {dtype}" for col, dtype in self.columns.items()])}
+            )
+        """
+
     def insert(self, cursor) -> None:
         eavs_df = self.di.get_eavs_df(2024)
         uf_df = self.di.get_external_df('voter_registration_2024',lambda: pd.read_csv(download_file(

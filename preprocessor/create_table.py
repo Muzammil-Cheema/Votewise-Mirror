@@ -13,15 +13,13 @@ class BaseTableCreator(ABC):
         self.di = di
         self.table_name = table_name
 
-    def get_drop_sql(self):
-        return f"DROP TABLE IF EXISTS {self.table_name}"
+    @abstractmethod
+    def get_drop_sql(self) -> str:
+        pass
 
-    def get_create_sql(self):
-        return f"""
-            CREATE TABLE {self.table_name} (
-                {', '.join([f"{col} {dtype}" for col, dtype in self.columns.items()])}
-            )
-        """
+    @abstractmethod
+    def get_create_sql(self) -> str:
+        pass
 
     @abstractmethod
     def insert(self, cursor) -> None:
