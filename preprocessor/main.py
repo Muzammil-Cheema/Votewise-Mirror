@@ -42,7 +42,8 @@ def main():
         early_voting_state_comparison_table.main(di)
         from tables import drop_box_state_comparison_table
         drop_box_state_comparison_table.main(di)
-        # from tables import voter_registration_state_comparison_table
+        from tables import voter_registration_state_comparison_table
+        voter_registration_state_comparison_table.main(di)
 
         # Close DI resources
         di.close()
