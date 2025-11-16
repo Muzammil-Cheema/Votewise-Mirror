@@ -1,9 +1,12 @@
 import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
-import { formatNumber, formatPercent, capitalizeWords } from "../../utils/index.ts";
+import {
+	capitalizeWords,
+	formatNumber,
+	formatPercent,
+} from "../../utils/index.ts";
 import Card from "../Card";
 import Table from "../Table";
-
 
 // // Compare our two chosen Democratic v. Republican states' voter registration stats
 // interface VoterRegistrationComparisonTableItem {
@@ -44,15 +47,22 @@ import Table from "../Table";
 
 interface VoterRegistrationComparisonTableProps {
 	className?: string;
-	voterRegistration?: VoterRegistrationStateComparison[]
-	isLoading: boolean
-	error: unknown
+	voterRegistration?: VoterRegistrationStateComparison[];
+	isLoading: boolean;
+	error: unknown;
 }
 
-const VoterRegistrationComparisonTable = ({className = "", voterRegistration, isLoading, error}: VoterRegistrationComparisonTableProps) => {
-	const filteredData = (voterRegistration ?? []).filter((state) => 
-	state.stateAbbr === states.votingAnalysisDemocrat || 
-	state.stateAbbr === states.votingAnalysisRepublican)
+const VoterRegistrationComparisonTable = ({
+	className = "",
+	voterRegistration,
+	isLoading,
+	error,
+}: VoterRegistrationComparisonTableProps) => {
+	const filteredData = (voterRegistration ?? []).filter(
+		(state) =>
+			state.stateAbbr === states.votingAnalysisDemocrat ||
+			state.stateAbbr === states.votingAnalysisRepublican,
+	);
 	return (
 		<Card
 			className={className}
@@ -89,15 +99,25 @@ const VoterRegistrationComparisonTable = ({className = "", voterRegistration, is
 							voterTurnoutRate: formatPercent,
 						}}
 					/>
-				</>	
+				</>
 			}
 			title="Voter Registration Comparison"
 			description={
 				<>
 					A comparison of voter registration statistics between a Republican
-					dominated state ({states.names[states.votingAnalysisRepublican as keyof typeof states.names]}) and a Democrat
-					dominated state ({states.names[states.votingAnalysisDemocrat as keyof typeof states.names]}). We use voter
-					age population (VAP) numbers from the{" "}
+					dominated state (
+					{
+						states.names[
+							states.votingAnalysisRepublican as keyof typeof states.names
+						]
+					}
+					) and a Democrat dominated state (
+					{
+						states.names[
+							states.votingAnalysisDemocrat as keyof typeof states.names
+						]
+					}
+					). We use voter age population (VAP) numbers from the{" "}
 					<a
 						className="link"
 						href="https://election.lab.ufl.edu/2024-general-election-turnout/"

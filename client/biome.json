@@ -29,21 +29,9 @@
 		}
 	},
 	"html": {
-		"experimentalFullSupportEnabled": true,
-		"formatter": {
-			"enabled": true
-		},
-		"linter": {
-			"enabled": true
-		}
+		"experimentalFullSupportEnabled": true
 	},
 	"css": {
-		"formatter": {
-			"enabled": true
-		},
-		"linter": {
-			"enabled": true
-		},
 		"parser": {
 			"tailwindDirectives": true
 		}

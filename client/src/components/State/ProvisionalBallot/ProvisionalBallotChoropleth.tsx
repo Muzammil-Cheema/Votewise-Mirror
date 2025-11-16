@@ -1,6 +1,9 @@
 import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import { type BrewerPaletteName, getChoroplethScale } from "../../../utils/index.tsx";
+import {
+	type BrewerPaletteName,
+	getChoroplethScale,
+} from "../../../utils/index.tsx";
 import Card from "../../Card";
 import InteractiveMap from "../../InteractiveMap";
 

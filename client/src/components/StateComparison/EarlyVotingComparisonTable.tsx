@@ -1,7 +1,6 @@
-import states from "../../data/states.json";
 import type { EarlyVotingStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
-import { capitalizeWords } from "../../utils";
-import { formatNumber, formatPercent } from "../../utils";
+import states from "../../data/states.json";
+import { capitalizeWords, formatNumber, formatPercent } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 
@@ -46,16 +45,21 @@ interface EarlyVotingComparisonTableProps {
 	className?: string;
 	earlyVotingData?: EarlyVotingStateComparison[];
 	isLoading: boolean;
-	error: unknown
+	error: unknown;
 }
 
 const EarlyVotingComparisonTable = ({
-	className = "", earlyVotingData, isLoading, error
+	className = "",
+	earlyVotingData,
+	isLoading,
+	error,
 }: EarlyVotingComparisonTableProps) => {
-	const filteredData = (earlyVotingData ?? []).filter((state) =>
-		state.stateAbbr?.toUpperCase() === republican ||
-		state.stateAbbr?.toUpperCase() === democrat)
-	console.log(earlyVotingData)
+	const filteredData = (earlyVotingData ?? []).filter(
+		(state) =>
+			state.stateAbbr?.toUpperCase() === republican ||
+			state.stateAbbr?.toUpperCase() === democrat,
+	);
+	console.log(earlyVotingData);
 
 	return (
 		<Card
@@ -64,7 +68,9 @@ const EarlyVotingComparisonTable = ({
 				<>
 					{isLoading && <div>Loading...</div>}
 					{!!error && <div>Error loading data.</div>}
-					{filteredData && filteredData.length === 0 && <div>No data available.</div>}
+					{filteredData && filteredData.length === 0 && (
+						<div>No data available.</div>
+					)}
 					{filteredData && filteredData.length > 0 && (
 						<Table
 							fields={[

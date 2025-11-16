@@ -1,5 +1,5 @@
 export function capitalizeWords(str: unknown) {
-	return (str as String)
+	return (str as string)
 		.toLowerCase()
 		.split(" ")
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
@@ -7,10 +7,12 @@ export function capitalizeWords(str: unknown) {
 }
 
 export function randomFloat(a: number, b: number): number {
-  return Math.random() * (b - a) + a;
+	return Math.random() * (b - a) + a;
 }
 
-export function formatNumber(value: unknown) {return (value as number).toLocaleString()};
-export function formatPercent(value: unknown) {return `${((value as number) * 100).toFixed(2)}%`};
-
-
+export function formatNumber(value: unknown) {
+	return (value as number).toLocaleString();
+}
+export function formatPercent(value: unknown) {
+	return `${((value as number) * 100).toFixed(2)}%`;
+}
