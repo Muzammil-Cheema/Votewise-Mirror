@@ -9,7 +9,11 @@ const StateComparison = () => {
 	return (
 		<div className="p-4 flex gap-4 flex-col h-full overflow-auto">
 			<div className="flex gap-4">
-				<VoterRegistrationComparisonTable />
+				<VoterRegistrationComparisonTable 
+				voterRegistration={data?.voterRegistration}
+				isLoading={isLoading}
+				error={error}
+				/>
 				<EarlyVotingComparisonTable 
 				earlyVotingData={data?.earlyVotingData}
 				isLoading={isLoading}

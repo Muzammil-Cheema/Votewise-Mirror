@@ -1,85 +1,95 @@
+import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
-import { randomFloat, formatNumber, formatPercent } from "../../utils/index.ts";
+import { randomFloat, formatNumber, formatPercent, capitalizeWords } from "../../utils/index.ts";
 import Card from "../Card";
 import Table from "../Table";
 
 
-// Compare our two chosen Democratic v. Republican states' voter registration stats
-interface VoterRegistrationComparisonTableItem {
-	id: number;
-	state: string;
-	VEP: number;
-	totalReg: number;
-	totalRegPercent: number;
-	turnout: number;
-	turnoutPercent: number;
-}
+// // Compare our two chosen Democratic v. Republican states' voter registration stats
+// interface VoterRegistrationComparisonTableItem {
+// 	id: number;
+// 	state: string;
+// 	VEP: number;
+// 	totalReg: number;
+// 	totalRegPercent: number;
+// 	turnout: number;
+// 	turnoutPercent: number;
+// }
 
-const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
-	states.names,
-)
-	.filter(
-		(state) =>
-			state === states.votingAnalysisDemocrat ||
-			state === states.votingAnalysisRepublican,
-	)
-	.map((state, i) => {
-		const VEP = Math.floor(500000 + Math.random() * 2000000);
-		const totalReg = Math.floor(randomFloat(0.29039851, 0.8308914) * VEP);
-		const totalRegPercent = (totalReg / VEP);
-		const turnout = Math.floor(randomFloat(0.378319075, 0.728489) * totalReg);
-		const turnoutPercent = (turnout / totalReg);
+// const fakeData: VoterRegistrationComparisonTableItem[] = Object.keys(
+// 	states.names,
+// )
+// 	.filter(
+// 		(state) =>
+// 			state === states.votingAnalysisDemocrat ||
+// 			state === states.votingAnalysisRepublican,
+// 	)
+// 	.map((state, i) => {
+// 		const VEP = Math.floor(500000 + Math.random() * 2000000);
+// 		const totalReg = Math.floor(randomFloat(0.29039851, 0.8308914) * VEP);
+// 		const totalRegPercent = (totalReg / VEP);
+// 		const turnout = Math.floor(randomFloat(0.378319075, 0.728489) * totalReg);
+// 		const turnoutPercent = (turnout / totalReg);
 
-		return {
-			id: i,
-			state,
-			VEP,
-			totalReg,
-			totalRegPercent,
-			turnout,
-			turnoutPercent,
-		};
-	});
+// 		return {
+// 			id: i,
+// 			state,
+// 			VEP,
+// 			totalReg,
+// 			totalRegPercent,
+// 			turnout,
+// 			turnoutPercent,
+// 		};
+// 	});
 
 interface VoterRegistrationComparisonTableProps {
 	className?: string;
+	voterRegistration?: VoterRegistrationStateComparison[]
+	isLoading: boolean
+	error: unknown
 }
 
-const VoterRegistrationComparisonTable = ({
-	className = "",
-}: VoterRegistrationComparisonTableProps) => {
+const VoterRegistrationComparisonTable = ({className = "", voterRegistration, isLoading, error}: VoterRegistrationComparisonTableProps) => {
+	const filteredData = (voterRegistration ?? []).filter((state) => 
+	state.stateAbbr === states.votingAnalysisDemocrat || 
+	state.stateAbbr === states.votingAnalysisRepublican)
 	return (
 		<Card
 			className={className}
 			feature={
-				<Table
-					fields={[
-						"state",
-						"VEP",
-						"totalReg",
-						"totalRegPercent",
-						"turnout",
-						"turnoutPercent",
-					]}
-					headers={{
-						state: "State",
-						VEP: "Voting Eligible Population",
-						totalReg: "Total Registered Voters",
-						totalRegPercent: "Voter Registration Rate",
-						turnout: "Voter Turnout Total",
-						turnoutPercent: "Voter Turnout Rate",
-					}}
-					data={fakeData}
-					rowKey={"id"}
-					pageSize={2}
-					renderers={{
-						VEP: formatNumber,
-						totalReg: formatNumber,
-						totalRegPercent: formatPercent,
-						turnout: formatNumber,
-						turnoutPercent: formatPercent,
-					}}
-				/>
+				<>
+					{isLoading && <div>Loading...</div>}
+					{error && <div>Error loading data</div>}
+					<Table
+						fields={[
+							"stateFull",
+							"eligibleVoters",
+							"registeredVoters",
+							"registrationRate",
+							"voterTurnout",
+							"voterTurnoutRate",
+						]}
+						headers={{
+							stateFull: "State",
+							eligibleVoters: "Voting Age Population",
+							registeredVoters: "Total Registered Voters",
+							registrationRate: "Voter Registration Rate",
+							voterTurnout: "Voter Turnout",
+							voterTurnoutRate: "Voter Turnout Rate",
+						}}
+						data={filteredData}
+						rowKey={"stateAbbr"}
+						pageSize={2}
+						renderers={{
+							stateFull: capitalizeWords,
+							eligibleVoters: formatNumber,
+							registeredVoters: formatNumber,
+							registrationRate: formatPercent,
+							voterTurnout: formatNumber,
+							voterTurnoutRate: formatPercent,
+						}}
+					/>
+				</>	
 			}
 			title="Voter Registration Comparison"
 			description={
@@ -105,6 +115,7 @@ const VoterRegistrationComparisonTable = ({
 F1a: Total votes cast
 A1a: Total registered voters
 
-VEP:
+UF election project
+VEP: 
 */
 export default VoterRegistrationComparisonTable;

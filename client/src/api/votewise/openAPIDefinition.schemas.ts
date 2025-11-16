@@ -36,6 +36,17 @@ export interface EarlyVotingStateComparison {
 export interface StateComparisonData {
 	earlyVotingData?: EarlyVotingStateComparison[];
 	dropBoxData?: DropBoxStateComparison[];
+	voterRegistration?: VoterRegistrationStateComparison[];
+}
+
+export interface VoterRegistrationStateComparison {
+	stateFull?: string;
+	stateAbbr?: string;
+	eligibleVoters?: number;
+	registeredVoters?: number;
+	registrationRate?: number;
+	voterTurnout?: number;
+	voterTurnoutRate?: number;
 }
 
 export interface ProvisionalBallots {
