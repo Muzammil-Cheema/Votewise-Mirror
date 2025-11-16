@@ -86,7 +86,7 @@ const EarlyVotingComparisonTable = ({
 							pageSize={2}
 							renderers={{
 								earlyVotingRate: formatPercent,
-								stateFull: (value: unknown) => capitalizeWords(value as string),
+								stateFull: capitalizeWords,
 								earlyVotingTotal: formatNumber,
 								inPersonEarlyVoters: formatNumber,
 								mailInVoters: formatNumber,
