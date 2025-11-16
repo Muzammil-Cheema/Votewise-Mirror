@@ -1,6 +1,6 @@
 import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
-import { randomFloat, formatNumber, formatPercent, capitalizeWords } from "../../utils/index.ts";
+import { formatNumber, formatPercent, capitalizeWords } from "../../utils/index.ts";
 import Card from "../Card";
 import Table from "../Table";
 
@@ -95,9 +95,9 @@ const VoterRegistrationComparisonTable = ({className = "", voterRegistration, is
 			description={
 				<>
 					A comparison of voter registration statistics between a Republican
-					dominated state ({states.votingAnalysisRepublican}) and a Democrat
-					dominated state ({states.votingAnalysisDemocrat}). We use voter
-					eligible population (VEP) numbers from the{" "}
+					dominated state ({states.names[states.votingAnalysisRepublican as keyof typeof states.names]}) and a Democrat
+					dominated state ({states.names[states.votingAnalysisDemocrat as keyof typeof states.names]}). We use voter
+					age population (VAP) numbers from the{" "}
 					<a
 						className="link"
 						href="https://election.lab.ufl.edu/2024-general-election-turnout/"

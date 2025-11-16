@@ -74,7 +74,7 @@ const DropBoxBubbleChart = ({ className = "", dropBoxData, isLoading, error}: Dr
 
 	return (
 		<Card
-			className={className}
+			className={`h-full ${className}`}
 			feature={
 				<>
 					{isLoading && <div>Loading...</div>}
@@ -87,7 +87,7 @@ const DropBoxBubbleChart = ({ className = "", dropBoxData, isLoading, error}: Dr
 							plugins: {
 								title: {
 									display: true,
-									text: "Republican Vote % vs. Drop Box Voting % (Maryland, 2024)",
+									text: "Republican Votes vs. Drop Box Votes (Maryland, 2024)",
 								},
 								tooltip: {
 									callbacks: {
@@ -117,7 +117,7 @@ const DropBoxBubbleChart = ({ className = "", dropBoxData, isLoading, error}: Dr
 								y: {
 									title: {
 										display: true,
-										text: "% Drop Box Voting (C6a)",
+										text: "% Drop Box Voting",
 									},
 									min: 0,
 									max: 30,

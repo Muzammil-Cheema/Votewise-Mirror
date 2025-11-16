@@ -7,7 +7,7 @@ const StateComparison = () => {
 	const { data, isLoading, error } = useGetAllComparisons();
 
 	return (
-		<div className="p-4 flex gap-4 flex-col h-full overflow-auto">
+		<div className="p-4 flex gap-4 flex-col h-full">
 			<div className="flex gap-4">
 				<VoterRegistrationComparisonTable 
 				voterRegistration={data?.voterRegistration}
@@ -20,12 +20,14 @@ const StateComparison = () => {
 				error={error} 
 				/>
 			</div>
-			<DropBoxBubbleChart 
-			className="flex-1" 
-			dropBoxData={data?.dropBoxData}
-			isLoading={isLoading}
-			error={error}
-			/>
+			<div className="flex-1 min-h-0">
+				<DropBoxBubbleChart 
+				dropBoxData={data?.dropBoxData}
+				isLoading={isLoading}
+				error={error}
+				/>	
+			</div>
+			
 		</div>
 	);
 };
