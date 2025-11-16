@@ -1,6 +1,6 @@
 from io import StringIO
 from db_config import load_config
-from tables.create_table import BaseTableCreator
+from create_table import BaseTableCreator
 import pandas as pd
 
 class EarlyVotingStateComparisonTable(BaseTableCreator):

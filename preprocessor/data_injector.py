@@ -1,3 +1,27 @@
+import os
+import requests
+
+def download_file(url: str, filename: str, folder: str = "data"):
+    # Ensure folder exists
+    os.makedirs(folder, exist_ok=True)
+    filepath = os.path.join(folder, filename)
+
+    # Skip if already downloaded
+    if os.path.exists(filepath):
+        print(f"✅ File already exists: {filepath}")
+        return filepath
+
+    # Download the file
+    print(f"⬇️ Downloading {filename}...")
+    with requests.get(url, stream=True) as r:
+        r.raise_for_status()
+        with open(filepath, "wb") as f:
+            for chunk in r.iter_content(chunk_size=8192):
+                f.write(chunk)
+
+    print(f"✅ Download complete: {filepath}")
+    return filepath
+
 class DataInjector:
     """
     Dependency injection container for managing expensive resources.
@@ -22,6 +46,20 @@ class DataInjector:
             self._dataframes[year] = get_eavs(year)
             print(f"✅ {year} EAVS data loaded and cached")
         return self._dataframes[year]
+    
+    def get_elections_2024_df(self):
+        download_file(
+            "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/refs/heads/master/2024_US_County_Level_Presidential_Results.csv",
+            filename="Election_2024.csv"
+        )
+        
+        if "election_2024" not in self._extras:
+            print("📥 Loading 2024 election results data...")
+            import pandas as pd
+            self._extras["election_2024"] = pd.read_csv("data/Election_2024.csv")
+            print("✅ 2024 election results data loaded and cached")
+
+        return self._extras["election_2024"]
 
     def get_external_df(self, name: str, loader_func):
         """
