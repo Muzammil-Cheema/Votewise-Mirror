@@ -32,10 +32,7 @@ class DropBoxStateComparisonTable(BaseTableCreator):
         eavs_df = self.di.get_eavs_df(2024)
 
         # --- Load external election results ---
-        election_2024_df = self.di.get_external_df(
-            "election_2024",
-            lambda: pd.read_csv("data/Election_2024.csv")
-        )
+        election_2024_df = self.di.get_elections_2024_df()
 
         # --- Merge & compute metrics ---
         merged_df = merger(eavs_df, election_2024_df)
