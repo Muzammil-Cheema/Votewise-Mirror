@@ -1,5 +1,5 @@
-export function capitalizeWords(str: string) {
-	return str
+export function capitalizeWords(str: unknown) {
+	return (str as String)
 		.toLowerCase()
 		.split(" ")
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1))
