@@ -1,6 +1,6 @@
+import { formatNumber, formatPercent } from "@utils";
 import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
-import { formatNumber, formatPercent } from "../../utils/index.ts";
 import Card from "../Card";
 import Table from "../Table";
 

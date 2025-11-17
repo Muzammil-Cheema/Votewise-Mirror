@@ -1,6 +1,6 @@
+import { formatNumber, formatPercent } from "@utils";
 import type { EarlyVotingStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 import states from "../../data/states.json";
-import { formatNumber, formatPercent } from "../../utils";
 import Card from "../Card";
 import Table from "../Table";
 

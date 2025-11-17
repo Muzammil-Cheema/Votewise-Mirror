@@ -1,7 +1,4 @@
-import {
-	type BrewerPaletteName,
-	getChoroplethScale,
-} from "../../utils/index.tsx";
+import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
 import Card from "../Card";
 import InteractiveMap from "../InteractiveMap";
 
