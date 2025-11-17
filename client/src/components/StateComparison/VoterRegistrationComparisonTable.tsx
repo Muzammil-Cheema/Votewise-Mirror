@@ -2,6 +2,7 @@ import { formatNumber, formatPercent } from "@utils";
 import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
 import Card from "../Card";
+import DataGuard from "../DataGuard.tsx";
 import Table from "../Table";
 
 interface VoterRegistrationComparisonTableProps {
@@ -20,9 +21,11 @@ const VoterRegistrationComparisonTable = ({
 	<Card
 		className={className}
 		feature={
-			<>
-				{isLoading && <div>Loading...</div>}
-				{error && <div>Error loading data</div>}
+			<DataGuard
+				isLoading={isLoading}
+				error={error}
+				dataLength={voterRegistration.length}
+			>
 				<Table
 					fields={[
 						"stateAbbr",
@@ -53,7 +56,7 @@ const VoterRegistrationComparisonTable = ({
 						voterTurnoutRate: formatPercent,
 					}}
 				/>
-			</>
+			</DataGuard>
 		}
 		title="Voter Registration Comparison"
 		description={

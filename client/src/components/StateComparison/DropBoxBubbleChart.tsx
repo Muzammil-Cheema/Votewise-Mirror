@@ -2,32 +2,7 @@ import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
 import type { DropBoxStateComparisonDTO } from "../../api/votewise/openAPIDefinition.schemas";
 import Card from "../Card";
-
-// // Each EAVS geographic unit (e.g., county)
-// interface DropBoxUnitData {
-// 	county: string;
-// 	repVotes: number;
-// 	demVotes: number;
-// 	totalVotes: number;
-// 	dropBoxVotes: number; // C6a
-// }
-
-// // Generate fake data for 50 counties
-// const fakeData: DropBoxUnitData[] = Array.from({ length: 278 }, (_, i) => {
-// 	const totalVotes = Math.floor(randomFloat(20000, 100000));
-// 	const repShare = randomFloat(0.1, 0.9); // 10–90% Republican share
-// 	const repVotes = Math.floor(totalVotes * repShare);
-// 	const demVotes = totalVotes - repVotes;
-// 	const dropBoxVotes = Math.floor(totalVotes * randomFloat(0.02, 0.18)); // 2–18% drop box usage
-
-// 	return {
-// 		county: `County ${i + 1}`,
-// 		repVotes,
-// 		demVotes,
-// 		totalVotes,
-// 		dropBoxVotes,
-// 	};
-// });
+import DataGuard from "../DataGuard";
 
 interface DropBoxBubbleChartProps {
 	className?: string;
@@ -75,9 +50,11 @@ const DropBoxBubbleChart = ({
 		<Card
 			className={`h-full ${className}`}
 			feature={
-				<>
-					{isLoading && <div>Loading...</div>}
-					{!!error && <div>Error loading data.</div>}
+				<DataGuard
+					isLoading={isLoading}
+					error={error}
+					dataLength={bubbles.length}
+				>
 					<Bubble
 						data={chartData}
 						options={{
@@ -124,7 +101,7 @@ const DropBoxBubbleChart = ({
 							},
 						}}
 					/>
-				</>
+				</DataGuard>
 			}
 		/>
 	);

@@ -2,6 +2,7 @@ import { formatNumber, formatPercent } from "@utils";
 import type { EarlyVotingStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 import states from "../../data/states.json";
 import Card from "../Card";
+import DataGuard from "../DataGuard";
 import Table from "../Table";
 
 interface EarlyVotingComparisonTableProps {
@@ -20,42 +21,39 @@ const EarlyVotingComparisonTable = ({
 	<Card
 		className={className}
 		feature={
-			<>
-				{isLoading && <div>Loading...</div>}
-				{!!error && <div>Error loading data.</div>}
-				{earlyVotingData && earlyVotingData.length === 0 && (
-					<div>No data available.</div>
-				)}
-				{earlyVotingData && earlyVotingData.length > 0 && (
-					<Table
-						fields={[
-							"stateAbbr",
-							"earlyVotingTotal",
-							"earlyVotingRate",
-							"inPersonEarlyVoters",
-							"mailInVoters",
-						]}
-						headers={{
-							stateAbbr: "State",
-							earlyVotingTotal: "Early Voting Total",
-							earlyVotingRate: "Early Voting Rate",
-							inPersonEarlyVoters: "In-Person Early Voters",
-							mailInVoters: "Mail-In Voters",
-						}}
-						data={earlyVotingData}
-						rowKey={"stateAbbr"}
-						pageSize={2}
-						renderers={{
-							stateAbbr: (value: unknown) =>
-								states.names[value as keyof typeof states.names],
-							earlyVotingRate: formatPercent,
-							earlyVotingTotal: formatNumber,
-							inPersonEarlyVoters: formatNumber,
-							mailInVoters: formatNumber,
-						}}
-					/>
-				)}
-			</>
+			<DataGuard
+				isLoading={isLoading}
+				error={error}
+				dataLength={earlyVotingData.length}
+			>
+				<Table
+					fields={[
+						"stateAbbr",
+						"earlyVotingTotal",
+						"earlyVotingRate",
+						"inPersonEarlyVoters",
+						"mailInVoters",
+					]}
+					headers={{
+						stateAbbr: "State",
+						earlyVotingTotal: "Early Voting Total",
+						earlyVotingRate: "Early Voting Rate",
+						inPersonEarlyVoters: "In-Person Early Voters",
+						mailInVoters: "Mail-In Voters",
+					}}
+					data={earlyVotingData}
+					rowKey={"stateAbbr"}
+					pageSize={2}
+					renderers={{
+						stateAbbr: (value: unknown) =>
+							states.names[value as keyof typeof states.names],
+						earlyVotingRate: formatPercent,
+						earlyVotingTotal: formatNumber,
+						inPersonEarlyVoters: formatNumber,
+						mailInVoters: formatNumber,
+					}}
+				/>
+			</DataGuard>
 		}
 		title="Early Voting Comparison"
 		description={

@@ -1,5 +1,6 @@
 import { useGetActiveVotersByYear } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
+import DataGuard from "../../DataGuard";
 import Table from "../../Table";
 
 interface ActiveVoterTableProps {
@@ -15,34 +16,33 @@ const ActiveVoterTable = ({ className = "", state }: ActiveVoterTableProps) => {
 		<Card
 			className={`overflow-auto ${className}`}
 			feature={
-				<>
-					{isLoading && <div>Loading...</div>}
-					{!!error && <div>Error loading data.</div>}
-					{data && data.length === 0 && <div>No data available.</div>}
-					{data && data.length > 0 && (
-						<Table
-							className="h-full"
-							data={data}
-							fields={[
-								"jurisdictionName",
-								"totalRegisteredVoters",
-								"totalActiveVoters",
-								"totalInactiveVoters",
-								"other",
-							]}
-							headers={{
-								jurisdictionName: "Jurisdiction",
-								totalRegisteredVoters: "Total Registered Voters",
-								totalActiveVoters: "Total Active Voters",
-								totalInactiveVoters: "Total Inactive Voters",
-								other: "Other Voters",
-							}}
-							rowKey="fipsCode"
-							pagination={true}
-							pageSize={10}
-						/>
-					)}
-				</>
+				<DataGuard
+					isLoading={isLoading}
+					error={error}
+					dataLength={data?.length}
+				>
+					<Table
+						className="h-full"
+						data={data ?? []}
+						fields={[
+							"jurisdictionName",
+							"totalRegisteredVoters",
+							"totalActiveVoters",
+							"totalInactiveVoters",
+							"other",
+						]}
+						headers={{
+							jurisdictionName: "Jurisdiction",
+							totalRegisteredVoters: "Total Registered Voters",
+							totalActiveVoters: "Total Active Voters",
+							totalInactiveVoters: "Total Inactive Voters",
+							other: "Other Voters",
+						}}
+						rowKey="fipsCode"
+						pagination={true}
+						pageSize={10}
+					/>
+				</DataGuard>
 			}
 		/>
 	);

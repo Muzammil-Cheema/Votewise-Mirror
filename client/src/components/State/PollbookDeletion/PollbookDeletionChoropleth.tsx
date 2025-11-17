@@ -5,6 +5,7 @@ import {
 } from "../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
 import Card from "../../Card";
+import DataGuard from "../../DataGuard";
 import InteractiveMap from "../../InteractiveMap";
 
 interface PollbookDeletionChoroplethProps {
@@ -55,20 +56,19 @@ const PollbookDeletionChoropleth = ({
 		<Card
 			className={className}
 			feature={
-				<>
-					{isLoading && <div className="m-auto">Loading...</div>}
-					{!!error && <div className="m-auto">Error loading data.</div>}
-					{data && data.length === 0 && <div>No data available.</div>}
-					{data && data.length > 0 && (
-						<InteractiveMap
-							county={null}
-							state={state}
-							countyChoroplethData={countyChoroplethData}
-							countyChoroplethColorScale={choroplethScale.apply}
-							legend={choroplethScale.legend}
-						/>
-					)}
-				</>
+				<DataGuard
+					isLoading={isLoading}
+					error={error}
+					dataLength={data?.length}
+				>
+					<InteractiveMap
+						county={null}
+						state={state}
+						countyChoroplethData={countyChoroplethData}
+						countyChoroplethColorScale={choroplethScale.apply}
+						legend={choroplethScale.legend}
+					/>
+				</DataGuard>
 			}
 		/>
 	);

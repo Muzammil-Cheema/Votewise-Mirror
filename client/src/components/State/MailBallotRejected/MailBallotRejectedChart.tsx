@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
+import DataGuard from "../../DataGuard";
 
 interface MailBallotRejectedChartField {
 	label: string;
@@ -180,31 +181,30 @@ const MailBallotRejectedChart = ({
 		<Card
 			className={className}
 			feature={
-				<>
-					{isLoading && <div>Loading...</div>}
-					{!!error && <div>Error loading data.</div>}
-					{data && data.length === 0 && <div>No data available.</div>}
-					{data && data.length > 0 && (
-						<Bar
-							data={chartData}
-							options={{
-								responsive: true,
-								maintainAspectRatio: false,
-								onHover: (_event, chartElement) => {
-									if (chartElement.length > 0) {
-										const index = chartElement[0].index;
-										if (index === undefined || !fields[index]?.description) {
-											setHoveredField(null);
-											return;
-										}
-										if (hoveredField?.label !== fields[index].label)
-											setHoveredField(fields[index]);
-									} else setHoveredField(null);
-								},
-							}}
-						/>
-					)}
-				</>
+				<DataGuard
+					isLoading={isLoading}
+					error={error}
+					dataLength={data?.length}
+				>
+					<Bar
+						data={chartData}
+						options={{
+							responsive: true,
+							maintainAspectRatio: false,
+							onHover: (_event, chartElement) => {
+								if (chartElement.length > 0) {
+									const index = chartElement[0].index;
+									if (index === undefined || !fields[index]?.description) {
+										setHoveredField(null);
+										return;
+									}
+									if (hoveredField?.label !== fields[index].label)
+										setHoveredField(fields[index]);
+								} else setHoveredField(null);
+							},
+						}}
+					/>
+				</DataGuard>
 			}
 			title="Mail Ballots Rejected by Type"
 			description={

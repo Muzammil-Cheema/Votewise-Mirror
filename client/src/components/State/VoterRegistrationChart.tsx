@@ -2,6 +2,7 @@ import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
 import { useGetAllActiveVoters } from "../../api/votewise/state-controller/state-controller";
 import Card from "../Card";
+import DataGuard from "../DataGuard";
 
 interface VoterRegistrationDataPoint {
 	id: number;
@@ -104,45 +105,44 @@ const VoterRegistrationChart = ({
 		<Card
 			className={className}
 			feature={
-				<>
-					{isLoading && <div>Loading...</div>}
-					{!!error && <div>Error loading data.</div>}
-					{data && data.length === 0 && <div>No data available.</div>}
-					{data && data.length > 0 && (
-						<Line
-							data={chartData}
-							options={{
-								responsive: true,
-								maintainAspectRatio: false,
-								interaction: {
-									mode: "index",
-									intersect: false,
+				<DataGuard
+					isLoading={isLoading}
+					error={error}
+					dataLength={data?.length}
+				>
+					<Line
+						data={chartData}
+						options={{
+							responsive: true,
+							maintainAspectRatio: false,
+							interaction: {
+								mode: "index",
+								intersect: false,
+							},
+							plugins: {
+								title: {
+									display: true,
+									text: "Registered Voters by Jurisdiction (2016-2024)",
 								},
-								plugins: {
+							},
+							scales: {
+								x: {
 									title: {
 										display: true,
-										text: "Registered Voters by Jurisdiction (2016-2024)",
+										text: "Jurisdictions (sorted by 2024 size)",
 									},
 								},
-								scales: {
-									x: {
-										title: {
-											display: true,
-											text: "Jurisdictions (sorted by 2024 size)",
-										},
-									},
-									y: {
-										type: "logarithmic",
-										title: {
-											display: true,
-											text: "Number of Registered Voters (log scale)",
-										},
+								y: {
+									type: "logarithmic",
+									title: {
+										display: true,
+										text: "Number of Registered Voters (log scale)",
 									},
 								},
-							}}
-						/>
-					)}
-				</>
+							},
+						}}
+					/>
+				</DataGuard>
 			}
 		/>
 	);

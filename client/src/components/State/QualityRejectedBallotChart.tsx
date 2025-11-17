@@ -111,9 +111,9 @@ const QualityRejectedBallotChart = ({
 										const p = context.raw as BubbleDataPoint & {
 											county: string;
 										};
-										return `${p.county}: Quality=${p.x.toFixed(
+										return `${p.county}: Quality=${p.x?.toFixed(
 											2,
-										)}, Rejected=${p.y.toFixed(2)}%`;
+										)}, Rejected=${p.y?.toFixed(2)}%`;
 									},
 								},
 							},
