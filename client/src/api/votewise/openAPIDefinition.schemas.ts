@@ -4,28 +4,27 @@
  * OpenAPI definition
  * OpenAPI spec version: v0
  */
-export interface VotingEquipment {
+export interface VotingEquipmentDTO {
 	id?: number;
 	fipsCode?: string;
-	jurisdictionName?: string;
-	stateFull?: string;
+	year?: number;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	type?: string;
 	makeAndModel?: string;
 	quantity?: number;
 }
 
-export interface DropBoxStateComparison {
+export interface DropBoxStateComparisonDTO {
 	fipsCode?: string;
-	jurisdictionName?: string;
-	stateFull?: string;
+	year?: number;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	dropBoxVotingRate?: number;
 	republicanVotingRate?: number;
 }
 
 export interface EarlyVotingStateComparison {
-	stateFull?: string;
 	stateAbbr?: string;
 	earlyVotingRate?: number;
 	earlyVotingTotal?: number;
@@ -33,14 +32,13 @@ export interface EarlyVotingStateComparison {
 	mailInVoters?: number;
 }
 
-export interface StateComparisonData {
+export interface StateComparisonDTO {
 	earlyVotingData?: EarlyVotingStateComparison[];
-	dropBoxData?: DropBoxStateComparison[];
+	dropBoxData?: DropBoxStateComparisonDTO[];
 	voterRegistration?: VoterRegistrationStateComparison[];
 }
 
 export interface VoterRegistrationStateComparison {
-	stateFull?: string;
 	stateAbbr?: string;
 	eligibleVoters?: number;
 	registeredVoters?: number;
@@ -49,11 +47,11 @@ export interface VoterRegistrationStateComparison {
 	voterTurnoutRate?: number;
 }
 
-export interface ProvisionalBallots {
+export interface ProvisionalBallotDTO {
 	fipsCode?: string;
-	jurisdictionName?: string;
-	stateFull?: string;
+	year?: number;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	totalCast?: number;
 	fullyCounted?: number;
 	partiallyCounted?: number;
@@ -70,11 +68,11 @@ export interface ProvisionalBallots {
 	voterUsedSdr?: number;
 }
 
-export interface PollbookDeletions {
+export interface PollbookDeletionsDTO {
 	fipsCode?: string;
-	jurisdictionName?: string;
-	stateFull?: string;
+	year?: number;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	totalRemoved?: number;
 	moved?: number;
 	deceased?: number;
@@ -85,11 +83,11 @@ export interface PollbookDeletions {
 	duplicateRecords?: number;
 }
 
-export interface MailBallotsRejected {
+export interface MailBallotsRejectedDTO {
 	fipsCode?: string;
-	jurisdictionName?: string;
-	stateFull?: string;
+	year?: number;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	totalCounted?: number;
 	totalRejected?: number;
 	late?: number;
@@ -110,14 +108,18 @@ export interface MailBallotsRejected {
 	noBallotApplication?: number;
 }
 
-export interface ActiveVoters {
+export interface ActiveVotersDTO {
 	fipsCode?: string;
 	year?: number;
-	jurisdictionName?: string;
-	stateFull?: string;
 	stateAbbr?: string;
+	jurisdictionName?: string;
 	totalRegisteredVoters?: number;
 	totalActiveVoters?: number;
 	totalInactiveVoters?: number;
 	other?: number;
 }
+
+export type GetComparisonsParams = {
+	state1: string;
+	state2: string;
+};

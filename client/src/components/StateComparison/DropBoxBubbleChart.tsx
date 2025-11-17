@@ -1,7 +1,7 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
-import type { DropBoxStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 import Card from "../Card";
+import type { DropBoxStateComparisonDTO } from "../../api/votewise/openAPIDefinition.schemas";
 
 // // Each EAVS geographic unit (e.g., county)
 // interface DropBoxUnitData {
@@ -31,7 +31,7 @@ import Card from "../Card";
 
 interface DropBoxBubbleChartProps {
 	className?: string;
-	dropBoxData?: DropBoxStateComparison[];
+	dropBoxData?: DropBoxStateComparisonDTO[];
 	isLoading: boolean;
 	error: unknown;
 }
@@ -39,7 +39,7 @@ interface DropBoxBubbleChartProps {
 // Use case: GUI – Drop Box Voting Bubble Chart
 const DropBoxBubbleChart = ({
 	className = "",
-	dropBoxData,
+	dropBoxData = [],
 	isLoading,
 	error,
 }: DropBoxBubbleChartProps) => {

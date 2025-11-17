@@ -18,13 +18,13 @@ import type {
 } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axiosInstance";
-import type { VotingEquipment } from "../openAPIDefinition.schemas";
+import type { VotingEquipmentDTO } from "../openAPIDefinition.schemas";
 
 export const getStateVotingEquipment = (
 	stateAbbr: string,
 	signal?: AbortSignal,
 ) => {
-	return axiosInstance<VotingEquipment[]>({
+	return axiosInstance<VotingEquipmentDTO[]>({
 		url: `/VotingEquipment/State/${stateAbbr}`,
 		method: "GET",
 		signal,

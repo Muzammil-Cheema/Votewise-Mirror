@@ -99,8 +99,8 @@ const VoterRegistrationList = ({
 	return (
 		<Card
 			feature={feature}
-			title="Voter Registration List"
-			description="Pick a county to see voters."
+			title={`Voter Registration List${county && state ? ` - ${county}, ${state}` : ""}`}
+			description={!feature && "Pick a county to see voters."}
 		/>
 	);
 };

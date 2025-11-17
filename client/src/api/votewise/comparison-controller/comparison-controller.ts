@@ -18,69 +18,72 @@ import type {
 } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axiosInstance";
-import type { StateComparisonData } from "../openAPIDefinition.schemas";
+import type {
+	GetComparisonsParams,
+	StateComparisonDTO,
+} from "../openAPIDefinition.schemas";
 
-export const getAllComparisons = (signal?: AbortSignal) => {
-	return axiosInstance<StateComparisonData>({
+export const getComparisons = (
+	params: GetComparisonsParams,
+	signal?: AbortSignal,
+) => {
+	return axiosInstance<StateComparisonDTO>({
 		url: `/StateComparison`,
 		method: "GET",
+		params,
 		signal,
 	});
 };
 
-export const getGetAllComparisonsQueryKey = () => {
-	return [`/StateComparison`] as const;
+export const getGetComparisonsQueryKey = (params?: GetComparisonsParams) => {
+	return [`/StateComparison`, ...(params ? [params] : [])] as const;
 };
 
-export const getGetAllComparisonsQueryOptions = <
-	TData = Awaited<ReturnType<typeof getAllComparisons>>,
+export const getGetComparisonsQueryOptions = <
+	TData = Awaited<ReturnType<typeof getComparisons>>,
 	TError = unknown,
->(options?: {
-	query?: Partial<
-		UseQueryOptions<
-			Awaited<ReturnType<typeof getAllComparisons>>,
-			TError,
-			TData
-		>
-	>;
-}) => {
+>(
+	params: GetComparisonsParams,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<Awaited<ReturnType<typeof getComparisons>>, TError, TData>
+		>;
+	},
+) => {
 	const { query: queryOptions } = options ?? {};
 
-	const queryKey = queryOptions?.queryKey ?? getGetAllComparisonsQueryKey();
+	const queryKey = queryOptions?.queryKey ?? getGetComparisonsQueryKey(params);
 
-	const queryFn: QueryFunction<
-		Awaited<ReturnType<typeof getAllComparisons>>
-	> = ({ signal }) => getAllComparisons(signal);
+	const queryFn: QueryFunction<Awaited<ReturnType<typeof getComparisons>>> = ({
+		signal,
+	}) => getComparisons(params, signal);
 
 	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
-		Awaited<ReturnType<typeof getAllComparisons>>,
+		Awaited<ReturnType<typeof getComparisons>>,
 		TError,
 		TData
 	> & { queryKey: DataTag<QueryKey, TData, TError> };
 };
 
-export type GetAllComparisonsQueryResult = NonNullable<
-	Awaited<ReturnType<typeof getAllComparisons>>
+export type GetComparisonsQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getComparisons>>
 >;
-export type GetAllComparisonsQueryError = unknown;
+export type GetComparisonsQueryError = unknown;
 
-export function useGetAllComparisons<
-	TData = Awaited<ReturnType<typeof getAllComparisons>>,
+export function useGetComparisons<
+	TData = Awaited<ReturnType<typeof getComparisons>>,
 	TError = unknown,
 >(
+	params: GetComparisonsParams,
 	options: {
 		query: Partial<
-			UseQueryOptions<
-				Awaited<ReturnType<typeof getAllComparisons>>,
-				TError,
-				TData
-			>
+			UseQueryOptions<Awaited<ReturnType<typeof getComparisons>>, TError, TData>
 		> &
 			Pick<
 				DefinedInitialDataOptions<
-					Awaited<ReturnType<typeof getAllComparisons>>,
+					Awaited<ReturnType<typeof getComparisons>>,
 					TError,
-					Awaited<ReturnType<typeof getAllComparisons>>
+					Awaited<ReturnType<typeof getComparisons>>
 				>,
 				"initialData"
 			>;
@@ -89,23 +92,20 @@ export function useGetAllComparisons<
 ): DefinedUseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useGetAllComparisons<
-	TData = Awaited<ReturnType<typeof getAllComparisons>>,
+export function useGetComparisons<
+	TData = Awaited<ReturnType<typeof getComparisons>>,
 	TError = unknown,
 >(
+	params: GetComparisonsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<
-				Awaited<ReturnType<typeof getAllComparisons>>,
-				TError,
-				TData
-			>
+			UseQueryOptions<Awaited<ReturnType<typeof getComparisons>>, TError, TData>
 		> &
 			Pick<
 				UndefinedInitialDataOptions<
-					Awaited<ReturnType<typeof getAllComparisons>>,
+					Awaited<ReturnType<typeof getComparisons>>,
 					TError,
-					Awaited<ReturnType<typeof getAllComparisons>>
+					Awaited<ReturnType<typeof getComparisons>>
 				>,
 				"initialData"
 			>;
@@ -114,17 +114,14 @@ export function useGetAllComparisons<
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
-export function useGetAllComparisons<
-	TData = Awaited<ReturnType<typeof getAllComparisons>>,
+export function useGetComparisons<
+	TData = Awaited<ReturnType<typeof getComparisons>>,
 	TError = unknown,
 >(
+	params: GetComparisonsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<
-				Awaited<ReturnType<typeof getAllComparisons>>,
-				TError,
-				TData
-			>
+			UseQueryOptions<Awaited<ReturnType<typeof getComparisons>>, TError, TData>
 		>;
 	},
 	queryClient?: QueryClient,
@@ -132,24 +129,21 @@ export function useGetAllComparisons<
 	queryKey: DataTag<QueryKey, TData, TError>;
 };
 
-export function useGetAllComparisons<
-	TData = Awaited<ReturnType<typeof getAllComparisons>>,
+export function useGetComparisons<
+	TData = Awaited<ReturnType<typeof getComparisons>>,
 	TError = unknown,
 >(
+	params: GetComparisonsParams,
 	options?: {
 		query?: Partial<
-			UseQueryOptions<
-				Awaited<ReturnType<typeof getAllComparisons>>,
-				TError,
-				TData
-			>
+			UseQueryOptions<Awaited<ReturnType<typeof getComparisons>>, TError, TData>
 		>;
 	},
 	queryClient?: QueryClient,
 ): UseQueryResult<TData, TError> & {
 	queryKey: DataTag<QueryKey, TData, TError>;
 } {
-	const queryOptions = getGetAllComparisonsQueryOptions(options);
+	const queryOptions = getGetComparisonsQueryOptions(params, options);
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,

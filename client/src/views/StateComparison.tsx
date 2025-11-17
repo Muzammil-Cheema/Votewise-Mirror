@@ -1,10 +1,14 @@
-import { useGetAllComparisons } from "../api/votewise/comparison-controller/comparison-controller";
+import { useGetComparisons } from "../api/votewise/comparison-controller/comparison-controller";
 import DropBoxBubbleChart from "../components/StateComparison/DropBoxBubbleChart";
 import EarlyVotingComparisonTable from "../components/StateComparison/EarlyVotingComparisonTable";
 import VoterRegistrationComparisonTable from "../components/StateComparison/VoterRegistrationComparisonTable";
+import states from "../data/states.json";
 
 const StateComparison = () => {
-	const { data, isLoading, error } = useGetAllComparisons();
+	const { data, isLoading, error } = useGetComparisons({
+		state1: states.votingAnalysisRepublican,
+		state2: states.votingAnalysisDemocrat,
+	});
 
 	return (
 		<div className="p-4 flex gap-4 flex-col h-full">

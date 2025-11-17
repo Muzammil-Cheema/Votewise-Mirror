@@ -5,12 +5,12 @@ import Table from "../Table";
 const VoterRegistrationComparison = () => {
 	const fakeData = [
 		{
-			state: `${states.votingAnalysisDemocrat}`,
+			stateAbbr: `${states.votingAnalysisDemocrat}`,
 			regRate: 44.534,
 			turnout: 56.923,
 		},
 		{
-			state: `${states.votingAnalysisRepublican}`,
+			stateAbbr: `${states.votingAnalysisRepublican}`,
 			regRate: 35.685,
 			turnout: 53.123,
 		},
@@ -24,13 +24,15 @@ const VoterRegistrationComparison = () => {
 			feature={
 				<Table
 					data={fakeData}
-					rowKey={"state"}
+					rowKey={"stateAbbr"}
 					headers={{
-						state: "State",
+						stateAbbr: "State",
 						regRate: "Registration Rate",
 						turnout: "Turnout",
 					}}
 					renderers={{
+						stateAbbr: (value: unknown) =>
+							states.names[value as keyof typeof states.names],
 						regRate: renderPercentage,
 						turnout: renderPercentage,
 					}}

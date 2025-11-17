@@ -19,17 +19,17 @@ import type {
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axiosInstance";
 import type {
-	ActiveVoters,
-	MailBallotsRejected,
-	PollbookDeletions,
-	ProvisionalBallots,
+	ActiveVotersDTO,
+	MailBallotsRejectedDTO,
+	PollbookDeletionsDTO,
+	ProvisionalBallotDTO,
 } from "../openAPIDefinition.schemas";
 
 export const getProvisionalBallots = (
 	stateAbbr: string,
 	signal?: AbortSignal,
 ) => {
-	return axiosInstance<ProvisionalBallots[]>({
+	return axiosInstance<ProvisionalBallotDTO[]>({
 		url: `/State/${stateAbbr}/ProvisionalBallots`,
 		method: "GET",
 		signal,
@@ -186,7 +186,7 @@ export const getPollbookDeletions = (
 	stateAbbr: string,
 	signal?: AbortSignal,
 ) => {
-	return axiosInstance<PollbookDeletions[]>({
+	return axiosInstance<PollbookDeletionsDTO[]>({
 		url: `/State/${stateAbbr}/PollbookDeletions`,
 		method: "GET",
 		signal,
@@ -343,7 +343,7 @@ export const getMailBallotsRejected = (
 	stateAbbr: string,
 	signal?: AbortSignal,
 ) => {
-	return axiosInstance<MailBallotsRejected[]>({
+	return axiosInstance<MailBallotsRejectedDTO[]>({
 		url: `/State/${stateAbbr}/MailBallotsRejected`,
 		method: "GET",
 		signal,
@@ -500,7 +500,7 @@ export function useGetMailBallotsRejected<
 }
 
 export const getAllActiveVoters = (stateAbbr: string, signal?: AbortSignal) => {
-	return axiosInstance<ActiveVoters[]>({
+	return axiosInstance<ActiveVotersDTO[]>({
 		url: `/State/${stateAbbr}/ActiveVoters`,
 		method: "GET",
 		signal,
@@ -658,7 +658,7 @@ export const getActiveVotersByYear = (
 	year: number,
 	signal?: AbortSignal,
 ) => {
-	return axiosInstance<ActiveVoters[]>({
+	return axiosInstance<ActiveVotersDTO[]>({
 		url: `/State/${stateAbbr}/ActiveVoters/${year}`,
 		method: "GET",
 		signal,
