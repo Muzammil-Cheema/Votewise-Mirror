@@ -34,7 +34,6 @@ def run():
     os.makedirs(output_dir, exist_ok=True)
 
     # Run SchemaSpy
-    print(f"[>] Generating ER diagram...")
     result = subprocess.run(
         [
             "java", "-jar", schemaspy_path,
@@ -55,10 +54,10 @@ def run():
     )
 
     if result.returncode == 0:
-        print(f"\n[+] ER diagram generated successfully!")
+        print(f"[+] ER diagram generated successfully!")
         print(f"[>] Open {os.path.join(output_dir, 'index.html')} in your browser")
     else:
-        print("\n[-] ER diagram generation failed!")
+        print("[-] ER diagram generation failed!")
 
     return result.returncode
 

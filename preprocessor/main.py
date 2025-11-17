@@ -7,7 +7,7 @@ def recreate_db():
     db_name = load_config()["dbname"]
     with conn.cursor() as cur:
         cur.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(db_name)))
-        print(f"ℹ️ Dropped database {db_name} if it existed.")
+        print(f"[>] Dropped database {db_name} if it existed.")
 
         cur.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
         print(f"[+] Created database {db_name}!")
