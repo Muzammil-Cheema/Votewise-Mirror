@@ -1,7 +1,7 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
-import Card from "../Card";
 import type { DropBoxStateComparisonDTO } from "../../api/votewise/openAPIDefinition.schemas";
+import Card from "../Card";
 
 // // Each EAVS geographic unit (e.g., county)
 // interface DropBoxUnitData {
