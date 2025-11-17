@@ -105,8 +105,8 @@ const EarlyVotingComparisonTable = ({
 			description={
 				<>
 					A comparison of early voting statistics between a Republican dominated
-					state ({states.votingAnalysisRepublican}) and a Democrat dominated
-					state ({states.votingAnalysisDemocrat}).
+					state ({states.names[states.votingAnalysisRepublican as keyof typeof states.names]}) and a Democrat dominated
+					state ({states.names[states.votingAnalysisDemocrat as keyof typeof states.names]}).
 				</>
 			}
 		/>
