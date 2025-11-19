@@ -1,0 +1,29 @@
+@startuml
+title Use Case: GUI-X (SD)
+
+actor User
+participant ":DOM" as DOM
+participant ":Axios" as Axios
+participant ":Controller" as Controller
+participant ":jOOQ" as jOOQ
+
+User->DOM: User Does something
+activate DOM
+DOM->Axios: useGetWhatever(...)
+activate Axios
+Axios->Controller: GET /MyEndpoint/
+activate Controller
+Controller->jOOQ: Execute query
+activate jOOQ
+note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
+Controller<-jOOQ: Result Object
+deactivate jOOQ
+Axios<-Controller: 200 OK + Result JSON
+deactivate Controller
+DOM<-Axios: JSON is displayed in\ncomponent
+deactivate Axios
+deactivate DOM
+
+note over Axios: Tanstack Query handles Axios\ncalls and data state
+
+@enduml

@@ -1,0 +1,29 @@
+@startuml
+title Use Case: GUI-2 Display State (SD)
+
+actor User
+participant ":DOM" as DOM
+participant ":Axios" as Axios
+participant ":StateController" as Controller
+participant ":jOOQ" as jOOQ
+
+User->DOM: User clicks on state in splash page
+activate DOM
+DOM->Axios: useGetProvisionalBallots(stateAbbr)
+activate Axios
+Axios->Controller: GET /State/{stateAbbr}/ProvisionalBallots
+activate Controller
+Controller->jOOQ: Execute query
+activate jOOQ
+note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
+Controller<-jOOQ: ProvisionalBallotDTO[]
+deactivate jOOQ
+Axios<-Controller: 200 OK + Result JSON
+deactivate Controller
+DOM<-Axios: JSON is displayed in\nStateView component
+deactivate Axios
+deactivate DOM
+
+note over Axios: Tanstack Query handles Axios\ncalls and data state
+
+@enduml
