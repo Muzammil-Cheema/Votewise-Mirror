@@ -1,5 +1,14 @@
-import type { FeatureCollection, GeoJsonProperties, Geometry } from "geojson";
+import type {
+	Feature,
+	FeatureCollection,
+	GeoJsonProperties,
+	Geometry,
+} from "geojson";
 import { createContext, useContext, useEffect, useState } from "react";
+import {
+	useGetJurisdictionBoundaries,
+	useGetStateBoundaries,
+} from "../../src/api/votewise/boundary-controller/boundary-controller";
 import states from "../data/states.json";
 
 interface GeoJSONContextType {
@@ -27,24 +36,31 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 		GeoJsonProperties
 	> | null>(null);
 
+	const { data: stateBoundariesData } = useGetStateBoundaries();
 	useEffect(() => {
-		fetch("/geojson/gz_2010_us_500k_states.json")
-			.then((response) => response.json())
-			.then((data: FeatureCollection<Geometry, GeoJsonProperties>) =>
-				setStateData({
-					...data,
-					features: data.features.filter(
-						(feature) => !states.blacklist.includes(feature.properties?.NAME),
-					),
-				}),
-			)
-			.catch((error) => console.error("Error fetching state data:", error));
+		if (stateBoundariesData) {
+			const featureCollection: FeatureCollection<Geometry, GeoJsonProperties> =
+				{
+					type: "FeatureCollection",
+					features: stateBoundariesData as unknown as Array<Feature>,
+				};
+			setStateData(featureCollection);
+		}
+	}, [stateBoundariesData]);
 
-		fetch("/geojson/gz_2010_us_500k_counties.json")
-			.then((response) => response.json())
-			.then((data) => setCountyData(data))
-			.catch((error) => console.error("Error fetching county data:", error));
-	}, []);
+	const { data: jurisdictionBoundariesData } = useGetJurisdictionBoundaries({
+		stateAbbrs: states.detailedStates.join(","),
+	});
+	useEffect(() => {
+		if (jurisdictionBoundariesData) {
+			const featureCollection: FeatureCollection<Geometry, GeoJsonProperties> =
+				{
+					type: "FeatureCollection",
+					features: jurisdictionBoundariesData as unknown as Array<Feature>,
+				};
+			setCountyData(featureCollection);
+		}
+	}, [jurisdictionBoundariesData]);
 
 	const getStateFIPSCode = (state: string) => {
 		const stateInfo = stateData?.features.find(

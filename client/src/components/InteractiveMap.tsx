@@ -87,7 +87,7 @@ const StateGeoJSON = ({
 						: 0,
 				) ?? "transparent"
 			);
-		if (states.detailedStates.includes(feature?.properties?.NAME || ""))
+		if (states.detailedStates.includes(feature?.properties?.STATE_ABBR || ""))
 			return "#888888";
 		return "transparent";
 	};
@@ -154,23 +154,19 @@ const CountyGeoJSON = ({
 		<GeoJSON
 			key={state}
 			data={countyData}
-			filter={(feature) => {
-				return (
-					!!state &&
-					feature.properties?.STATE ===
-						getStateFeature(stateData, state)?.properties?.STATE &&
-					states.detailedStates.includes(state ?? "")
-				);
-			}}
+			filter={(feature) =>
+				feature.properties?.STATE ===
+				getStateFeature(stateData, state ?? "")?.properties?.STATE
+			}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
-				const isstate =
+				const isState =
 					(state &&
 						feature?.properties?.STATE ===
 							getStateFeature(stateData, state)?.properties?.STATE) ||
-					states.detailedStates.includes(feature?.properties?.NAME || "");
+					states.detailedStates.includes(feature?.properties?.STATE_ABBR || "");
 
-				const iscounty = !!state && feature?.properties?.NAME === county;
+				const isCounty = !!state && feature?.properties?.NAME === county;
 
 				return {
 					fillColor:
@@ -181,7 +177,7 @@ const CountyGeoJSON = ({
 						) ?? "transparent",
 					fillOpacity:
 						countyChoroplethData?.[feature?.properties.GEO_ID] != null ? 1 : 0,
-					weight: isstate && iscounty ? 5 : 1,
+					weight: isState && isCounty ? 5 : 1,
 					color: "#666",
 					outline: "none",
 				};

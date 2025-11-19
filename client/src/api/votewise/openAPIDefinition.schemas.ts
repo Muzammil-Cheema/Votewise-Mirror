@@ -119,7 +119,15 @@ export interface ActiveVotersDTO {
 	other?: number;
 }
 
+export interface JsonNode {
+	[key: string]: unknown;
+}
+
 export type GetComparisonsParams = {
 	state1: string;
 	state2: string;
+};
+
+export type GetJurisdictionBoundariesParams = {
+	stateAbbrs: string;
 };

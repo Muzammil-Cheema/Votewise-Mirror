@@ -47,11 +47,12 @@ public class BoundaryController {
 
     @GetMapping("/Jurisdiction")
     @Cacheable(value="Boundary/Jurisdiction", key="#stateAbbrs")
-    public List<JsonNode> getJurisdictionBoundaries(@RequestParam List<String> stateAbbrs) {
+    public List<JsonNode> getJurisdictionBoundaries(@RequestParam("stateAbbrs") String stateAbbrs) {
+        List<String> stateList = List.of(stateAbbrs.split(","));
         var boundaries = this.dsl.select(JURISDICTIONS.BOUNDARIES)
             .from(JURISDICTIONS)
             .where(JURISDICTIONS.BOUNDARIES.isNotNull()
-                .and(JURISDICTIONS.STATE_ABBR.in(stateAbbrs)))
+                .and(JURISDICTIONS.STATE_ABBR.in(stateList)))
             .fetch(JURISDICTIONS.BOUNDARIES);
 
         return boundaries.stream()
