@@ -44,6 +44,7 @@ public class StateController {
                 .from(PROVISIONAL_BALLOTS)
                 .join(JURISDICTIONS)
                     .on(JURISDICTIONS.FIPS_CODE.eq(PROVISIONAL_BALLOTS.FIPS_CODE))
+                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
                 .fetch(record -> ProvisionalBallotDTO.from(
                         record.into(JURISDICTIONS).into(Jurisdictions.class),
                         record.into(PROVISIONAL_BALLOTS).into(ProvisionalBallots.class)
