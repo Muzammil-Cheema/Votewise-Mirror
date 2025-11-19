@@ -3,10 +3,11 @@ package com.votewise.server.controllers;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.jooq.DSLContext;
-import org.jooq.JSONB;
+
 import org.springframework.cache.annotation.Cacheable;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -26,6 +27,7 @@ public class BoundaryController {
     }
 
     @GetMapping("/State")
+    @Cacheable(value="Boundary/State")
     public List<JsonNode> getStateBoundaries() {
         var boundaries = this.dsl.select(STATES.BOUNDARIES)
             .from(STATES)
@@ -33,19 +35,33 @@ public class BoundaryController {
             .fetch(STATES.BOUNDARIES);
 
         return boundaries.stream()
-            .map(jsonb -> objectMapper.readTree(jsonb.data()))
+            .map(jsonb -> {
+                try {
+                    return objectMapper.readTree(jsonb.data());
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to parse boundary JSON", e);
+                }
+            })
             .toList();
     }
 
     @GetMapping("/Jurisdiction")
-    public List<JsonNode> getJurisdictionBoundaries() {
+    @Cacheable(value="Boundary/Jurisdiction", key="#stateAbbrs")
+    public List<JsonNode> getJurisdictionBoundaries(@RequestParam List<String> stateAbbrs) {
         var boundaries = this.dsl.select(JURISDICTIONS.BOUNDARIES)
             .from(JURISDICTIONS)
-            .where(JURISDICTIONS.BOUNDARIES.isNotNull())
+            .where(JURISDICTIONS.BOUNDARIES.isNotNull()
+                .and(JURISDICTIONS.STATE_ABBR.in(stateAbbrs)))
             .fetch(JURISDICTIONS.BOUNDARIES);
 
         return boundaries.stream()
-            .map(jsonb -> objectMapper.readTree(jsonb.data()))
+            .map(jsonb -> {
+                try {
+                    return objectMapper.readTree(jsonb.data());
+                } catch (Exception e) {
+                    throw new RuntimeException("Failed to parse boundary JSON", e);
+                }
+            })
             .toList();
     }
 }

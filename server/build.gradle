@@ -7,9 +7,7 @@ plugins {
 
 def jooqVersion = "3.18.5"
 
-group = 'com.votewise'
 version = '0.0.1-SNAPSHOT'
-description = 'server'
 
 java {
     toolchain {
@@ -48,6 +46,7 @@ springBoot {
 
 jooq {
     version = jooqVersion
+
     configurations {
         main {
             generationTool {
