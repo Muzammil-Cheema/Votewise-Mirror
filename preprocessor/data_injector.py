@@ -66,6 +66,28 @@ class DataInjector:
 
         return self._extras["election_2024"]
 
+    def get_state_geojson(self):     
+        download_file(
+            "https://eric.clst.org/assets/wiki/uploads/Stuff/gz_2010_us_040_00_20m.json",
+            path="state_boundaries.json"
+        )
+
+        import json
+        with open("data/state_boundaries.json", "r") as f:
+            boundaries = json.load(f)
+        return boundaries
+    
+    def get_county_geojson(self):
+        download_file(
+            "https://eric.clst.org/assets/wiki/uploads/Stuff/gz_2010_us_050_00_20m.json",
+            path="county_boundaries.json"
+        )
+
+        import json
+        with open("data/county_boundaries.json", "r") as f:
+            boundaries = json.load(f)
+        return boundaries
+
     def get_external_df(self, name: str, loader_func):
         """
         Load an arbitrary external dataset (CSV, Excel, DB query, etc.)
@@ -77,7 +99,7 @@ class DataInjector:
             self._extras[name] = loader_func()
             print(f"[+] External dataset '{name}' loaded and cached")
         return self._extras[name]
-
+    
     def close(self):
         if self._conn:
             self._conn.close()

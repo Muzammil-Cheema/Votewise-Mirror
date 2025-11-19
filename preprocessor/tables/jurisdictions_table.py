@@ -1,4 +1,5 @@
 from io import StringIO
+import json
 from create_table import BaseTableCreator
 from data_injector import DataInjector
 
@@ -19,6 +20,10 @@ class JurisdictionsTable(BaseTableCreator):
         'Jurisdiction_Name': {
             'type': 'TEXT NOT NULL',
             'eavs': 'Jurisdiction_Name'
+        },
+        'Boundaries': {
+            'type': 'JSONB',
+            'eavs': None # Not sourced from EAVS
         }
     }
 
@@ -40,6 +45,17 @@ class JurisdictionsTable(BaseTableCreator):
         # Process multiple years to capture historical jurisdictions
         years = [2024, 2020, 2016]
 
+        # Load county GeoJSON and create FIPS code mapping
+        counties_geojson = self.di.get_county_geojson()['features']
+
+        # Map county boundaries by FIPS code
+        county_boundary_map = {}
+        for feature in counties_geojson:
+            props = feature['properties']
+            # Extract 5-digit FIPS from GEO_ID (format: 0500000US01001 -> 01001)
+            fips_5_digit = props['GEO_ID'][-5:]
+            county_boundary_map[fips_5_digit] = json.dumps(feature)
+
         for year in years:
             # Get dataframe from DI container
             df = self.di.get_eavs_df(year)
@@ -60,7 +76,7 @@ class JurisdictionsTable(BaseTableCreator):
 
             df_copy.rename(columns=rename_map, inplace=True)
 
-            # Keep only the relevant columns that exist
+            # Keep only the EAVS-sourced columns first
             available_columns = [col for col in self.columns.keys() if col in df_copy.columns]
             df_copy = df_copy[available_columns]
 
@@ -70,8 +86,9 @@ class JurisdictionsTable(BaseTableCreator):
             # Sort by FIPS_Code and Year for consistency
             df_copy = df_copy.sort_values(['FIPS_Code', 'Year'])
 
-            # Reorder columns to match schema
-            df_copy = df_copy[[*self.columns.keys()]]
+            # Add county boundaries by matching first 5 digits of FIPS code
+            # EAVS format: 0100100000, GeoJSON format: 01001
+            df_copy['Boundaries'] = df_copy['FIPS_Code'].str[:5].map(county_boundary_map)
 
             # Write to DB
             buffer = StringIO()
