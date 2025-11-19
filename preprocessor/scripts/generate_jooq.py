@@ -1,7 +1,11 @@
 import subprocess, platform
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+from logger import log
 
 def run():
-    print("\n[>] Running jOOQ code generation...")
+    log('>', "Running jOOQ code generation...", new_line=True)
     gradlew = "gradlew.bat" if platform.system() == "Windows" else "./gradlew"
     result = subprocess.run(
         [gradlew, "generateJooq"],
@@ -12,9 +16,9 @@ def run():
     )
 
     if result.returncode == 0:
-        print("[+] jOOQ code generation completed successfully!")
+        log('+', "jOOQ code generation completed successfully!")
     else:
-        print("[-] jOOQ code generation failed!")
+        log('-', "jOOQ code generation failed!")
 
     return result.returncode
 

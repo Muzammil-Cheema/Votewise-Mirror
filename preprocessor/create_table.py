@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from data_injector import DataInjector
+from logger import log
 
 class BaseTableCreator(ABC):
     def __init__(self, di: DataInjector, table_name: str):
@@ -41,7 +42,7 @@ class BaseTableCreator(ABC):
                 raise ValueError("Database connection must be provided")
 
             with conn.cursor() as cur:
-                print(f"[>] Writing data into {self.table_name}...")
+                log('>', f"Writing data into {self.table_name}...")
                 # Drop table only on first execution
                 cur.execute(self.get_drop_sql())
 
@@ -52,8 +53,8 @@ class BaseTableCreator(ABC):
                 self.insert(cur)
 
             conn.commit()
-            print(f"[+] Successfully wrote data to {self.table_name}!")
+            log('+', f"Successfully wrote data to {self.table_name}!")
 
         except Exception as e:
-            print(f"[-] Failed to write data to {self.table_name}: {e}")
+            log('-', f"Failed to write data to {self.table_name}: {e}")
             raise

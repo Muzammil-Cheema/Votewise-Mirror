@@ -1,5 +1,6 @@
 import pandas as pd
 from data_injector import download_file
+from logger import log
 
 def get_eavs(year: int = 2024):
     """
@@ -68,5 +69,5 @@ def get_eavs(year: int = 2024):
 
         return df
     except Exception as e:
-        print(f"[-] Failed to download or load {year} EAVS data: {e}")
+        log('-', f"Failed to download or load {year} EAVS data: {e}")
         raise

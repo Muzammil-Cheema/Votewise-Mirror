@@ -95,6 +95,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("[-] Failed to voter_registration_state_comparison table:", e)
+        log('-', f"Failed to voter_registration_state_comparison table: {e}")
     finally:
         di.close()

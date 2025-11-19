@@ -1,6 +1,7 @@
 import json
 import os
 import psycopg2
+from logger import log
 
 def load_config(path="config.json"):
     # Default configuration
@@ -16,7 +17,7 @@ def load_config(path="config.json"):
         # Create default config file if it doesn't exist
         with open(path, 'w') as f:
             json.dump(default_config, f, indent=4)
-        print(f"[+] Created default config file at {path}\n")
+        log('+', f"Created default config file at {path}\n")
         return default_config
 
     with open(path, 'r') as f:

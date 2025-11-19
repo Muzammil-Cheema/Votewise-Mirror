@@ -1,6 +1,7 @@
 from io import StringIO
 from create_table import BaseTableCreator
 from data_injector import DataInjector
+from logger import log
 import pandas as pd
 
 class EarlyVotingStateComparisonTable(BaseTableCreator):
@@ -92,6 +93,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("[-] Failed to create early_voting_state_comparison table:", e)
+        log('-', f"Failed to create early_voting_state_comparison table: {e}")
     finally:
         di.close()

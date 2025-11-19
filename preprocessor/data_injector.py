@@ -1,5 +1,6 @@
 import os
 import requests
+from logger import log
 
 def download_file(url: str, path: str, folder: str = "data"):
     # Check if filename_or_filepath is an absolute path or just a filename
@@ -13,18 +14,18 @@ def download_file(url: str, path: str, folder: str = "data"):
 
     # Skip if already downloaded
     if os.path.exists(filepath):
-        print(f"[+] File already exists: {filepath}")
+        log('>', f"File already exists: {filepath}")
         return filepath
 
     # Download the file
-    print(f"[>] Downloading {os.path.basename(filepath)}...")
+    log('>', f"Downloading {os.path.basename(filepath)}...")
     with requests.get(url, stream=True) as r:
         r.raise_for_status()
         with open(filepath, "wb") as f:
             for chunk in r.iter_content(chunk_size=8192):
                 f.write(chunk)
 
-    print(f"[+] Download complete: {filepath}")
+    log('+', f"Download complete: {filepath}")
     return filepath
 
 class DataInjector:
@@ -46,10 +47,10 @@ class DataInjector:
 
     def get_eavs_df(self, year: int):
         if year not in self._dataframes:
-            print(f"[>] Loading {year} EAVS data...")
+            log('>', f"Loading {year} EAVS data...")
             from eavs import get_eavs
             self._dataframes[year] = get_eavs(year)
-            print(f"[+] {year} EAVS data loaded and cached")
+            log('+', f"{year} EAVS data loaded and cached")
         return self._dataframes[year]
     
     def get_elections_2024_df(self):
@@ -59,10 +60,10 @@ class DataInjector:
         )
         
         if "election_2024" not in self._extras:
-            print("[>] Loading 2024 election results data...")
+            log('>', "Loading 2024 election results data...")
             import pandas as pd
             self._extras["election_2024"] = pd.read_csv("data/Election_2024.csv")
-            print("[+] 2024 election results data loaded and cached")
+            log('+', "2024 election results data loaded and cached")
 
         return self._extras["election_2024"]
 
@@ -95,9 +96,9 @@ class DataInjector:
         loader_func: function that returns a pandas DataFrame
         """
         if name not in self._extras:
-            print(f"[>] Loading external dataset: {name} ...")
+            log('>', f"Loading external dataset: {name} ...")
             self._extras[name] = loader_func()
-            print(f"[+] External dataset '{name}' loaded and cached")
+            log('+', f"External dataset '{name}' loaded and cached")
         return self._extras[name]
     
     def close(self):

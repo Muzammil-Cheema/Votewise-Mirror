@@ -2,6 +2,7 @@ from io import StringIO
 import pandas as pd
 from create_table import BaseTableCreator
 from data_injector import DataInjector
+from logger import log
 
 class VotingEquipmentTable(BaseTableCreator):
     def __init__(self, di: DataInjector):
@@ -182,6 +183,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("[-] Failed to create voting_equipment table:", e)
+        log('-', f"Failed to create voting_equipment table: {e}")
     finally:
         di.close()

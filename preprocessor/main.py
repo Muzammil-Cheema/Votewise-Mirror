@@ -1,16 +1,17 @@
 import argparse
 from psycopg2 import sql
 from db_config import load_config, connect_db
+from logger import log
 
 def recreate_db():
     conn = connect_db(root=True)
     db_name = load_config()["dbname"]
     with conn.cursor() as cur:
         cur.execute(sql.SQL("DROP DATABASE IF EXISTS {}").format(sql.Identifier(db_name)))
-        print(f"[>] Dropped database {db_name} if it existed.")
+        log('>', f"Dropped database {db_name} if it existed.")
 
         cur.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(db_name)))
-        print(f"[+] Created database {db_name}!")
+        log('+', f"Created database {db_name}!")
 
 def main():
     parser = argparse.ArgumentParser(description="VoteWise data preprocessor")
@@ -21,7 +22,7 @@ def main():
         if args.recreate_db:
             recreate_db()
 
-        print("")
+        print()
 
         # Create DI container
         from data_injector import DataInjector
@@ -63,7 +64,7 @@ def main():
         generate_er_diagram.run()
 
     except Exception as e:
-        print("[-] Database operation failed:", e)
+        log('-', f"Database operation failed: {e}")
 
 if __name__ == "__main__":
     main()

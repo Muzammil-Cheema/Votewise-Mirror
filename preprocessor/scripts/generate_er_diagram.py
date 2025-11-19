@@ -1,7 +1,10 @@
 import subprocess
 import os
+import sys
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 from db_config import load_config
 from data_injector import download_file
+from logger import log
 
 # SchemaSpy and PostgreSQL JDBC driver versions/URLs
 SCHEMASPY_VERSION = "7.0.2"
@@ -13,7 +16,7 @@ POSTGRES_JDBC_JAR = f"postgresql-{POSTGRES_JDBC_VERSION}.jar"
 POSTGRES_JDBC_URL = f"https://jdbc.postgresql.org/download/{POSTGRES_JDBC_JAR}"
 
 def run():
-    print("\n[>] Running ER diagram generation with SchemaSpy...")
+    log('>', "Running ER diagram generation with SchemaSpy...", new_line=True)
 
     # Get script directory
     script_dir = os.path.dirname(os.path.abspath(__file__))
@@ -54,10 +57,10 @@ def run():
     )
 
     if result.returncode == 0:
-        print(f"[+] ER diagram generated successfully!")
-        print(f"[>] Open {os.path.join(output_dir, 'index.html')} in your browser")
+        log('+', f"ER diagram generated successfully!")
+        log('>', f"Open {os.path.join(output_dir, 'index.html')} in your browser")
     else:
-        print("[-] ER diagram generation failed!")
+        log('-', "ER diagram generation failed!")
 
     return result.returncode
 

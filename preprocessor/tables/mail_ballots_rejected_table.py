@@ -1,6 +1,7 @@
 from io import StringIO
 from create_table import BaseTableCreator
 from data_injector import DataInjector
+from logger import log
 
 class MailBallotsRejectedTable(BaseTableCreator):
     columns = {
@@ -134,6 +135,6 @@ if __name__ == "__main__":
     try:
         main(di)
     except Exception as e:
-        print("[-] Failed to create mail_ballots_rejected table:", e)
+        log('-', f"Failed to create mail_ballots_rejected table: {e}")
     finally:
         di.close()
