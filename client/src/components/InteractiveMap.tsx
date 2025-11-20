@@ -15,7 +15,9 @@ const getStateFeature = (
 	stateData: FeatureCollection<Geometry, GeoJsonProperties> | null,
 	stateName: string,
 ) =>
-	stateData?.features.find((feature) => feature.properties?.NAME === stateName);
+	stateData?.features.find(
+		(feature) => feature.properties?.STATE_ABBR === stateName,
+	);
 
 const StateGeoJSON = ({
 	stateData,
@@ -40,7 +42,7 @@ const StateGeoJSON = ({
 		feature: Feature<Geometry, GeoJsonProperties>,
 		layer: L.Layer,
 	) => {
-		if (feature.properties?.NAME === state) {
+		if (feature.properties?.STATE_ABBR === state) {
 			const geoJsonLayer = layer as L.GeoJSON;
 
 			map.fitBounds(geoJsonLayer.getBounds(), {
@@ -54,11 +56,11 @@ const StateGeoJSON = ({
 
 		layer.on({
 			click: () => {
-				const stateName = feature.properties?.NAME;
-				onStateClick?.(stateName ?? "");
-				if (stateName) {
+				const stateAbbr = feature.properties?.STATE_ABBR;
+				onStateClick?.(stateAbbr ?? "");
+				if (stateAbbr) {
 					setCounty?.(null);
-					setState?.(feature.properties?.NAME ?? null);
+					setState?.(stateAbbr ?? null);
 
 					const geoJsonLayer = layer as L.GeoJSON;
 					if (geoJsonLayer.getBounds && setState) {
@@ -103,7 +105,7 @@ const StateGeoJSON = ({
 			style={(feature) => ({
 				fillColor: getFillColor(feature),
 				fillOpacity: getFillOpacity(),
-				weight: state === feature?.properties?.NAME ? 5 : 0.5,
+				weight: state === feature?.properties?.STATE_ABBR ? 5 : 0.5,
 				color: "#666",
 				outline: "none",
 			})}
@@ -160,12 +162,9 @@ const CountyGeoJSON = ({
 			}
 			onEachFeature={onEachFeature}
 			style={(feature) => {
+				const stateFeature = getStateFeature(stateData, state ?? "");
 				const isState =
-					(state &&
-						feature?.properties?.STATE ===
-							getStateFeature(stateData, state)?.properties?.STATE) ||
-					states.detailedStates.includes(feature?.properties?.STATE_ABBR || "");
-
+					stateFeature?.properties?.STATE === feature?.properties?.STATE;
 				const isCounty = !!state && feature?.properties?.NAME === county;
 
 				return {

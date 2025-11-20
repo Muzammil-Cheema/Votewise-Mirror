@@ -64,7 +64,7 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 
 	const getStateFIPSCode = (state: string) => {
 		const stateInfo = stateData?.features.find(
-			(s) => s.properties?.NAME === state,
+			(s) => s.properties?.STATE_ABBR === state,
 		);
 		return stateInfo?.properties?.STATE ?? null;
 	};
