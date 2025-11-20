@@ -23,6 +23,7 @@ export interface TableProps<T extends object> {
 			(value: unknown, row: T) => React.ReactNode
 		>
 	>;
+	showAllNullColumns?: boolean;
 }
 
 const Table = <T extends object>({
@@ -35,6 +36,7 @@ const Table = <T extends object>({
 	pagination = false,
 	pageSize = 10,
 	renderers = {},
+	showAllNullColumns = false,
 }: TableProps<T>) => {
 	const [currentPage, setCurrentPage] = useState(1);
 	const [rowsPerPage, setRowsPerPage] = useState(pageSize);
@@ -64,11 +66,24 @@ const Table = <T extends object>({
 		? data.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage)
 		: data;
 
-	const renderedFields =
+	// Determine which fields to render
+	const fieldsToRender =
 		fields ||
 		(data.length > 0
 			? (Object.keys(data[0]) as Exclude<keyof T, symbol>[])
 			: []);
+	// Filter out columns where all values are null/undefined, unless showAllNullColumns is true
+	const allNullColumns = showAllNullColumns
+		? []
+		: fieldsToRender.filter((field) => {
+				return paginatedData.every(
+					(row) => row[field] === null || row[field] === undefined,
+				);
+			});
+	// Final list of fields to render
+	const renderedFields = fieldsToRender.filter(
+		(field) => !allNullColumns.includes(field),
+	);
 
 	const getCellClass = (value: unknown) => {
 		if (value === null || value === undefined)
