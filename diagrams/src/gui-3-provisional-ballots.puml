@@ -1,0 +1,31 @@
+@startuml
+title Use Case: GUI-3 Provisional ballot bar chart (SD)
+
+actor User
+participant ":DOM" as DOM
+participant ":Axios" as Axios
+participant ":StateController" as Controller
+participant ":jOOQ" as jOOQ
+
+User->DOM: User clicks on provisional ballots tab on state page
+activate DOM
+DOM->Axios: useGetProvisionalBallots(stateAbbr)
+activate Axios
+Axios->Controller: GET /State/{stateAbbr}/ProvisionalBallots
+activate Controller
+Axios->Controller: getProvisionalBallots(stateAbbr)
+Controller->jOOQ: Execute query
+activate jOOQ
+note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
+Controller<-jOOQ: ProvisionalBallotDTO[]
+deactivate jOOQ
+Axios<-Controller: 200 OK + Result JSON
+deactivate Controller
+DOM<-Axios: JSON is displayed in\nStateView component
+deactivate Axios
+deactivate DOM
+
+note over Axios: Tanstack Query handles Axios\ncalls and data state
+caption: GUI use cases 4 and 5 use the same sequence to retrieve provisional ballot data.\nThe front end decides the format of the data, whether it be a table, a choropleth map, or a bar chart.
+
+@enduml

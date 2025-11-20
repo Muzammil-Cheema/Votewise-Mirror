@@ -4,27 +4,28 @@ title Use Case: GUI-2 Display State (SD)
 actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
-participant ":StateController" as Controller
+participant ":BoundaryController" as Controller
 participant ":jOOQ" as jOOQ
 
-User->DOM: User clicks on state in splash page
+User->DOM: User clicks on a state\non splash page map
 activate DOM
-DOM->Axios: useGetProvisionalBallots(stateAbbr)
+DOM->Axios: useGetJurisdictionBoundaries(stateAbbr[])
 activate Axios
-Axios->Controller: GET /State/{stateAbbr}/ProvisionalBallots
+Axios->Controller: GET /Boundary/{stateAbbrList}
 activate Controller
-Axios->Controller: getProvisionalBallots(stateAbbr)
+Axios->Controller: getJurisdictionBoundaries(stateAbbr[])
 Controller->jOOQ: Execute query
 activate jOOQ
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
-Controller<-jOOQ: ProvisionalBallotDTO[]
+Controller<-jOOQ: Feature[]
 deactivate jOOQ
 Axios<-Controller: 200 OK + Result JSON
 deactivate Controller
-DOM<-Axios: JSON is displayed in\nStateView component
+DOM<-Axios: GeoJSON Features are rendered on map
 deactivate Axios
 deactivate DOM
 
 note over Axios: Tanstack Query handles Axios\ncalls and data state
+caption: This sequence diagram represents a process for a detailed state.\nNon-detailed states do not require jurisdiction lines.
 
 @enduml
