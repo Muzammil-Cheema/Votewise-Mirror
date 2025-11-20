@@ -11,7 +11,7 @@ interface DropBoxBubbleChartProps {
 	error: unknown;
 }
 
-// Use case: GUI – Drop Box Voting Bubble Chart
+// Use case: GUI-24. Drop box voting bubble chart (required)
 const DropBoxBubbleChart = ({
 	className = "",
 	dropBoxData = [],

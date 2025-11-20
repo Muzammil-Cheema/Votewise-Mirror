@@ -4,28 +4,39 @@ title Use Case: GUI-2 Display State (SD)
 actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
-participant ":BoundaryController" as Controller
+participant ":StateController" as Controller
 participant ":jOOQ" as jOOQ
 
 User->DOM: User clicks on a state\non splash page map
 activate DOM
-DOM->Axios: useGetJurisdictionBoundaries(stateAbbr[])
+
+DOM->Axios: useGetCVAPVotersEligible(stateAbbr)
 activate Axios
-Axios->Controller: GET /Boundary/{stateAbbrList}
+
+Axios->Controller: GET /State/{stateAbbr}/CVAPVotersEligible
 activate Controller
-Axios->Controller: getJurisdictionBoundaries(stateAbbr[])
+
+Axios->Controller: getCVAPVotersEligible(stateAbbr)
+
 Controller->jOOQ: Execute query
 activate jOOQ
+
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
-Controller<-jOOQ: Feature[]
+
+jOOQ-->Controller: CVAPVotersEligibleResponse
 deactivate jOOQ
-Axios<-Controller: 200 OK + Result JSON
+
+Controller-->Axios: 200 OK + CVAPVotersEligibleResponse JSON
 deactivate Controller
-DOM<-Axios: GeoJSON Features are rendered on map
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: CVAPVotersEligibleResponse received\nDOM renders data
 deactivate Axios
 deactivate DOM
 
 note over Axios: Tanstack Query handles Axios\ncalls and data state
-caption: This sequence diagram represents a process for a detailed state.\nNon-detailed states do not require jurisdiction lines.
+
+caption: This sequence shows retrieval of data for the percentage of CVAP Voters.\nFor jurisdiction lines, see use case GUI-20.
 
 @enduml

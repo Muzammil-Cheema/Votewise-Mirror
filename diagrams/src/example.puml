@@ -7,24 +7,34 @@ participant ":Axios" as Axios
 participant ":Controller" as Controller
 participant ":jOOQ" as jOOQ
 
-User->DOM: User Does something
+User->DOM: User does something
 activate DOM
+
 DOM->Axios: useGetWhatever(...)
 activate Axios
+
 Axios->Controller: GET /MyEndpoint/
 activate Controller
+
 Axios->Controller: getMyEndpoint(...)
+
 Controller->jOOQ: Execute query
 activate jOOQ
+
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
-Controller<-jOOQ: Result Object
+
+jOOQ-->Controller: MyEndpointResponse
 deactivate jOOQ
-Axios<-Controller: 200 OK + Result JSON
+
+Controller-->Axios: 200 OK + MyEndpointResponse JSON
 deactivate Controller
-DOM<-Axios: JSON is displayed in\ncomponent
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: MyEndpointResponse received\nDOM updates component
 deactivate Axios
 deactivate DOM
 
-note over Axios: Tanstack Query handles Axios\ncalls and data state
+note over Axios: Tanstack Query maintains Axios\ncall and cached data state
 
 @enduml

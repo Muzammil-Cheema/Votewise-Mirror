@@ -7,25 +7,36 @@ participant ":Axios" as Axios
 participant ":StateController" as Controller
 participant ":jOOQ" as jOOQ
 
-User->DOM: User clicks on provisional ballots tab on state page
+User->DOM: User clicks on provisional ballots tab\non state page
 activate DOM
+
 DOM->Axios: useGetProvisionalBallots(stateAbbr)
 activate Axios
+
 Axios->Controller: GET /State/{stateAbbr}/ProvisionalBallots
 activate Controller
+
 Axios->Controller: getProvisionalBallots(stateAbbr)
+
 Controller->jOOQ: Execute query
 activate jOOQ
+
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
-Controller<-jOOQ: ProvisionalBallotDTO[]
+
+jOOQ-->Controller: ProvisionalBallotsResponse
 deactivate jOOQ
-Axios<-Controller: 200 OK + Result JSON
+
+Controller-->Axios: 200 OK + ProvisionalBallotsResponse JSON
 deactivate Controller
-DOM<-Axios: Provisional Ballots are displayed in\n charts, map, table components
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: ProvisionalBallotsResponse received\nDOM updates charts/map/table
 deactivate Axios
 deactivate DOM
 
-note over Axios: Tanstack Query handles Axios\ncalls and data state
-caption: GUI use cases 4 and 5 use the same sequence to retrieve provisional ballot data.\nThe front end decides the format of the data, whether it be a table, a choropleth map, or a bar chart.
+note over Axios: Tanstack Query manages Axios\ncall and cached data state
+
+caption: GUI use cases 4 and 5 reuse this sequence.\nFrontend components determine final visualization.
 
 @enduml
