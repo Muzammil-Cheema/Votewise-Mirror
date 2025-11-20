@@ -1,9 +1,9 @@
+import { reduceIgnoringNulls } from "@utils";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
 import Card from "../../Card";
 import DataGuard from "../../DataGuard";
-import { reduceIgnoringNulls } from "@utils";
 
 interface ProvisionalBallotChartField {
 	label: string;
