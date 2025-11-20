@@ -1,0 +1,42 @@
+@startuml
+title Use Case: GUI-13 Display of US voting equipment summary (SD)
+
+actor User
+participant ":DOM" as DOM
+participant ":Axios" as Axios
+participant ":VotingEquipmentController" as Controller
+participant ":jOOQ" as jOOQ
+
+User->DOM: User clicks voting equipment\nsummary button on splash page
+activate DOM
+
+DOM->Axios: useGetVotingEquipment()
+activate Axios
+
+Axios->Controller: GET /VotingEquipment
+activate Controller
+
+Axios->Controller: getAllVotingEquipment()
+
+Controller->jOOQ: Execute query
+activate jOOQ
+
+note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
+
+jOOQ-->Controller: VotingEquipmentResponse
+deactivate jOOQ
+
+Controller-->Axios: 200 OK + VotingEquipmentResponse JSON
+deactivate Controller
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: VotingEquipmentResponse received\nDOM displays equipment table
+deactivate Axios
+deactivate DOM
+
+note over Axios: Tanstack Query handles Axios\ncalls and data state
+
+caption: Table displays 2024 equipment data ordered by provider then model.\nColumns: quantity, age, OS, certification, scan rate, error rate, reliability, quality.
+
+@enduml
