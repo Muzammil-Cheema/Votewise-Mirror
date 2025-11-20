@@ -21,7 +21,7 @@ Controller<-jOOQ: ProvisionalBallotDTO[]
 deactivate jOOQ
 Axios<-Controller: 200 OK + Result JSON
 deactivate Controller
-DOM<-Axios: JSON is displayed in\nStateView component
+DOM<-Axios: Provisional Ballots are displayed in\n charts, map, table components
 deactivate Axios
 deactivate DOM
 
