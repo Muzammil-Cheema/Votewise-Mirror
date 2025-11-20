@@ -13,6 +13,7 @@ DOM->Axios: useGetProvisionalBallots(stateAbbr)
 activate Axios
 Axios->Controller: GET /State/{stateAbbr}/ProvisionalBallots
 activate Controller
+Axios->Controller: getProvisionalBallots(stateAbbr)
 Controller->jOOQ: Execute query
 activate jOOQ
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB

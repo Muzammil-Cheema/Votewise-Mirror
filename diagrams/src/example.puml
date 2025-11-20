@@ -13,6 +13,7 @@ DOM->Axios: useGetWhatever(...)
 activate Axios
 Axios->Controller: GET /MyEndpoint/
 activate Controller
+Axios->Controller: getMyEndpoint(...)
 Controller->jOOQ: Execute query
 activate jOOQ
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
