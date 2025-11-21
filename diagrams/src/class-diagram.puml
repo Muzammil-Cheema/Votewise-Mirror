@@ -1,0 +1,218 @@
+@startuml
+title VoteWise Server Class Diagram
+
+package "Controllers" {
+    class StateController {
+        - dsl: DSLContext
+        + getProvisionalBallots(stateAbbr: String): List<ProvisionalBallotDTO>
+        + getAllActiveVoters(stateAbbr: String): List<ActiveVotersDTO>
+        + getActiveVotersByYear(stateAbbr: String, year: Integer): List<ActiveVotersDTO>
+        + getPollbookDeletions(stateAbbr: String): List<PollbookDeletionsDTO>
+        + getMailBallotsRejected(stateAbbr: String): List<MailBallotsRejectedDTO>
+    }
+
+    class ComparisonController {
+        - dsl: DSLContext
+        + getComparisons(state1: String, state2: String): StateComparisonDTO
+    }
+
+    class VotingEquipmentController {
+        - dsl: DSLContext
+        + getStateVotingEquipment(stateAbbr: String): List<VotingEquipmentDTO>
+    }
+
+    class BoundaryController {
+        - dsl: DSLContext
+        - objectMapper: ObjectMapper
+        + getStateBoundaries(): List<JsonNode>
+        + getJurisdictionBoundaries(stateAbbrs: String): List<JsonNode>
+    }
+}
+
+package "DTOs (Data Transfer Objects)" {
+    class ProvisionalBallotDTO <<record>> {
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + totalCast: Integer
+        + fullyCounted: Integer
+        + partiallyCounted: Integer
+        + rejected: Integer
+        + other: Integer
+        + voterNotOnList: Integer
+        + voterLackedId: Integer
+        + electionOfficialChallengedEligibility: Integer
+        + anotherPersonChallengedEligibility: Integer
+        + voterNotResident: Integer
+        + voterRegistrationNotUpdated: Integer
+        + voterDidNotSurrenderMailBallot: Integer
+        + judgeExtendedVotingHours: Integer
+        + voterUsedSdr: Integer
+        + {static} from(j: Jurisdictions, pb: ProvisionalBallots): ProvisionalBallotDTO
+    }
+
+    class VotingEquipmentDTO <<record>> {
+        + id: Integer
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + type: String
+        + makeAndModel: String
+        + quantity: Integer
+        + {static} from(j: Jurisdictions, ve: VotingEquipment): VotingEquipmentDTO
+    }
+
+    class DropBoxStateComparisonDTO <<record>> {
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + dropBoxVotingRate: BigDecimal
+        + republicanVotingRate: BigDecimal
+        + {static} from(j: Jurisdictions, db: DropBoxStateComparison): DropBoxStateComparisonDTO
+    }
+
+    class StateComparisonDTO <<record>> {
+        + earlyVotingData: List<EarlyVotingStateComparison>
+        + dropBoxData: List<DropBoxStateComparisonDTO>
+        + voterRegistration: List<VoterRegistrationStateComparison>
+    }
+
+    class ActiveVotersDTO <<record>> {
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + registeredVoters: Integer
+        + {static} from(j: Jurisdictions, av: ActiveVoters): ActiveVotersDTO
+    }
+
+    class MailBallotsRejectedDTO <<record>> {
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + totalRejected: Integer
+        + {static} from(j: Jurisdictions, mb: MailBallotsRejected): MailBallotsRejectedDTO
+    }
+
+    class PollbookDeletionsDTO <<record>> {
+        + fipsCode: String
+        + year: Integer
+        + stateAbbr: String
+        + jurisdictionName: String
+        + totalDeletions: Integer
+        + {static} from(j: Jurisdictions, pd: PollbookDeletions): PollbookDeletionsDTO
+    }
+}
+
+package "POJOs (jOOQ Generated)" {
+    class Jurisdictions <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - stateAbbr: String
+        - jurisdictionName: String
+        - boundaries: JSONB
+        + getFipsCode(): String
+        + getYear(): Integer
+        + getStateAbbr(): String
+        + getJurisdictionName(): String
+        + getBoundaries(): JSONB
+    }
+
+    class ProvisionalBallots <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - totalCast: Integer
+        - fullyCounted: Integer
+        - partiallyCounted: Integer
+        - rejected: Integer
+        - other: Integer
+        - voterNotOnList: Integer
+        - voterLackedId: Integer
+        - electionOfficialChallengedEligibility: Integer
+        - anotherPersonChallengedEligibility: Integer
+        - voterNotResident: Integer
+        - voterRegistrationNotUpdated: Integer
+        - voterDidNotSurrenderMailBallot: Integer
+        - judgeExtendedVotingHours: Integer
+        - voterUsedSdr: Integer
+    }
+
+    class VotingEquipment <<POJO>> {
+        - id: Integer
+        - fipsCode: String
+        - year: Integer
+        - type: String
+        - makeAndModel: String
+        - quantity: Integer
+    }
+
+    class DropBoxStateComparison <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - dropBoxVotingRate: BigDecimal
+        - republicanVotingRate: BigDecimal
+    }
+
+    class EarlyVotingStateComparison <<POJO>> {
+        - stateAbbr: String
+        - totalEarlyVotes: Integer
+        - earlyVotingRate: BigDecimal
+    }
+
+    class VoterRegistrationStateComparison <<POJO>> {
+        - stateAbbr: String
+        - totalRegistered: Integer
+        - registrationRate: BigDecimal
+    }
+
+    class ActiveVoters <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - registeredVoters: Integer
+    }
+
+    class MailBallotsRejected <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - totalRejected: Integer
+    }
+
+    class PollbookDeletions <<POJO>> {
+        - fipsCode: String
+        - year: Integer
+        - totalDeletions: Integer
+    }
+}
+
+' Controller dependencies
+StateController --> ProvisionalBallotDTO : returns
+StateController --> ActiveVotersDTO : returns
+StateController --> PollbookDeletionsDTO : returns
+StateController --> MailBallotsRejectedDTO : returns
+ComparisonController --> StateComparisonDTO : returns
+VotingEquipmentController --> VotingEquipmentDTO : returns
+
+' DTO to POJO relationships
+ProvisionalBallotDTO ..> Jurisdictions : uses
+ProvisionalBallotDTO ..> ProvisionalBallots : uses
+VotingEquipmentDTO ..> Jurisdictions : uses
+VotingEquipmentDTO ..> VotingEquipment : uses
+DropBoxStateComparisonDTO ..> Jurisdictions : uses
+DropBoxStateComparisonDTO ..> DropBoxStateComparison : uses
+ActiveVotersDTO ..> Jurisdictions : uses
+ActiveVotersDTO ..> ActiveVoters : uses
+MailBallotsRejectedDTO ..> Jurisdictions : uses
+MailBallotsRejectedDTO ..> MailBallotsRejected : uses
+PollbookDeletionsDTO ..> Jurisdictions : uses
+PollbookDeletionsDTO ..> PollbookDeletions : uses
+
+' StateComparisonDTO composition
+StateComparisonDTO *-- DropBoxStateComparisonDTO : contains
+StateComparisonDTO *-- EarlyVotingStateComparison : contains
+StateComparisonDTO *-- VoterRegistrationStateComparison : contains
+
+@enduml
