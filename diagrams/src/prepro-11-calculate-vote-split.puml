@@ -1,0 +1,104 @@
+@startuml
+title Activity Diagram: Prepro-11 Calculate Republican/Democratic Vote Split
+
+note right
+  **Target Schema:**
+  - FIPS_Code: TEXT (FK → jurisdictions)
+  - Year: INTEGER (FK → jurisdictions)
+  - Votes_Dem: INTEGER
+  - Votes_Rep: INTEGER
+  - Votes_Diff: INTEGER
+  PRIMARY KEY: (FIPS_Code, Year)
+end note
+
+start
+
+:Create VoteSplitStateComparisonTable class;
+note right: Extends BaseTableCreator
+
+:Define table columns;
+note right
+  - FIPS_Code (TEXT)
+  - Year (INTEGER)
+  - Votes_Dem (INTEGER)
+  - Votes_Rep (INTEGER)
+  - Votes_Diff (INTEGER)
+end note
+
+:Implement get_create_sql();
+note right
+  PRIMARY KEY (FIPS_Code, Year)
+  FOREIGN KEY (FIPS_Code, Year)
+    REFERENCES jurisdictions(FIPS_Code, Year)
+end note
+
+partition "insert() function" {
+    :Load EAVS dataset (2024);
+    note right: di.get_eavs_df(2024)
+
+    :Load 2024 election dataset;
+    note right: di.get_election_df(2024)
+
+    partition "Merge function" {
+        :Clean election 2024 data;
+        note right
+          Replace invalid entries in
+          votes_dem, votes_gop, diff
+          with 0 and ensure numeric
+        end note
+
+        :Rename election columns;
+        note right
+          votes_dem → Votes_Dem
+          votes_gop → Votes_Rep
+          diff → Votes_Diff
+        end note
+
+        :Standardize county_fips code format;
+        note right
+          Format election FIPS codes to match
+          EAVS FIPS code format (padding, etc.)
+        end note
+
+        :Merge dataframes on FIPS code;
+        note right
+          Inner join - only entries
+          matched in both dataframes
+        end note
+
+        :Reduce to required columns only;
+        note right
+          Keep only:
+          - FIPS_Code
+          - Year
+          - Votes_Dem
+          - Votes_Rep
+          - Votes_Diff
+        end note
+
+        :Return merged dataframe;
+    }
+
+    :Convert dataframe to CSV buffer;
+    note right
+      buffer = StringIO()
+      df.to_csv(buffer, index=False, header=False)
+      buffer.seek(0)
+    end note
+
+    :Bulk COPY into vote_split_state_comparison table;
+    note right: cursor.copy_expert("COPY vote_split_state_comparison FROM STDIN WITH CSV", buffer)
+}
+
+:Create boilerplate main function;
+note right
+  if __name__ == "__main__":
+      table = VoteSplitStateComparisonTable()
+      table.execute()
+end note
+
+stop
+
+caption This preprocessor enables vote split calculation for GUI-24\n(Drop box voting bubble chart) by determining which party\nwon each EAVS geographic unit in the 2024 Presidential election.
+
+@enduml
