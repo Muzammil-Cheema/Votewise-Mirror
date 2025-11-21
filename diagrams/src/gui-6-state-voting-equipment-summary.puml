@@ -9,19 +9,27 @@ participant ":jOOQ" as jOOQ
 
 User->DOM: User clicks on voting equipment\ntable tab on state page
 activate DOM
+
 DOM->Axios: useGetVotingEquipment(stateAbbr)
 activate Axios
+
 Axios->Controller: GET /VotingEquipment/State/{stateAbbr}
 activate Controller
-Axios->Controller: getStateVotingEquipment(stateAbbr)
+
 Controller->jOOQ: Execute query
 activate jOOQ
+
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
-Controller<-jOOQ: VotingEquipmentDTO[]
+
+jOOQ-->Controller: VotingEquipmentResponse
 deactivate jOOQ
-Axios<-Controller: 200 OK + Result JSON
+
+Controller-->Axios: 200 OK + VotingEquipmentResponse JSON
 deactivate Controller
-DOM<-Axios: Voting Equipment shows in table component
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: VotingEquipmentResponse received\nDOM displays table
 deactivate Axios
 deactivate DOM
 
