@@ -1,0 +1,83 @@
+@startuml
+title Activity Diagram: Prepro-1 Build "states" Table with Boundary Data
+
+note right
+  **Target Schema:**
+  - State_Abbr: VARCHAR(2) PRIMARY KEY
+  - State_Full: TEXT NOT NULL
+  - Boundaries: JSONB
+end note
+
+start
+
+:Load EAVS dataset (2024);
+note right
+  di.get_eavs_df(2024)
+  Returns DataFrame with
+  State_Abbr and State_Full columns
+end note
+
+:Copy source dataframe;
+note right: df.copy() → df_copy
+
+:Rename columns based on eavs mapping;
+note right: df_copy.rename(columns=eavs_columns)
+
+:Keep only EAVS-sourced columns\n(State_Abbr, State_Full);
+
+:Remove duplicate states;
+note right: df_copy.drop_duplicates(subset=['State_Abbr'])
+
+:Sort states by abbreviation;
+note right: df_copy.sort_values('State_Abbr')
+
+:Load state GeoJSON boundaries;
+note right
+  di.get_state_geojson()['features']
+  Returns list of GeoJSON features
+end note
+
+:Build lookup map (State_Full → State_Abbr);
+note right
+  dict(zip(df_copy['State_Full'],
+           df_copy['State_Abbr']))
+  Returns state_lookup dict
+end note
+
+repeat
+    :Take next boundary feature;
+    :Normalize NAME property to uppercase;
+    note right: feature['properties']['NAME'].upper()
+
+    if (Matches known state?) then (yes)
+        :Create feature copy;
+        note right: json.loads(json.dumps(feature))
+        :Attach STATE_ABBR to feature properties;
+        note right: feature_copy['properties']['STATE_ABBR'] = state_lookup[state_name]
+        :Store in boundary_map;
+        note right: boundary_map[state_name] = json.dumps(feature_copy)
+    else (no)
+        :Store feature as-is in boundary_map;
+        note right: boundary_map[state_name] = json.dumps(feature)
+    endif
+
+repeat while (More features?) is (yes)
+->no;
+
+:Map GeoJSON boundaries to states\nusing State_Full column;
+note right: df_copy['Boundaries'] = df_copy['State_Full'].map(boundary_map)
+
+:Convert dataframe to CSV buffer;
+note right
+  buffer = StringIO()
+  df_copy.to_csv(buffer, index=False, header=False)
+end note
+
+:Reset buffer position;
+note right: buffer.seek(0)
+
+:Bulk COPY into states table;
+note right: cursor.copy_expert("COPY states FROM STDIN WITH CSV", buffer)
+
+stop
+@enduml
