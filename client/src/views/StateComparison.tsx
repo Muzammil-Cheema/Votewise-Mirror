@@ -4,6 +4,7 @@ import EarlyVotingComparisonTable from "../components/StateComparison/EarlyVotin
 import VoterRegistrationComparisonTable from "../components/StateComparison/VoterRegistrationComparisonTable";
 import states from "../data/states.json";
 
+// Use case: GUI-15. Compare Republican and Democratic states (required)
 const StateComparison = () => {
 	const { data, isLoading, error } = useGetComparisons({
 		state1: states.votingAnalysisRepublican,
