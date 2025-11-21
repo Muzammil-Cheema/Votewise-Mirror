@@ -71,7 +71,6 @@ jooq {
                         }
                     }
                     generate {
-                        daos = true
                         pojos = true
                         records = true
                     }
