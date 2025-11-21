@@ -5,7 +5,7 @@ actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
 participant ":VotingEquipmentController" as Controller
-participant ":jOOQ" as jOOQ
+participant ":DSLContext" as jOOQ
 
 User->DOM: User clicks on voting equipment\ntable tab on state page
 activate DOM

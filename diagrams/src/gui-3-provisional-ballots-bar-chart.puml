@@ -5,7 +5,7 @@ actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
 participant ":StateController" as Controller
-participant ":jOOQ" as jOOQ
+participant ":DSLContext" as jOOQ
 
 User->DOM: User clicks on provisional ballots tab\non state page
 activate DOM

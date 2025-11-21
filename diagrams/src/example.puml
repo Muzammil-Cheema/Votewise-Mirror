@@ -5,7 +5,7 @@ actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
 participant ":Controller" as Controller
-participant ":jOOQ" as jOOQ
+participant ":DSLContext" as jOOQ
 
 User->DOM: User does something
 activate DOM

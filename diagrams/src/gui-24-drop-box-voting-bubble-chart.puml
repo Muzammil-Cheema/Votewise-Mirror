@@ -5,7 +5,7 @@ actor User
 participant ":DOM" as DOM
 participant ":Axios" as Axios
 participant ":ComparisonController" as Controller
-participant ":jOOQ" as jOOQ
+participant ":DSLContext" as jOOQ
 
 User->DOM: User selects State Comparison\npage from splash page
 activate DOM
