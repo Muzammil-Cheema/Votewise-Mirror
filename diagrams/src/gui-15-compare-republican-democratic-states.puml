@@ -1,0 +1,42 @@
+@startuml
+title Use Case: GUI-15 Compare Republican and Democratic states (SD)
+
+actor User
+participant ":DOM" as DOM
+participant ":Axios" as Axios
+participant ":StateController" as Controller
+participant ":jOOQ" as jOOQ
+
+User->DOM: User clicks compare states\nbutton on splash page
+activate DOM
+
+DOM->Axios: useGetComparisons()
+activate Axios
+
+Axios->Controller: GET /StateComparison/
+activate Controller
+
+Axios->Controller: getComparisons(state1, state2)
+
+Controller->jOOQ: Execute query
+activate jOOQ
+
+note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
+
+jOOQ-->Controller: StateComparisonResponse
+deactivate jOOQ
+
+Controller-->Axios: 200 OK + StateComparisonResponse JSON
+deactivate Controller
+
+note over Controller: Jackson serializes\nresponse into JSON
+
+Axios-->DOM: StateComparisonResponse received\nDOM displays comparison data
+deactivate Axios
+deactivate DOM
+
+note over Axios: Tanstack Query handles Axios\ncalls and data state
+
+caption: Table displays two columns (Republican vs Democratic state).\nData includes: felony voting rights, mail ballots %, drop box ballots %, turnout, etc.
+
+@enduml
