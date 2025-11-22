@@ -1,0 +1,109 @@
+@startuml
+title Use Case: Prepro-7 Analyze voter registration data for one state (AD)
+
+note right
+  **Target Schema:**
+  - State_Abbr: VARCHAR(2) PRIMARY KEY (FK → states)
+  - Total_Registered_Voters: INTEGER
+  - Republican_Voters: INTEGER
+  - Democratic_Voters: INTEGER
+  - Unaffiliated_Voters: INTEGER
+  - Has_Party_Data: BOOLEAN
+end note
+
+start
+
+:Create VoterRegistrationAnalysisTable class;
+note right: Extends BaseTableCreator
+
+:Define table columns;
+note right
+  - State_Abbr (VARCHAR(2))
+  - Total_Registered_Voters (INTEGER)
+  - Republican_Voters (INTEGER)
+  - Democratic_Voters (INTEGER)
+  - Unaffiliated_Voters (INTEGER)
+  - Has_Party_Data (BOOLEAN)
+end note
+
+:Implement get_create_sql();
+note right
+  PRIMARY KEY (State_Abbr)
+  FOREIGN KEY (State_Abbr)
+    REFERENCES states(State_Abbr)
+end note
+
+partition "insert() function" {
+    :Download voter registration data for target state;
+    note right
+      di.get_voter_registration_df(state_abbr)
+      Returns raw voter registration data
+    end note
+
+    :Check data completeness;
+    note right
+      Validate required fields exist
+      Check for null/missing values
+    end note
+
+    if (Contains party preference data?) then (yes)
+        :Set Has_Party_Data = True;
+
+        :Count voters by party affiliation;
+        note right
+          Republican_Voters = count(party == 'Republican')
+          Democratic_Voters = count(party == 'Democratic')
+          Unaffiliated_Voters = count(party == 'Unaffiliated')
+        end note
+    else (no)
+        :Set Has_Party_Data = False;
+
+        :Set party counts to 0;
+        note right
+          Republican_Voters = 0
+          Democratic_Voters = 0
+          Unaffiliated_Voters = 0
+        end note
+    endif
+
+    :Calculate total registered voters;
+    note right
+      Total_Registered_Voters = df.shape[0]
+      or sum of all party affiliations
+    end note
+
+    :Create summary dataframe;
+    note right
+      df_summary = pd.DataFrame({
+        'State_Abbr': [state_abbr],
+        'Total_Registered_Voters': [total],
+        'Republican_Voters': [rep_count],
+        'Democratic_Voters': [dem_count],
+        'Unaffiliated_Voters': [unaffiliated_count],
+        'Has_Party_Data': [has_party_data]
+      })
+    end note
+
+    :Convert dataframe to CSV buffer;
+    note right
+      buffer = StringIO()
+      df_summary.to_csv(buffer, index=False, header=False)
+      buffer.seek(0)
+    end note
+
+    :Bulk COPY into voter_registration_analysis table;
+    note right: cursor.copy_expert("COPY voter_registration_analysis FROM STDIN WITH CSV", buffer)
+}
+
+:Create boilerplate main function;
+note right
+  if __name__ == "__main__":
+      table = VoterRegistrationAnalysisTable()
+      table.execute()
+end note
+
+stop
+
+caption This preprocessor analyzes voter registration data completeness\nand creates summary statistics for Republican, Democratic, and\nunaffiliated voters for state comparison.
+
+@enduml

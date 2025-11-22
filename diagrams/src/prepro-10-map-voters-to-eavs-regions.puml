@@ -1,0 +1,153 @@
+@startuml
+title Use Case: Prepro-10 Determine EAVS region for each voter in registration dataset (AD)
+
+note right
+  **Target Schema:**
+  - Voter_ID: TEXT PRIMARY KEY
+  - State_Abbr: VARCHAR(2)
+  - FIPS_Code: TEXT (FK → jurisdictions)
+  - Year: INTEGER
+  - County_Name: TEXT
+  - Zip_Code: VARCHAR(10)
+  - Address: TEXT
+end note
+
+start
+
+:Create VoterEAVSRegionMappingTable class;
+note right: Extends BaseTableCreator
+
+:Define table columns;
+note right
+  - Voter_ID (TEXT)
+  - State_Abbr (VARCHAR(2))
+  - FIPS_Code (TEXT)
+  - Year (INTEGER)
+  - County_Name (TEXT)
+  - Zip_Code (VARCHAR(10))
+  - Address (TEXT)
+end note
+
+:Implement get_create_sql();
+note right
+  PRIMARY KEY (Voter_ID)
+  FOREIGN KEY (FIPS_Code, Year)
+    REFERENCES jurisdictions(FIPS_Code, Year)
+end note
+
+partition "insert() function" {
+    :Load voter registration dataset;
+    note right
+      di.get_voter_registration_df(state_abbr)
+      Returns DataFrame with voter records
+    end note
+
+    :Load EAVS jurisdictions dataset;
+    note right
+      di.get_eavs_df(2024)
+      Returns DataFrame with FIPS codes
+      and jurisdiction names
+    end note
+
+    :Extract geographic identifiers from voters;
+    note right
+      Parse address fields:
+      - County name
+      - Zip code
+      - Full address
+    end note
+
+    if (Voter data contains FIPS code?) then (yes)
+        :Use FIPS code directly;
+        note right: voters_df['FIPS_Code']
+    else (no)
+        :Determine EAVS region by matching;
+        note right
+          Match methods (in order of preference):
+          1. County name match
+          2. Zip code to county lookup
+          3. Address geocoding to county
+        end note
+
+        partition "Geographic Matching" {
+            :Normalize county names;
+            note right
+              Remove suffixes like "County", "Parish"
+              Convert to uppercase
+              Strip whitespace
+            end note
+
+            :Create county name lookup;
+            note right
+              eavs_lookup = dict(zip(
+                eavs_df['County_Name_Normalized'],
+                eavs_df['FIPS_Code']
+              ))
+            end note
+
+            repeat
+                :Take next voter record;
+
+                if (County name available?) then (yes)
+                    :Normalize voter county name;
+
+                    if (Matches EAVS jurisdiction?) then (yes)
+                        :Map to FIPS code via county lookup;
+                    else (no)
+                        :Try zip code matching;
+                    endif
+                else (no)
+                    :Try zip code matching;
+                endif
+
+                if (FIPS code still not found?) then (yes)
+                    :Flag as unmatched;
+                    note right: Set FIPS_Code = NULL
+                else (no)
+                    :FIPS code assigned;
+                endif
+
+            repeat while (More voters?) is (yes)
+            ->no;
+        }
+    endif
+
+    :Add Year column;
+    note right: voters_df['Year'] = 2024
+
+    :Select required columns only;
+    note right
+      Keep only:
+      - Voter_ID
+      - State_Abbr
+      - FIPS_Code
+      - Year
+      - County_Name
+      - Zip_Code
+      - Address
+    end note
+
+    :Remove records with NULL FIPS_Code;
+    note right: df.dropna(subset=['FIPS_Code'])
+
+    :Convert dataframe to CSV buffer;
+    note right
+      buffer = StringIO()
+      df.to_csv(buffer, index=False, header=False)
+      buffer.seek(0)
+    end note
+
+    :Bulk COPY into voter_eavs_region_mapping table;
+    note right: cursor.copy_expert("COPY voter_eavs_region_mapping FROM STDIN WITH CSV", buffer)
+}
+
+:Create boilerplate main function;
+note right
+  if __name__ == "__main__":
+      table = VoterEAVSRegionMappingTable()
+      table.execute()
+end note
+
+stop
+
+@enduml

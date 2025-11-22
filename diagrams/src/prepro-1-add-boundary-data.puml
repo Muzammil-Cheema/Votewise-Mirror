@@ -1,5 +1,5 @@
 @startuml
-title Activity Diagram: Prepro-1 Build "states" Table with Boundary Data
+title Use Case: Prepro-1 Add boundary data to your DB (AD)
 
 note right
   **Target Schema:**

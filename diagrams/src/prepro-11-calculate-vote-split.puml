@@ -1,5 +1,5 @@
 @startuml
-title Activity Diagram: Prepro-11 Calculate Republican/Democratic Vote Split
+title Use Case: Prepro-11 Calculate the Republican/Democratic vote split (AD)
 
 note right
   **Target Schema:**
