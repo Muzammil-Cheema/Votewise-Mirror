@@ -54,7 +54,7 @@ class DataInjector:
         return self._dataframes[year]
     
     def get_elections_2024_df(self):
-        download_file(
+        path = download_file(
             "https://raw.githubusercontent.com/tonmcg/US_County_Level_Election_Results_08-24/refs/heads/master/2024_US_County_Level_Presidential_Results.csv",
             path="Election_2024.csv"
         )
@@ -62,32 +62,52 @@ class DataInjector:
         if "election_2024" not in self._extras:
             log('>', "Loading 2024 election results data...")
             import pandas as pd
-            self._extras["election_2024"] = pd.read_csv("data/Election_2024.csv")
+            self._extras["election_2024"] = pd.read_csv(path)
             log('+', "2024 election results data loaded and cached")
 
         return self._extras["election_2024"]
 
     def get_state_geojson(self):     
-        download_file(
+        path = download_file(
             "https://eric.clst.org/assets/wiki/uploads/Stuff/gz_2010_us_040_00_20m.json",
             path="state_boundaries.json"
         )
 
         import json
-        with open("data/state_boundaries.json", "r") as f:
+        with open(path, "r") as f:
             boundaries = json.load(f)
         return boundaries
     
     def get_county_geojson(self):
-        download_file(
+        path = download_file(
             "https://eric.clst.org/assets/wiki/uploads/Stuff/gz_2010_us_050_00_20m.json",
             path="county_boundaries.json"
         )
 
         import json
-        with open("data/county_boundaries.json", "r") as f:
+        with open(path, "r") as f:
             boundaries = json.load(f)
         return boundaries
+    
+    def get_cvap_df(self):
+        path = download_file(
+            "https://www2.census.gov/programs-surveys/decennial/rdo/datasets/2023/2023-cvap/CVAP_2019-2023_ACS_csv_files.zip",
+            path="cvap.zip"
+        )
+
+        # Unzip the file
+        if not os.path.exists("data/cvap"):
+            import zipfile
+            with zipfile.ZipFile(path, 'r') as zip_ref:
+                zip_ref.extractall("data/cvap")
+        
+        if "cvap" not in self._extras:
+            log('>', "Loading CVAP county data...")
+            import pandas as pd
+            self._extras["cvap"] = pd.read_csv("data/cvap/County.csv", encoding="latin-1")
+            log('+', "CVAP county data loaded and cached")
+
+        return self._extras["cvap"]
 
     def get_external_df(self, name: str, loader_func):
         """
