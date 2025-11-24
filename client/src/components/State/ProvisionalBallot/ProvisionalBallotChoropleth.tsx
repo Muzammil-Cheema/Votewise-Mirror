@@ -34,13 +34,20 @@ const ProvisionalBallotChoropleth = ({
 		return acc;
 	}, {});
 
+	// Calculate dynamic min/max from actual data
+	const dataValues = Object.values(countyChoroplethData ?? {}).filter(
+		(val) => val > 0,
+	);
+	const minValue = 0;
+	const maxValue = dataValues.length > 0 ? Math.max(...dataValues) : 50;
+	const roundToNearest = 50;
+
 	const choroplethScale = getChoroplethScale({
 		palette: color,
 		buckets: buckets,
-		min: 0,
-		max: 50,
+		min: minValue,
+		max: Math.ceil(maxValue / roundToNearest) * roundToNearest,
 		showAboveMax: true,
-		minAdditive: 1,
 	});
 
 	return (
