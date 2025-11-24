@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useParams, useSearchParams } from "react-router";
+import { useGetCVAPPercentage } from "../../src/api/votewise/state-controller/state-controller";
 import ActiveVoterChart from "../components/State/ActiveVoter/ActiveVoterChart";
 import ActiveVoterChoropleth from "../components/State/ActiveVoter/ActiveVoterChoropleth";
 import ActiveVoterTable from "../components/State/ActiveVoter/ActiveVoterTable";
@@ -17,7 +18,6 @@ import VoterRegistrationChart from "../components/State/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/State/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/State/VotingEquipmentTable";
 import states from "../data/states.json";
-import { useGetCVAPPercentage } from "../../src/api/votewise/state-controller/state-controller";
 
 const StateView = () => {
 	const { name } = useParams();

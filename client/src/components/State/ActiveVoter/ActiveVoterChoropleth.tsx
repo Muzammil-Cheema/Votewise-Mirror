@@ -29,20 +29,20 @@ const ActiveVoterChoropleth = ({
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
 		);
 
-		const totalInactiveVoters = match?.totalInactiveVoters ?? 0;
+		const totalActiveVoters = match?.totalActiveVoters ?? 0;
 		const totalRegisteredVoters = match?.totalRegisteredVoters ?? 0;
 		acc[county.properties?.GEO_ID ?? ""] =
 			totalRegisteredVoters === 0
 				? 0
-				: totalInactiveVoters / totalRegisteredVoters;
+				: totalActiveVoters / totalRegisteredVoters;
 		return acc;
 	}, {});
 
 	const choroplethScale = getChoroplethScale({
 		palette: color,
 		buckets: 5,
-		max: 0.2,
-		showAboveMax: true,
+		min: 0.8,
+		max: 1,
 		label: (num) => `${Math.round(num * 100)}%`,
 	});
 
