@@ -499,6 +499,160 @@ export function useGetMailBallotsRejected<
 	return query;
 }
 
+export const getCVAPPercentage = (stateAbbr: string, signal?: AbortSignal) => {
+	return axiosInstance<number>({
+		url: `/State/${stateAbbr}/CVAPPercentage`,
+		method: "GET",
+		signal,
+	});
+};
+
+export const getGetCVAPPercentageQueryKey = (stateAbbr?: string) => {
+	return [`/State/${stateAbbr}/CVAPPercentage`] as const;
+};
+
+export const getGetCVAPPercentageQueryOptions = <
+	TData = Awaited<ReturnType<typeof getCVAPPercentage>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCVAPPercentage>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
+	const { query: queryOptions } = options ?? {};
+
+	const queryKey =
+		queryOptions?.queryKey ?? getGetCVAPPercentageQueryKey(stateAbbr);
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getCVAPPercentage>>
+	> = ({ signal }) => getCVAPPercentage(stateAbbr, signal);
+
+	return {
+		queryKey,
+		queryFn,
+		enabled: !!stateAbbr,
+		...queryOptions,
+	} as UseQueryOptions<
+		Awaited<ReturnType<typeof getCVAPPercentage>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetCVAPPercentageQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getCVAPPercentage>>
+>;
+export type GetCVAPPercentageQueryError = unknown;
+
+export function useGetCVAPPercentage<
+	TData = Awaited<ReturnType<typeof getCVAPPercentage>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCVAPPercentage>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCVAPPercentage>>,
+					TError,
+					Awaited<ReturnType<typeof getCVAPPercentage>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCVAPPercentage<
+	TData = Awaited<ReturnType<typeof getCVAPPercentage>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCVAPPercentage>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCVAPPercentage>>,
+					TError,
+					Awaited<ReturnType<typeof getCVAPPercentage>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCVAPPercentage<
+	TData = Awaited<ReturnType<typeof getCVAPPercentage>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCVAPPercentage>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+
+export function useGetCVAPPercentage<
+	TData = Awaited<ReturnType<typeof getCVAPPercentage>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCVAPPercentage>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+} {
+	const queryOptions = getGetCVAPPercentageQueryOptions(stateAbbr, options);
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+	query.queryKey = queryOptions.queryKey;
+
+	return query;
+}
+
 export const getAllActiveVoters = (stateAbbr: string, signal?: AbortSignal) => {
 	return axiosInstance<ActiveVotersDTO[]>({
 		url: `/State/${stateAbbr}/ActiveVoters`,

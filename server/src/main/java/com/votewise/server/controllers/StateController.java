@@ -24,6 +24,8 @@ import static com.votewise.jooq.Tables.JURISDICTIONS;
 import static com.votewise.jooq.Tables.MAIL_BALLOTS_REJECTED;
 import static com.votewise.jooq.Tables.POLLBOOK_DELETIONS;
 import static com.votewise.jooq.Tables.PROVISIONAL_BALLOTS;
+import static com.votewise.jooq.Tables.CVAP;
+import static org.jooq.impl.DSL.sum;
 
 @RestController
 @RequestMapping("/State")
@@ -123,5 +125,36 @@ public class StateController {
                         record.into(JURISDICTIONS).into(Jurisdictions.class),
                         record.into(MAIL_BALLOTS_REJECTED).into(MailBallotsRejected.class)
                 ));
+    }
+
+    @GetMapping("/{stateAbbr}/CVAPPercentage")
+    @Cacheable(value = "cvapPercentage", key="#stateAbbr")
+    public double getCVAPPercentage(
+            @PathVariable String stateAbbr
+    ) {
+        var totalRegistered = this.dsl
+                .select(sum(ACTIVE_VOTERS.TOTAL_REGISTERED_VOTERS))
+                .from(JURISDICTIONS)
+                .leftJoin(ACTIVE_VOTERS)
+                .on(ACTIVE_VOTERS.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
+                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
+                .and(JURISDICTIONS.YEAR.eq(2024))
+                .and(ACTIVE_VOTERS.YEAR.eq(2024))
+                .fetchOneInto(Integer.class);
+
+        var totalCvap = this.dsl
+                .select(sum(CVAP.CVAP_EST))
+                .from(JURISDICTIONS)
+                .leftJoin(CVAP)
+                .on(CVAP.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
+                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
+                .and(JURISDICTIONS.YEAR.eq(2024))
+                .and(CVAP.CATEGORY_NUMBER.eq(1)) // Total
+                .fetchOneInto(Integer.class);
+
+        if (totalRegistered == null) totalRegistered = 0;
+        if (totalCvap == null || totalCvap == 0) return 0;
+
+        return (double) totalRegistered / (double) totalCvap;
     }
 }

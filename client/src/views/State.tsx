@@ -17,6 +17,7 @@ import VoterRegistrationChart from "../components/State/VoterRegistrationChart";
 import VotingEquipmentMap from "../components/State/VotingEquipmentMap";
 import VotingEquipmentTable from "../components/State/VotingEquipmentTable";
 import states from "../data/states.json";
+import { useGetCVAPPercentage } from "../../src/api/votewise/state-controller/state-controller";
 
 const StateView = () => {
 	const { name } = useParams();
@@ -25,6 +26,8 @@ const StateView = () => {
 		states.names[state as keyof typeof states.names] ?? "Unknown State";
 	const [searchParams] = useSearchParams();
 	const tabParam = searchParams.get("tab");
+
+	const cvapPercentage = useGetCVAPPercentage(state);
 
 	const options = {
 		// GUI-20 is just a map with voting regions. Should be seen on many state pages.
@@ -103,9 +106,11 @@ const StateView = () => {
 		}
 	};
 
+	const isDetailedState = states.detailedStates.includes(state);
+
 	return (
 		<div className="flex h-full w-full items-stretch">
-			<div className="w-56 h-full bg-base-200">
+			<div className="w-56 h-full bg-base-200 flex flex-col">
 				{Object.keys(options).map((option) => (
 					<ul className="menu menu-md w-full" key={option}>
 						<li>
@@ -125,6 +130,12 @@ const StateView = () => {
 						</li>
 					</ul>
 				))}
+				{isDetailedState && cvapPercentage.data !== undefined && (
+					<div className="flex justify-between mt-auto p-4 items-center text-sm">
+						<span>CVAP Voters Eligible:</span>
+						<span>{Math.min(cvapPercentage.data * 100, 100).toFixed(2)}%</span>
+					</div>
+				)}
 			</div>
 			<div className="p-4 flex-1 grid grid-cols-2 gap-4 overflow-auto">
 				{tabContent()}
