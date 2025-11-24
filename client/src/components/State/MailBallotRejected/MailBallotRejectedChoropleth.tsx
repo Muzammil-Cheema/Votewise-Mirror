@@ -37,12 +37,21 @@ const MailBallotRejectedChoropleth = ({
 		return acc;
 	}, {});
 
+	// Calculate dynamic min/max from actual data
+	const dataValues = Object.values(countyChoroplethData ?? {}).filter(
+		(val) => val > 0,
+	);
+	const minValue = 0;
+	const maxValue = dataValues.length > 0 ? Math.max(...dataValues) : 0.05;
+	const roundToNearest = 0.01; // Round to nearest 1%
+
 	const choroplethScale = getChoroplethScale({
 		palette: color,
 		buckets: 5,
-		max: 0.05,
+		min: minValue,
+		max: Math.ceil(maxValue / roundToNearest) * roundToNearest,
 		showAboveMax: true,
-		label: (num) => `${Math.round(num * 100)}%`,
+		label: (num) => `${(num * 100).toFixed(1)}%`,
 	});
 
 	return (
