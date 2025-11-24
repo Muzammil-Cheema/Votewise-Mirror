@@ -29,7 +29,7 @@ const ActiveVoterTable = ({ className = "", state }: ActiveVoterTableProps) => {
 							"totalRegisteredVoters",
 							"totalActiveVoters",
 							"totalInactiveVoters",
-							"other",
+							// "other",
 						]}
 						headers={{
 							jurisdictionName: "Jurisdiction",
