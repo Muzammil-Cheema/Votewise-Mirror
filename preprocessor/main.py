@@ -35,22 +35,26 @@ def main():
         from tables import jurisdictions_table
         jurisdictions_table.main(di)
 
-        from tables import pollbook_deletions_table
-        pollbook_deletions_table.main(di)
-        from tables import mail_ballots_rejected_table
-        mail_ballots_rejected_table.main(di)
         from tables import active_voters_table
         active_voters_table.main(di)
-        from tables import provisional_ballots_table
-        provisional_ballots_table.main(di)
-        from tables import voting_equipment_table
-        voting_equipment_table.main(di)
-        from tables import early_voting_state_comparison_table
-        early_voting_state_comparison_table.main(di)
+        from tables import cvap_table
+        cvap_table.main(di)
         from tables import drop_box_state_comparison_table
         drop_box_state_comparison_table.main(di)
+        from tables import early_voting_state_comparison_table
+        early_voting_state_comparison_table.main(di)
+        from tables import mail_ballots_rejected_table
+        mail_ballots_rejected_table.main(di)
+        from tables import pollbook_deletions_table
+        pollbook_deletions_table.main(di)
+        from tables import provisional_ballots_table
+        provisional_ballots_table.main(di)
         from tables import voter_registration_state_comparison_table
         voter_registration_state_comparison_table.main(di)
+        from tables import voter_registration_table
+        voter_registration_table.main(di)
+        from tables import voting_equipment_table
+        voting_equipment_table.main(di)
 
         # Close DI resources
         di.close()

@@ -192,7 +192,7 @@ class FloridaVoterRegistrationTable(BaseTableCreator):
         "LIB": "Liberty",
         "MAD": "Madison",
         "MAN": "Manatee",
-        "MAR": "Marion",
+        "MRN": "Marion",
         "MRT": "Martin",
         "MON": "Monroe",
         "NAS": "Nassau",
