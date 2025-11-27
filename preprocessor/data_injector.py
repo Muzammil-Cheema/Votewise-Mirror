@@ -2,7 +2,7 @@ import os
 import requests
 from logger import log
 
-def download_file(url: str, path: str, folder: str = "data"):
+def download_file(url: str, path: str, folder: str = "data", headers: dict | None = None):
     # Check if filename_or_filepath is an absolute path or just a filename
     if os.path.isabs(path):
         filepath = path
@@ -19,7 +19,7 @@ def download_file(url: str, path: str, folder: str = "data"):
 
     # Download the file
     log('>', f"Downloading {os.path.basename(filepath)}...")
-    with requests.get(url, stream=True) as r:
+    with requests.get(url, stream=True, headers=headers) as r:
         r.raise_for_status()
         with open(filepath, "wb") as f:
             for chunk in r.iter_content(chunk_size=8192):
@@ -108,6 +108,73 @@ class DataInjector:
             log('+', "CVAP county data loaded and cached")
 
         return self._extras["cvap"]
+    
+    def get_voter_registration(self):
+        # Get GitHub PAT from environment variable
+        github_token = os.getenv("GITHUB_TOKEN")
+        if not github_token:
+            log('!', "GITHUB_TOKEN not set. Cannot download private release asset.")
+            return
+
+        headers = {
+            "Authorization": f"Bearer {github_token}",
+            "Accept": "application/octet-stream",
+            "X-GitHub-Api-Version": "2022-11-28"
+        }
+
+        # Use GitHub API to download private release asset
+        # Format: https://api.github.com/repos/{owner}/{repo}/releases/assets/{asset_id}
+        # First, we need to get the asset ID from the release
+        api_url = "https://api.github.com/repos/edlessz/votewise/releases/tags/Data"
+
+        log('>', "Fetching release information from GitHub API...")
+        response = requests.get(api_url, headers={
+            "Authorization": f"Bearer {github_token}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28"
+        })
+
+        if response.status_code != 200:
+            log('!', f"Failed to fetch release info: {response.status_code} - {response.text}")
+            return
+
+        release_data = response.json()
+
+        # Find the asset with the matching name
+        asset_name = "Florida.Department.of.State.Statewide.Voter.Registration.and.Voting.History.Extract.File.zip"
+        asset = None
+        for a in release_data.get("assets", []):
+            if a["name"] == asset_name:
+                asset = a
+                break
+
+        if not asset:
+            log('!', f"Asset '{asset_name}' not found in release")
+            return
+
+        # Download using the asset URL
+        download_url = asset["url"]
+        path = download_file(
+            download_url,
+            path="florida_voter_registration.zip",
+            headers=headers
+        )
+
+        # Unzip the file
+        import zipfile
+        if not os.path.exists("data/florida_voter_registration"):
+            log('>', "Unzipping Florida voter registration data...")
+            with zipfile.ZipFile(path, 'r') as zip_ref:
+                zip_ref.extractall("data/florida_voter_registration")
+            log('+', "Florida voter registration data unzipped")
+
+        # Unzip the VoterDetail inner zip file
+        inner_zip_path = "data/florida_voter_registration/Florida Department of State Statewide Voter Registration and Voting History Extract File/20251014_VoterDetail.zip"
+        if not os.path.exists("data/florida_voter_registration/VoterDetail"):
+            log('>', "Unzipping VoterDetail data...")
+            with zipfile.ZipFile(inner_zip_path, 'r') as zip_ref:
+                zip_ref.extractall("data/florida_voter_registration/VoterDetail")
+            log('+', "VoterDetail data unzipped")
 
     def get_external_df(self, name: str, loader_func):
         """
