@@ -44,8 +44,9 @@ public class StateController {
         return this.dsl.select(JURISDICTIONS.fields())
                 .select(PROVISIONAL_BALLOTS.fields())
                 .from(PROVISIONAL_BALLOTS)
-                .join(JURISDICTIONS)
+                .leftJoin(JURISDICTIONS)
                     .on(JURISDICTIONS.FIPS_CODE.eq(PROVISIONAL_BALLOTS.FIPS_CODE))
+                    .and(JURISDICTIONS.YEAR.eq(PROVISIONAL_BALLOTS.YEAR))
                 .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
                 .fetch(record -> ProvisionalBallotDTO.from(
                         record.into(JURISDICTIONS).into(Jurisdictions.class),
@@ -63,7 +64,7 @@ public class StateController {
                 .from(ACTIVE_VOTERS)
                 .join(JURISDICTIONS)
                     .on(JURISDICTIONS.FIPS_CODE.eq(ACTIVE_VOTERS.FIPS_CODE)
-                        .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR)))
+                            .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR)))
                 .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
                 .fetch(record -> ActiveVotersDTO.from(
                         record.into(JURISDICTIONS).into(Jurisdictions.class),
@@ -82,7 +83,7 @@ public class StateController {
                 .from(ACTIVE_VOTERS)
                 .join(JURISDICTIONS)
                     .on(JURISDICTIONS.FIPS_CODE.eq(ACTIVE_VOTERS.FIPS_CODE)
-                        .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR)))
+                            .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR)))
                 .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
                 .and(ACTIVE_VOTERS.YEAR.eq(year))
                 .fetch(record -> ActiveVotersDTO.from(
@@ -138,8 +139,7 @@ public class StateController {
                 .leftJoin(ACTIVE_VOTERS)
                 .on(ACTIVE_VOTERS.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
                 .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
-                .and(JURISDICTIONS.YEAR.eq(2024))
-                .and(ACTIVE_VOTERS.YEAR.eq(2024))
+                .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR))
                 .fetchOneInto(Integer.class);
 
         var totalCvap = this.dsl

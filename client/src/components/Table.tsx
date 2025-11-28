@@ -6,7 +6,7 @@ import {
 	ChevronsRight,
 	X,
 } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface TableProps<T extends object> {
 	fields?: Exclude<keyof T, symbol>[];
@@ -38,8 +38,13 @@ export const Table = <T extends object>({
 	renderers = {},
 	showAllNullColumns = false,
 }: TableProps<T>) => {
+	const containerRef = useRef<HTMLDivElement>(null);
+	const tbodyRef = useRef<HTMLTableSectionElement>(null);
 	const [currentPage, setCurrentPage] = useState(1);
 	const [rowsPerPage, setRowsPerPage] = useState(pageSize);
+	const [hasCalculatedInitialSize, setHasCalculatedInitialSize] =
+		useState(false);
+
 	const totalPages = Math.ceil(data.length / rowsPerPage);
 
 	// Calculate the range of pages to display
@@ -65,6 +70,60 @@ export const Table = <T extends object>({
 	const paginatedData = pagination
 		? data.slice((currentPage - 1) * rowsPerPage, currentPage * rowsPerPage)
 		: data;
+
+	// One-time initial auto-fit calculation (always enabled for paginated tables)
+	useEffect(() => {
+		if (
+			!pagination ||
+			hasCalculatedInitialSize ||
+			!containerRef.current ||
+			!tbodyRef.current
+		) {
+			return;
+		}
+
+		const calculateInitialPageSize = () => {
+			const container = containerRef.current;
+			const tbody = tbodyRef.current;
+			if (!container || !tbody) return;
+
+			// Get the actual available height
+			const containerHeight = container.clientHeight;
+
+			// Get heights of other elements
+			const paginationControls = container.querySelector(
+				".pagination-controls",
+			) as HTMLElement;
+			const thead = container.querySelector("thead") as HTMLElement;
+
+			const paginationHeight = paginationControls?.offsetHeight || 0;
+			const headerHeight = thead?.offsetHeight || 0;
+
+			// Available height for rows
+			const availableHeight =
+				containerHeight - paginationHeight - headerHeight - 8; // 8px padding
+
+			// Measure actual row height from first rendered row
+			const firstRow = tbody.querySelector("tr");
+			if (!firstRow) return;
+
+			const rowHeight = firstRow.offsetHeight;
+
+			// Calculate how many rows can fit
+			const calculated = Math.max(1, Math.floor(availableHeight / rowHeight));
+
+			setRowsPerPage(calculated);
+			setHasCalculatedInitialSize(true);
+			setCurrentPage(1);
+		};
+
+		// Initial calculation after a short delay to ensure layout is ready
+		const timeoutId = setTimeout(calculateInitialPageSize, 100);
+
+		return () => {
+			clearTimeout(timeoutId);
+		};
+	}, [pagination, hasCalculatedInitialSize]);
 
 	// Determine which fields to render
 	const fieldsToRender =
@@ -100,9 +159,17 @@ export const Table = <T extends object>({
 		}
 	};
 
+	// Calculate row range for display
+	const startRow = data.length === 0 ? 0 : (currentPage - 1) * rowsPerPage + 1;
+	const endRow = Math.min(currentPage * rowsPerPage, data.length);
+	const totalRows = data.length;
+
 	return (
-		<div className={`flex flex-col w-full ${className}`}>
-			<div className="overflow-x-auto">
+		<div
+			ref={containerRef}
+			className={`flex flex-col w-full h-full ${className}`}
+		>
+			<div className="overflow-x-auto flex-1">
 				<table className="table table-sm table-pin-rows w-full" style={style}>
 					<thead>
 						<tr>
@@ -111,7 +178,7 @@ export const Table = <T extends object>({
 							))}
 						</tr>
 					</thead>
-					<tbody>
+					<tbody ref={tbodyRef}>
 						{paginatedData.map((row) => (
 							<tr key={String(row[rowKey])}>
 								{renderedFields.map((field) => (
@@ -136,22 +203,27 @@ export const Table = <T extends object>({
 				</table>
 			</div>
 			{pagination && (
-				<div className="flex justify-between items-center mt-auto p-4">
+				<div className="pagination-controls flex justify-between items-center mt-auto p-4 gap-4">
 					<div className="flex items-center gap-2">
-						<select
-							className="select select-sm select-bordered"
+						<input
+							type="number"
+							className="input input-sm input-bordered w-20"
+							min={1}
+							max={data.length}
 							value={rowsPerPage}
 							onChange={(e) => {
-								setRowsPerPage(Number(e.target.value));
+								const value = Math.max(
+									1,
+									Math.min(data.length, Number(e.target.value) || 1),
+								);
+								setRowsPerPage(value);
 								setCurrentPage(1);
 							}}
-						>
-							<option value={5}>5</option>
-							<option value={10}>10</option>
-							<option value={25}>25</option>
-							<option value={50}>50</option>
-							<option value={100}>100</option>
-						</select>
+						/>
+						<span className="text-sm text-base-content/60">rows</span>
+					</div>
+					<div className="text-sm text-base-content/60">
+						{startRow}-{endRow} of {totalRows} rows
 					</div>
 					<div className="join">
 						<button

@@ -15,7 +15,7 @@ interface MailBallotRejectedChoroplethProps {
 // Use case: GUI-9. Display mail ballots rejected (preferred)
 export const MailBallotRejectedChoropleth = ({
 	className = "",
-	color = "Purples",
+	color = "YlGnBu",
 	state,
 }: MailBallotRejectedChoroplethProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected(state);

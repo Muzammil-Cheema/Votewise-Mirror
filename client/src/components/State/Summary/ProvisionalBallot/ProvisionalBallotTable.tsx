@@ -54,7 +54,6 @@ export const ProvisionalBallotTable = ({
 					}}
 					rowKey="fipsCode"
 					pagination={true}
-					pageSize={10}
 				/>
 			</DataGuard>
 		</Card>

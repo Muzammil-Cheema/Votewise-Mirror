@@ -36,8 +36,7 @@ export const RegistrationEAVSTable = ({
 						npaCount: "No Party Affiliation",
 					}}
 					rowKey="fipsCode"
-					pagination={true}
-					pageSize={10}
+					pagination="auto"
 				/>
 			</DataGuard>
 		</Card>
