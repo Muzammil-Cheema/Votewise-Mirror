@@ -16,7 +16,7 @@ export const RegistrationEAVSTable = ({
 	const { data, isLoading, error } = useGetRegistrationEAVSRegions(state);
 
 	return (
-		<Card className={className}>
+		<Card className={`overflow-auto ${className}`}>
 			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
 				<Table
 					className="h-full"

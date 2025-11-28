@@ -63,7 +63,7 @@ export const VotingEquipmentTable = ({
 	className = "",
 }: VotingEquipmentTableProps) => {
 	return (
-		<Card className={className}>
+		<Card className={`overflow-auto ${className}`}>
 			<Table
 				className="h-full"
 				data={fakeData}

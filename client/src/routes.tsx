@@ -14,7 +14,7 @@ export const router = createBrowserRouter([
 			<>
 				<Intro />
 				<Header />
-				<div className="outlet-container">
+				<div className="flex-1 overflow-auto">
 					<Outlet />
 				</div>
 			</>

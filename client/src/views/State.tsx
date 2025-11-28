@@ -3,6 +3,7 @@ import { EquipmentTrends } from "@components/State/Equipment/EquipmentTrends";
 import { QualityRejectedBallotChart } from "@components/State/Equipment/QualityRejectedBallotChart";
 import { VotingEquipmentMap } from "@components/State/Equipment/VotingEquipmentMap";
 import { VotingEquipmentTable } from "@components/State/Equipment/VotingEquipmentTable";
+import { RegistrationEAVSChoropleth } from "@components/State/Registration/RegistrationEAVSChoropleth";
 import { RegistrationEAVSTable } from "@components/State/Registration/RegistrationEAVSTable";
 import { RegistrationYearlyTrendsChart } from "@components/State/Registration/RegistrationYearlyTrendsChart";
 import { ActiveVoterChart } from "@components/State/Summary/ActiveVoter/ActiveVoterChart";
@@ -145,7 +146,7 @@ export const StateView = () => {
 					name: "By County",
 					component: (
 						<>
-							<RegistrationEAVSTable state={state} />
+							<RegistrationEAVSChoropleth state={state} />
 							<RegistrationEAVSTable state={state} />
 						</>
 					),
