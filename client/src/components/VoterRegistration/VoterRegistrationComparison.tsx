@@ -1,6 +1,6 @@
+import { Card } from "@components/Card";
+import { Table } from "@components/Table";
 import states from "../../data/states.json";
-import { Card } from "../Card";
-import { Table } from "../Table";
 
 export const VoterRegistrationComparison = () => {
 	const fakeData = [
@@ -20,24 +20,22 @@ export const VoterRegistrationComparison = () => {
 		`${(value as number).toFixed(1)}%`;
 
 	return (
-		<Card
-			feature={
-				<Table
-					data={fakeData}
-					rowKey={"stateAbbr"}
-					headers={{
-						stateAbbr: "State",
-						regRate: "Registration Rate",
-						turnout: "Turnout",
-					}}
-					renderers={{
-						stateAbbr: (value: unknown) =>
-							states.names[value as keyof typeof states.names],
-						regRate: renderPercentage,
-						turnout: renderPercentage,
-					}}
-				/>
-			}
-		/>
+		<Card>
+			<Table
+				data={fakeData}
+				rowKey={"stateAbbr"}
+				headers={{
+					stateAbbr: "State",
+					regRate: "Registration Rate",
+					turnout: "Turnout",
+				}}
+				renderers={{
+					stateAbbr: (value: unknown) =>
+						states.names[value as keyof typeof states.names],
+					regRate: renderPercentage,
+					turnout: renderPercentage,
+				}}
+			/>
+		</Card>
 	);
 };

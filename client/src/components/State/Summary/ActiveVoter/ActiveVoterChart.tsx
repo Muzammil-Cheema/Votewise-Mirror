@@ -1,8 +1,8 @@
+import { useGetActiveVotersByYear } from "@api/votewise/state-controller/state-controller";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
-import { Card } from "../../../Card";
-import { DataGuard } from "../../../DataGuard";
 
 interface ActiveVoterChartField {
 	label: string;
@@ -63,41 +63,6 @@ export const ActiveVoterChart = ({
 	return (
 		<Card
 			className={className}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={data?.length}
-				>
-					<Bar
-						data={{
-							labels: fields.map((field) => field.label),
-							datasets: [
-								{
-									label: "Voters",
-									data: fields.map((field) => field.value),
-									backgroundColor: "rgba(150, 150, 150, 0.7)",
-								},
-							],
-						}}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							onHover: (_event, chartElement) => {
-								if (chartElement.length > 0) {
-									const index = chartElement[0].index;
-									if (index === undefined || !fields[index]?.description) {
-										setHoveredField(null);
-										return;
-									}
-									if (hoveredField?.label !== fields[index].label)
-										setHoveredField(fields[index]);
-								} else setHoveredField(null);
-							},
-						}}
-					/>
-				</DataGuard>
-			}
 			title="Voters by Type"
 			description={
 				!hoveredField ? (
@@ -109,6 +74,36 @@ export const ActiveVoterChart = ({
 					</>
 				)
 			}
-		/>
+		>
+			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
+				<Bar
+					data={{
+						labels: fields.map((field) => field.label),
+						datasets: [
+							{
+								label: "Voters",
+								data: fields.map((field) => field.value),
+								backgroundColor: "rgba(150, 150, 150, 0.7)",
+							},
+						],
+					}}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						onHover: (_event, chartElement) => {
+							if (chartElement.length > 0) {
+								const index = chartElement[0].index;
+								if (index === undefined || !fields[index]?.description) {
+									setHoveredField(null);
+									return;
+								}
+								if (hoveredField?.label !== fields[index].label)
+									setHoveredField(fields[index]);
+							} else setHoveredField(null);
+						},
+					}}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

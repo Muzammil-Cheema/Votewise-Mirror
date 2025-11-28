@@ -1,6 +1,6 @@
+import { Card } from "@components/Card";
+import { InteractiveMap } from "@components/InteractiveMap";
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import { Card } from "../../Card";
-import { InteractiveMap } from "../../InteractiveMap";
 
 const equipmentTypes = [
 	"DRE w/o VVPAT",
@@ -37,34 +37,31 @@ export const VotingEquipmentMap = ({
 	}, {});
 
 	return (
-		<Card
-			className={className}
-			feature={
-				<InteractiveMap
-					className="card shadow-sm"
-					county={null}
-					state={state}
-					countyChoroplethData={countyChoroplethData}
-					countyChoroplethColorScale={(value) =>
-						equipmentTypes[value]
-							? equipmentTypeColors[equipmentTypes[value]]
-							: "#cccccc"
-					}
-					legend={
-						<div className="flex flex-col gap-2">
-							{equipmentTypes.map((type) => (
-								<div key={type} className="flex gap-2 items-center">
-									<div
-										className="w-4 h-4 border-2"
-										style={{ backgroundColor: equipmentTypeColors[type] }}
-									></div>
-									<div>{type}</div>
-								</div>
-							))}
-						</div>
-					}
-				/>
-			}
-		/>
+		<Card className={className}>
+			<InteractiveMap
+				className="card shadow-sm"
+				county={null}
+				state={state}
+				countyChoroplethData={countyChoroplethData}
+				countyChoroplethColorScale={(value) =>
+					equipmentTypes[value]
+						? equipmentTypeColors[equipmentTypes[value]]
+						: "#cccccc"
+				}
+				legend={
+					<div className="flex flex-col gap-2">
+						{equipmentTypes.map((type) => (
+							<div key={type} className="flex gap-2 items-center">
+								<div
+									className="w-4 h-4 border-2"
+									style={{ backgroundColor: equipmentTypeColors[type] }}
+								></div>
+								<div>{type}</div>
+							</div>
+						))}
+					</div>
+				}
+			/>
+		</Card>
 	);
 };

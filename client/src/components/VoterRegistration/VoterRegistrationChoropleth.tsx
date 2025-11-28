@@ -1,6 +1,6 @@
+import { Card } from "@components/Card";
+import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { Card } from "../Card";
-import { InteractiveMap } from "../InteractiveMap";
 
 interface VoterRegistrationChoroplethProps {
 	className?: string;
@@ -28,18 +28,15 @@ export const VoterRegistrationChoropleth = ({
 	});
 
 	return (
-		<Card
-			className={className}
-			feature={
-				<InteractiveMap
-					className={className}
-					state={state}
-					county={county}
-					setState={setState}
-					setCounty={setCounty}
-					legend={choroplethScale.legend}
-				/>
-			}
-		/>
+		<Card className={className}>
+			<InteractiveMap
+				className={className}
+				state={state}
+				county={county}
+				setState={setState}
+				setCounty={setCounty}
+				legend={choroplethScale.legend}
+			/>
+		</Card>
 	);
 };

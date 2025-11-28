@@ -1,18 +1,18 @@
 interface CardProps {
 	className?: string;
-	feature?: React.ReactNode;
+	children?: React.ReactNode;
 	title?: string;
 	description?: string | React.ReactNode;
 }
 
 export const Card = ({
 	className = "",
-	feature,
+	children,
 	title,
 	description,
 }: CardProps) => (
 	<div className={`card bg-base-200 shadow-sm ${className}`}>
-		{feature && (
+		{children && (
 			<figure
 				className="grow"
 				style={{
@@ -23,7 +23,7 @@ export const Card = ({
 					alignItems: "flex-start",
 				}}
 			>
-				{feature}
+				{children}
 			</figure>
 		)}
 		{(title || description) && (

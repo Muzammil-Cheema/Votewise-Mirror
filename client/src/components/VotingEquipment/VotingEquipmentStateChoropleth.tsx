@@ -1,6 +1,6 @@
+import { Card } from "@components/Card";
+import { InteractiveMap } from "@components/InteractiveMap";
 import { getChoroplethScale } from "@utils/Choropleth";
-import { Card } from "../Card";
-import { InteractiveMap } from "../InteractiveMap";
 
 const fakeData = Array.from(
 	{ length: 50 },
@@ -26,18 +26,15 @@ export const VotingEquipmentStateChoropleth = ({
 	});
 
 	return (
-		<Card
-			className={className}
-			feature={
-				<InteractiveMap
-					className="card shadow-sm"
-					state={null}
-					county={null}
-					stateChoroplethColorScale={choroplethScale.apply}
-					stateChoroplethData={fakeData}
-					legend={choroplethScale.legend}
-				/>
-			}
-		/>
+		<Card className={className}>
+			<InteractiveMap
+				className="card shadow-sm"
+				state={null}
+				county={null}
+				stateChoroplethColorScale={choroplethScale.apply}
+				stateChoroplethData={fakeData}
+				legend={choroplethScale.legend}
+			/>
+		</Card>
 	);
 };

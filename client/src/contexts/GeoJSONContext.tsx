@@ -1,3 +1,7 @@
+import {
+	useGetJurisdictionBoundaries,
+	useGetStateBoundaries,
+} from "@api/votewise/boundary-controller/boundary-controller";
 import type {
 	Feature,
 	FeatureCollection,
@@ -5,10 +9,6 @@ import type {
 	Geometry,
 } from "geojson";
 import { createContext, useContext, useEffect, useState } from "react";
-import {
-	useGetJurisdictionBoundaries,
-	useGetStateBoundaries,
-} from "../../src/api/votewise/boundary-controller/boundary-controller";
 import states from "../data/states.json";
 
 interface GeoJSONContextType {

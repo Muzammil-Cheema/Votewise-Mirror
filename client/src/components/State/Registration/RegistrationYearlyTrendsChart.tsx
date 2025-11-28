@@ -1,8 +1,8 @@
+import { useGetAllActiveVoters } from "@api/votewise/state-controller/state-controller";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
-import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
-import { Card } from "../../Card";
-import { DataGuard } from "../../DataGuard";
 
 interface RegistrationYearlyTrendsDataPoint {
 	id: number;
@@ -17,6 +17,7 @@ interface RegistrationYearlyTrendsChartProps {
 	state: string;
 }
 
+// GUI-16. Compare changes in voter registration
 export const RegistrationYearlyTrendsChart = ({
 	className = "",
 	state,
@@ -104,48 +105,41 @@ export const RegistrationYearlyTrendsChart = ({
 	};
 
 	return (
-		<Card
-			className={className}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={data?.length}
-				>
-					<Line
-						data={chartData}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							interaction: {
-								mode: "index",
-								intersect: false,
+		<Card className={className}>
+			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
+				<Line
+					data={chartData}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						interaction: {
+							mode: "index",
+							intersect: false,
+						},
+						plugins: {
+							title: {
+								display: true,
+								text: "Registered Voters by Jurisdiction (2016-2024)",
 							},
-							plugins: {
+						},
+						scales: {
+							x: {
 								title: {
 									display: true,
-									text: "Registered Voters by Jurisdiction (2016-2024)",
+									text: "Jurisdictions (sorted by 2024 size)",
 								},
 							},
-							scales: {
-								x: {
-									title: {
-										display: true,
-										text: "Jurisdictions (sorted by 2024 size)",
-									},
-								},
-								y: {
-									type: "logarithmic",
-									title: {
-										display: true,
-										text: "Number of Registered Voters (log scale)",
-									},
+							y: {
+								type: "logarithmic",
+								title: {
+									display: true,
+									text: "Number of Registered Voters (log scale)",
 								},
 							},
-						}}
-					/>
-				</DataGuard>
-			}
-		/>
+						},
+					}}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

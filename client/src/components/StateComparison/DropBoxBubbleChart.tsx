@@ -1,8 +1,8 @@
+import type { DropBoxStateComparisonDTO } from "@api/votewise/openAPIDefinition.schemas";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
-import type { DropBoxStateComparisonDTO } from "../../api/votewise/openAPIDefinition.schemas";
-import { Card } from "../Card";
-import { DataGuard } from "../DataGuard";
 
 interface DropBoxBubbleChartProps {
 	className?: string;
@@ -47,62 +47,59 @@ export const DropBoxBubbleChart = ({
 	};
 
 	return (
-		<Card
-			className={`h-full ${className}`}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={bubbles.length}
-				>
-					<Bubble
-						data={chartData}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							plugins: {
+		<Card className={`h-full ${className}`}>
+			<DataGuard
+				isLoading={isLoading}
+				error={error}
+				dataLength={bubbles.length}
+			>
+				<Bubble
+					data={chartData}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						plugins: {
+							title: {
+								display: true,
+								text: "Republican Votes vs. Drop Box Votes (Maryland, 2024)",
+							},
+							tooltip: {
+								callbacks: {
+									label: (context) => {
+										const p = context.raw as BubbleDataPoint & {
+											county: string;
+										};
+										return `${p.county}: GOP=${p.x?.toFixed(
+											2,
+										)}%, Drop Box=${p.y?.toFixed(2)}%`;
+									},
+								},
+							},
+							legend: {
+								display: false,
+							},
+						},
+						scales: {
+							x: {
 								title: {
 									display: true,
-									text: "Republican Votes vs. Drop Box Votes (Maryland, 2024)",
+									text: "% Republican Votes",
 								},
-								tooltip: {
-									callbacks: {
-										label: (context) => {
-											const p = context.raw as BubbleDataPoint & {
-												county: string;
-											};
-											return `${p.county}: GOP=${p.x?.toFixed(
-												2,
-											)}%, Drop Box=${p.y?.toFixed(2)}%`;
-										},
-									},
-								},
-								legend: {
-									display: false,
-								},
+								min: 0,
+								max: 100,
 							},
-							scales: {
-								x: {
-									title: {
-										display: true,
-										text: "% Republican Votes",
-									},
-									min: 0,
-									max: 100,
+							y: {
+								title: {
+									display: true,
+									text: "% Drop Box Voting",
 								},
-								y: {
-									title: {
-										display: true,
-										text: "% Drop Box Voting",
-									},
-									min: 0,
-									max: 30,
-								},
+								min: 0,
+								max: 30,
 							},
-						}}
-					/>
-				</DataGuard>
-			}
-		/>
+						},
+					}}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

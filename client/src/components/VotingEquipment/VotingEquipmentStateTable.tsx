@@ -1,7 +1,7 @@
+import { Card } from "@components/Card";
+import { Table } from "@components/Table";
 import { Link } from "react-router";
 import states from "../../data/states.json";
-import { Card } from "../Card";
-import { Table } from "../Table";
 
 interface VotingEquipmentStateTableItem {
 	id: number;
@@ -31,40 +31,37 @@ export const VotingEquipmentStateTable = ({
 	className = "",
 }: VotingEquipmentStateTableProps) => {
 	return (
-		<Card
-			className={className}
-			feature={
-				<Table
-					data={fakeData}
-					pagination={true}
-					pageSize={16}
-					fields={[
-						"state",
-						"DREWithoutVVPAT",
-						"DREWithVVPAT",
-						"ballotMarkingDevice",
-						"scanner",
-					]}
-					rowKey={"id"}
-					headers={{
-						state: "State",
-						DREWithoutVVPAT: "DRE w/o VVPAT",
-						DREWithVVPAT: "DRE w/ VVPAT",
-						ballotMarkingDevice: "Ballot Marking Device",
-						scanner: "Scanner",
-					}}
-					renderers={{
-						state: (value: unknown) => (
-							<Link
-								className="link link-hover link-primary"
-								to={`/state/${encodeURIComponent(value as string)}?tab=Models`}
-							>
-								{value as string}
-							</Link>
-						),
-					}}
-				/>
-			}
-		/>
+		<Card className={className}>
+			<Table
+				data={fakeData}
+				pagination={true}
+				pageSize={16}
+				fields={[
+					"state",
+					"DREWithoutVVPAT",
+					"DREWithVVPAT",
+					"ballotMarkingDevice",
+					"scanner",
+				]}
+				rowKey={"id"}
+				headers={{
+					state: "State",
+					DREWithoutVVPAT: "DRE w/o VVPAT",
+					DREWithVVPAT: "DRE w/ VVPAT",
+					ballotMarkingDevice: "Ballot Marking Device",
+					scanner: "Scanner",
+				}}
+				renderers={{
+					state: (value: unknown) => (
+						<Link
+							className="link link-hover link-primary"
+							to={`/state/${encodeURIComponent(value as string)}?tab=Models`}
+						>
+							{value as string}
+						</Link>
+					),
+				}}
+			/>
+		</Card>
 	);
 };

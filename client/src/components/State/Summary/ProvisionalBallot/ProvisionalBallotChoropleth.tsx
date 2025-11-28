@@ -1,9 +1,9 @@
+import { useGetProvisionalBallots } from "@api/votewise/state-controller/state-controller";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
+import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGetProvisionalBallots } from "../../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
-import { Card } from "../../../Card";
-import { DataGuard } from "../../../DataGuard";
-import { InteractiveMap } from "../../../InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;
@@ -51,23 +51,16 @@ export const ProvisionalBallotChoropleth = ({
 	});
 
 	return (
-		<Card
-			className={className}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={data?.length}
-				>
-					<InteractiveMap
-						county={null}
-						state={state}
-						countyChoroplethData={countyChoroplethData}
-						countyChoroplethColorScale={choroplethScale.apply}
-						legend={choroplethScale.legend}
-					/>
-				</DataGuard>
-			}
-		/>
+		<Card className={className}>
+			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
+				<InteractiveMap
+					county={null}
+					state={state}
+					countyChoroplethData={countyChoroplethData}
+					countyChoroplethColorScale={choroplethScale.apply}
+					legend={choroplethScale.legend}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

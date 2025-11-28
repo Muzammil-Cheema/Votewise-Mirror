@@ -1,7 +1,7 @@
-import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
-import { Card } from "../../../Card";
-import { DataGuard } from "../../../DataGuard";
-import { Table } from "../../../Table";
+import { useGetActiveVotersByYear } from "@api/votewise/state-controller/state-controller";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
+import { Table } from "@components/Table";
 
 interface ActiveVoterTableProps {
 	className?: string;
@@ -16,37 +16,30 @@ export const ActiveVoterTable = ({
 	const { data, isLoading, error } = useGetActiveVotersByYear(state, 2024);
 
 	return (
-		<Card
-			className={`overflow-auto ${className}`}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={data?.length}
-				>
-					<Table
-						className="h-full"
-						data={data ?? []}
-						fields={[
-							"jurisdictionName",
-							"totalRegisteredVoters",
-							"totalActiveVoters",
-							"totalInactiveVoters",
-							// "other",
-						]}
-						headers={{
-							jurisdictionName: "Jurisdiction",
-							totalRegisteredVoters: "Total Registered Voters",
-							totalActiveVoters: "Total Active Voters",
-							totalInactiveVoters: "Total Inactive Voters",
-							other: "Other Voters",
-						}}
-						rowKey="fipsCode"
-						pagination={true}
-						pageSize={10}
-					/>
-				</DataGuard>
-			}
-		/>
+		<Card className={`overflow-auto ${className}`}>
+			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
+				<Table
+					className="h-full"
+					data={data ?? []}
+					fields={[
+						"jurisdictionName",
+						"totalRegisteredVoters",
+						"totalActiveVoters",
+						"totalInactiveVoters",
+						// "other",
+					]}
+					headers={{
+						jurisdictionName: "Jurisdiction",
+						totalRegisteredVoters: "Total Registered Voters",
+						totalActiveVoters: "Total Active Voters",
+						totalInactiveVoters: "Total Inactive Voters",
+						other: "Other Voters",
+					}}
+					rowKey="fipsCode"
+					pagination={true}
+					pageSize={10}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

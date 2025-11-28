@@ -1,5 +1,5 @@
-import { Card } from "../Card";
-import { Table } from "../Table";
+import { Card } from "@components/Card";
+import { Table } from "@components/Table";
 
 type Party = "D" | "R";
 interface VoterRow {
@@ -98,9 +98,10 @@ export const VoterRegistrationList = ({
 
 	return (
 		<Card
-			feature={feature}
 			title={`Voter Registration List${county && state ? ` - ${county}, ${state}` : ""}`}
 			description={!feature && "Pick a county to see voters."}
-		/>
+		>
+			{feature}
+		</Card>
 	);
 };

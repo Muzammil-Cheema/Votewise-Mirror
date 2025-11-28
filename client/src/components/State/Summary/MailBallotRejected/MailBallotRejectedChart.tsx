@@ -1,9 +1,9 @@
+import { useGetMailBallotsRejected } from "@api/votewise/state-controller/state-controller";
+import { Card } from "@components/Card";
+import { DataGuard } from "@components/DataGuard";
 import type { ChartData } from "chart.js";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetMailBallotsRejected } from "../../../../api/votewise/state-controller/state-controller";
-import { Card } from "../../../Card";
-import { DataGuard } from "../../../DataGuard";
 
 interface MailBallotRejectedChartField {
 	label: string;
@@ -180,32 +180,6 @@ export const MailBallotRejectedChart = ({
 	return (
 		<Card
 			className={className}
-			feature={
-				<DataGuard
-					isLoading={isLoading}
-					error={error}
-					dataLength={data?.length}
-				>
-					<Bar
-						data={chartData}
-						options={{
-							responsive: true,
-							maintainAspectRatio: false,
-							onHover: (_event, chartElement) => {
-								if (chartElement.length > 0) {
-									const index = chartElement[0].index;
-									if (index === undefined || !fields[index]?.description) {
-										setHoveredField(null);
-										return;
-									}
-									if (hoveredField?.label !== fields[index].label)
-										setHoveredField(fields[index]);
-								} else setHoveredField(null);
-							},
-						}}
-					/>
-				</DataGuard>
-			}
 			title="Mail Ballots Rejected by Type"
 			description={
 				!hoveredField ? (
@@ -217,6 +191,27 @@ export const MailBallotRejectedChart = ({
 					</>
 				)
 			}
-		/>
+		>
+			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
+				<Bar
+					data={chartData}
+					options={{
+						responsive: true,
+						maintainAspectRatio: false,
+						onHover: (_event, chartElement) => {
+							if (chartElement.length > 0) {
+								const index = chartElement[0].index;
+								if (index === undefined || !fields[index]?.description) {
+									setHoveredField(null);
+									return;
+								}
+								if (hoveredField?.label !== fields[index].label)
+									setHoveredField(fields[index]);
+							} else setHoveredField(null);
+						},
+					}}
+				/>
+			</DataGuard>
+		</Card>
 	);
 };

@@ -1,7 +1,7 @@
-import { useGetComparisons } from "../api/votewise/comparison-controller/comparison-controller";
-import { DropBoxBubbleChart } from "../components/StateComparison/DropBoxBubbleChart";
-import { EarlyVotingComparisonTable } from "../components/StateComparison/EarlyVotingComparisonTable";
-import { VoterRegistrationComparisonTable } from "../components/StateComparison/VoterRegistrationComparisonTable";
+import { useGetComparisons } from "@api/votewise/comparison-controller/comparison-controller";
+import { DropBoxBubbleChart } from "@components/StateComparison/DropBoxBubbleChart";
+import { EarlyVotingComparisonTable } from "@components/StateComparison/EarlyVotingComparisonTable";
+import { VoterRegistrationComparisonTable } from "@components/StateComparison/VoterRegistrationComparisonTable";
 import states from "../data/states.json";
 
 // Use case: GUI-15. Compare Republican and Democratic states (required)

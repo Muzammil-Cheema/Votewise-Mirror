@@ -1,6 +1,6 @@
+import { Card } from "@components/Card";
 import type { ChartData } from "chart.js";
 import { Bar } from "react-chartjs-2";
-import { Card } from "../../Card";
 
 const fakeData = ["2016", "2020", "2024"].reduce<
 	Record<
@@ -37,26 +37,23 @@ export const EquipmentTrends = ({
 	state,
 }: EquipmentTrendsProps) => {
 	return (
-		<Card
-			className={className}
-			feature={
-				<div className="flex-1 h-full grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-					{Object.entries(fakeData).map(([year, data]) => (
-						<div className="card bg-base-200 shadow-sm" key={year}>
-							<figure className="min-h-80 p-4 pb-0">
-								<Bar data={data} />
-							</figure>
-							<div className="card-body">
-								<h2 className="card-title">Voting Equipment in {year}</h2>
-								<p>
-									Distribution of voting equipment types used in {state} in the{" "}
-									{year}.
-								</p>
-							</div>
+		<Card className={className}>
+			<div className="flex-1 h-full grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+				{Object.entries(fakeData).map(([year, data]) => (
+					<div className="card bg-base-200 shadow-sm" key={year}>
+						<figure className="min-h-80 p-4 pb-0">
+							<Bar data={data} />
+						</figure>
+						<div className="card-body">
+							<h2 className="card-title">Voting Equipment in {year}</h2>
+							<p>
+								Distribution of voting equipment types used in {state} in the{" "}
+								{year}.
+							</p>
 						</div>
-					))}
-				</div>
-			}
-		/>
+					</div>
+				))}
+			</div>
+		</Card>
 	);
 };
