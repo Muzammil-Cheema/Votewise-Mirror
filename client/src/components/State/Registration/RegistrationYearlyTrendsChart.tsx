@@ -1,10 +1,10 @@
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
-import { useGetAllActiveVoters } from "../../api/votewise/state-controller/state-controller";
-import Card from "../Card";
-import DataGuard from "../DataGuard";
+import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
+import Card from "../../Card";
+import DataGuard from "../../DataGuard";
 
-interface VoterRegistrationDataPoint {
+interface RegistrationYearlyTrendsDataPoint {
 	id: number;
 	jurisdiction_name: string;
 	voters_2016: number;
@@ -12,15 +12,15 @@ interface VoterRegistrationDataPoint {
 	voters_2024: number;
 }
 
-interface VoterRegistrationChartProps {
+interface RegistrationYearlyTrendsChartProps {
 	className?: string;
 	state: string;
 }
 
-const VoterRegistrationChart = ({
+const RegistrationYearlyTrendsChart = ({
 	className = "",
 	state,
-}: VoterRegistrationChartProps) => {
+}: RegistrationYearlyTrendsChartProps) => {
 	const { data, isLoading, error } = useGetAllActiveVoters(state);
 
 	const jurisdictions = Array.from(
@@ -35,7 +35,9 @@ const VoterRegistrationChart = ({
 		).values(),
 	);
 
-	const dataPoints: VoterRegistrationDataPoint[] = Array.from(jurisdictions)
+	const dataPoints: RegistrationYearlyTrendsDataPoint[] = Array.from(
+		jurisdictions,
+	)
 		.map((jurisdiction, index) => {
 			const voters_2016 =
 				data?.find(
@@ -148,4 +150,4 @@ const VoterRegistrationChart = ({
 	);
 };
 
-export default VoterRegistrationChart;
+export default RegistrationYearlyTrendsChart;

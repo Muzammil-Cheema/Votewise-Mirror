@@ -1,6 +1,6 @@
 import type { ChartData } from "chart.js";
 import { Bar } from "react-chartjs-2";
-import Card from "../Card";
+import Card from "../../Card";
 
 const fakeData = ["2016", "2020", "2024"].reduce<
 	Record<

@@ -1,22 +1,22 @@
 import { useState } from "react";
 import { useParams } from "react-router";
 import { useGetCVAPPercentage } from "../../src/api/votewise/state-controller/state-controller";
-import ActiveVoterChart from "../components/State/ActiveVoter/ActiveVoterChart";
-import ActiveVoterChoropleth from "../components/State/ActiveVoter/ActiveVoterChoropleth";
-import ActiveVoterTable from "../components/State/ActiveVoter/ActiveVoterTable";
-import EquipmentTrends from "../components/State/EquipmentTrends";
-import MailBallotRejectedChart from "../components/State/MailBallotRejected/MailBallotRejectedChart";
-import MailBallotRejectedChoropleth from "../components/State/MailBallotRejected/MailBallotRejectedChoropleth";
-import MailBallotRejectedTable from "../components/State/MailBallotRejected/MailBallotRejectedTable";
-import PollbookDeletionChart from "../components/State/PollbookDeletion/PollbookDeletionChart";
-import PollbookDeletionChoropleth from "../components/State/PollbookDeletion/PollbookDeletionChoropleth";
-import ProvisionalBallotChart from "../components/State/ProvisionalBallot/ProvisionalBallotChart";
-import ProvisionalBallotChoropleth from "../components/State/ProvisionalBallot/ProvisionalBallotChoropleth";
-import ProvisionalBallotTable from "../components/State/ProvisionalBallot/ProvisionalBallotTable";
-import QualityRejectedBallotChart from "../components/State/QualityRejectedBallotChart";
-import VoterRegistrationChart from "../components/State/VoterRegistrationChart";
-import VotingEquipmentMap from "../components/State/VotingEquipmentMap";
-import VotingEquipmentTable from "../components/State/VotingEquipmentTable";
+import ActiveVoterChart from "../components/State/Summary/ActiveVoter/ActiveVoterChart";
+import ActiveVoterChoropleth from "../components/State/Summary/ActiveVoter/ActiveVoterChoropleth";
+import ActiveVoterTable from "../components/State/Summary/ActiveVoter/ActiveVoterTable";
+import EquipmentTrends from "../components/State/Equipment/EquipmentTrends";
+import MailBallotRejectedChart from "../components/State/Summary/MailBallotRejected/MailBallotRejectedChart";
+import MailBallotRejectedChoropleth from "../components/State/Summary/MailBallotRejected/MailBallotRejectedChoropleth";
+import MailBallotRejectedTable from "../components/State/Summary/MailBallotRejected/MailBallotRejectedTable";
+import PollbookDeletionChart from "../components/State/Summary/PollbookDeletion/PollbookDeletionChart";
+import PollbookDeletionChoropleth from "../components/State/Summary/PollbookDeletion/PollbookDeletionChoropleth";
+import ProvisionalBallotChart from "../components/State/Summary/ProvisionalBallot/ProvisionalBallotChart";
+import ProvisionalBallotChoropleth from "../components/State/Summary/ProvisionalBallot/ProvisionalBallotChoropleth";
+import ProvisionalBallotTable from "../components/State/Summary/ProvisionalBallot/ProvisionalBallotTable";
+import QualityRejectedBallotChart from "../components/State/Equipment/QualityRejectedBallotChart";
+import RegistrationYearlyTrendsChart from "../components/State/Registration/RegistrationYearlyTrendsChart";
+import VotingEquipmentMap from "../components/State/Equipment/VotingEquipmentMap";
+import VotingEquipmentTable from "../components/State/Equipment/VotingEquipmentTable";
 import states from "../data/states.json";
 
 interface Tab {
@@ -133,7 +133,20 @@ const StateView = () => {
 					// GUI-16
 					name: "Yearly Trends",
 					component: (
-						<VoterRegistrationChart className="col-span-2" state={state} />
+						<RegistrationYearlyTrendsChart
+							className="col-span-2"
+							state={state}
+						/>
+					),
+				},
+				{
+					// GUI-17
+					name: "By County",
+					component: (
+						<>
+							<div>map</div>
+							<div>table</div>
+						</>
 					),
 				},
 			],

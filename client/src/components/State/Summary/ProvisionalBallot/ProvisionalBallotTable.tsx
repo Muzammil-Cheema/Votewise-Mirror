@@ -1,7 +1,7 @@
-import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
-import Table from "../../Table";
+import { useGetProvisionalBallots } from "../../../../api/votewise/state-controller/state-controller";
+import Card from "../../../Card";
+import DataGuard from "../../../DataGuard";
+import Table from "../../../Table";
 
 interface ProvisionalBallotTableProps {
 	className?: string;

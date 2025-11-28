@@ -1,25 +1,24 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGetProvisionalBallots } from "../../../api/votewise/state-controller/state-controller";
-import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
-import InteractiveMap from "../../InteractiveMap";
+import { useGetMailBallotsRejected } from "../../../../api/votewise/state-controller/state-controller";
+import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
+import Card from "../../../Card";
+import DataGuard from "../../../DataGuard";
+import InteractiveMap from "../../../InteractiveMap";
 
-interface ProvisionalBallotChoroplethProps {
-	className?: string;
-	state: string;
+interface MailBallotRejectedChoroplethProps {
 	buckets?: number;
 	color?: BrewerPaletteName;
+	className?: string;
+	state: string;
 }
 
-// Use case: GUI-5. Provisional ballot choropleth map (required)
-const ProvisionalBallotChoropleth = ({
+// Use case: GUI-9. Display mail ballots rejected (preferred)
+const MailBallotRejectedChoropleth = ({
 	className = "",
+	color = "Purples",
 	state,
-	buckets = 6,
-	color = "YlGnBu",
-}: ProvisionalBallotChoroplethProps) => {
-	const { data, error, isLoading } = useGetProvisionalBallots(state);
+}: MailBallotRejectedChoroplethProps) => {
+	const { data, error, isLoading } = useGetMailBallotsRejected(state);
 
 	const { getCountiesInState } = useGeoJSON();
 
@@ -30,7 +29,11 @@ const ProvisionalBallotChoropleth = ({
 			(item) =>
 				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
 		);
-		acc[county.properties?.GEO_ID ?? ""] = match?.totalCast ?? 0;
+		const totalReceived =
+			(match?.totalCounted ?? 0) + (match?.totalRejected ?? 0);
+		const totalRejected = match?.totalRejected ?? 0;
+		const percent = totalReceived === 0 ? 0 : totalRejected / totalReceived;
+		acc[county.properties?.GEO_ID ?? ""] = percent;
 		return acc;
 	}, {});
 
@@ -39,15 +42,16 @@ const ProvisionalBallotChoropleth = ({
 		(val) => val > 0,
 	);
 	const minValue = 0;
-	const maxValue = dataValues.length > 0 ? Math.max(...dataValues) : 50;
-	const roundToNearest = 50;
+	const maxValue = dataValues.length > 0 ? Math.max(...dataValues) : 0.05;
+	const roundToNearest = 0.01; // Round to nearest 1%
 
 	const choroplethScale = getChoroplethScale({
 		palette: color,
-		buckets: buckets,
+		buckets: 5,
 		min: minValue,
 		max: Math.ceil(maxValue / roundToNearest) * roundToNearest,
 		showAboveMax: true,
+		label: (num) => `${(num * 100).toFixed(1)}%`,
 	});
 
 	return (
@@ -72,4 +76,4 @@ const ProvisionalBallotChoropleth = ({
 	);
 };
 
-export default ProvisionalBallotChoropleth;
+export default MailBallotRejectedChoropleth;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
-import { useGetPollbookDeletions } from "../../../api/votewise/state-controller/state-controller";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
+import { useGetPollbookDeletions } from "../../../../api/votewise/state-controller/state-controller";
+import Card from "../../../Card";
+import DataGuard from "../../../DataGuard";
 
 interface PollbookDeletionChartField {
 	label: string;

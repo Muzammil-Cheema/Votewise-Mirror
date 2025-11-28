@@ -1,9 +1,9 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGetActiveVotersByYear } from "../../../api/votewise/state-controller/state-controller";
-import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
-import InteractiveMap from "../../InteractiveMap";
+import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
+import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
+import Card from "../../../Card";
+import DataGuard from "../../../DataGuard";
+import InteractiveMap from "../../../InteractiveMap";
 
 interface ActiveVoterChoroplethProps {
 	className?: string;

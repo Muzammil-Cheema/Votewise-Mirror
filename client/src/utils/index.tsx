@@ -21,7 +21,6 @@ export function reduceIgnoringNulls<T, R>(
 	let acc = initialValue;
 	let found = false;
 
-	console.log(array);
 	for (const item of array) {
 		if (item !== null && item !== undefined) {
 			acc = reducer(acc, item);

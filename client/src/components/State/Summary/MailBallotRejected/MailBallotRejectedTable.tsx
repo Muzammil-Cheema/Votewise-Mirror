@@ -1,7 +1,7 @@
-import { useGetMailBallotsRejected } from "../../../api/votewise/state-controller/state-controller";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
-import Table from "../../Table";
+import { useGetMailBallotsRejected } from "../../../../api/votewise/state-controller/state-controller";
+import Card from "../../../Card";
+import DataGuard from "../../../DataGuard";
+import Table from "../../../Table";
 
 interface MailBallotRejectedTableProps {
 	className?: string;
