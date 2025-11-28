@@ -1,7 +1,7 @@
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "../contexts/ThemeContext";
 
-const ThemeSelector = () => {
+export const ThemeSelector = () => {
 	const { theme, setTheme } = useTheme();
 	const isDarkMode = theme === "dark";
 
@@ -17,5 +17,3 @@ const ThemeSelector = () => {
 		</label>
 	);
 };
-
-export default ThemeSelector;

@@ -1,6 +1,6 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import Card from "../Card";
-import InteractiveMap from "../InteractiveMap";
+import { Card } from "../Card";
+import { InteractiveMap } from "../InteractiveMap";
 
 interface VoterRegistrationChoroplethProps {
 	className?: string;
@@ -11,7 +11,7 @@ interface VoterRegistrationChoroplethProps {
 	color?: BrewerPaletteName;
 }
 
-const VoterRegistrationChoropleth = ({
+export const VoterRegistrationChoropleth = ({
 	className = "",
 	state,
 	county,
@@ -43,5 +43,3 @@ const VoterRegistrationChoropleth = ({
 		/>
 	);
 };
-
-export default VoterRegistrationChoropleth;

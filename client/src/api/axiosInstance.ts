@@ -1,5 +1,5 @@
 import Axios, { type AxiosRequestConfig } from "axios";
-import useDateReviver from "./useDateReviver";
+import { useDateReviver } from "./useDateReviver";
 
 const axiosClient = Axios.create({
 	baseURL: "http://localhost:8080",

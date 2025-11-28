@@ -1,8 +1,8 @@
 import type { BubbleDataPoint, ChartData } from "chart.js";
 import { Bubble } from "react-chartjs-2";
 import type { DropBoxStateComparisonDTO } from "../../api/votewise/openAPIDefinition.schemas";
-import Card from "../Card";
-import DataGuard from "../DataGuard";
+import { Card } from "../Card";
+import { DataGuard } from "../DataGuard";
 
 interface DropBoxBubbleChartProps {
 	className?: string;
@@ -12,7 +12,7 @@ interface DropBoxBubbleChartProps {
 }
 
 // Use case: GUI-24. Drop box voting bubble chart (required)
-const DropBoxBubbleChart = ({
+export const DropBoxBubbleChart = ({
 	className = "",
 	dropBoxData = [],
 	isLoading,
@@ -106,5 +106,3 @@ const DropBoxBubbleChart = ({
 		/>
 	);
 };
-
-export default DropBoxBubbleChart;

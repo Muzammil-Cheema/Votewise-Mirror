@@ -1,8 +1,8 @@
 import { Scale } from "lucide-react";
 import { Link } from "react-router";
-import ThemeSelector from "./ThemeSelector";
+import { ThemeSelector } from "./ThemeSelector";
 
-const Header = () => (
+export const Header = () => (
 	<div className="bg-base-300 fixed top-0 left-0 flex items-center gap-4 w-full p-4">
 		<div className="flex-1 flex items-center justify-start">
 			<Link to="/" className="flex items-center gap-2">
@@ -21,5 +21,3 @@ const Header = () => (
 		</div>
 	</div>
 );
-
-export default Header;

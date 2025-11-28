@@ -1,8 +1,8 @@
 import states from "../../data/states.json";
-import Card from "../Card";
-import Table from "../Table";
+import { Card } from "../Card";
+import { Table } from "../Table";
 
-const VoterRegistrationComparison = () => {
+export const VoterRegistrationComparison = () => {
 	const fakeData = [
 		{
 			stateAbbr: `${states.votingAnalysisDemocrat}`,
@@ -41,5 +41,3 @@ const VoterRegistrationComparison = () => {
 		/>
 	);
 };
-
-export default VoterRegistrationComparison;

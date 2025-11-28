@@ -1,7 +1,7 @@
 // GUI-6. State voting equipment summary (required)
 
-import Card from "../../Card";
-import Table from "../../Table";
+import { Card } from "../../Card";
+import { Table } from "../../Table";
 
 type CertificationType =
 	| "VVSG 2.0 Certified"
@@ -59,7 +59,7 @@ const fakeData: VotingEquipmentTableItem[] = Array.from(
 interface VotingEquipmentTableProps {
 	className?: string;
 }
-const VotingEquipmentTable = ({
+export const VotingEquipmentTable = ({
 	className = "",
 }: VotingEquipmentTableProps) => {
 	return (
@@ -117,5 +117,3 @@ const VotingEquipmentTable = ({
 		/>
 	);
 };
-
-export default VotingEquipmentTable;

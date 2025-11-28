@@ -1,7 +1,7 @@
 import { useGetProvisionalBallots } from "../../../../api/votewise/state-controller/state-controller";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import Table from "../../../Table";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { Table } from "../../../Table";
 
 interface ProvisionalBallotTableProps {
 	className?: string;
@@ -9,7 +9,7 @@ interface ProvisionalBallotTableProps {
 }
 
 // Use case: GUI-4. Provisional ballot table (required)
-const ProvisionalBallotTable = ({
+export const ProvisionalBallotTable = ({
 	className = "",
 	state,
 }: ProvisionalBallotTableProps) => {
@@ -67,5 +67,3 @@ const ProvisionalBallotTable = ({
 		/>
 	);
 };
-
-export default ProvisionalBallotTable;

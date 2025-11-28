@@ -1,9 +1,9 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
 import { useGetMailBallotsRejected } from "../../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import InteractiveMap from "../../../InteractiveMap";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { InteractiveMap } from "../../../InteractiveMap";
 
 interface MailBallotRejectedChoroplethProps {
 	buckets?: number;
@@ -13,7 +13,7 @@ interface MailBallotRejectedChoroplethProps {
 }
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
-const MailBallotRejectedChoropleth = ({
+export const MailBallotRejectedChoropleth = ({
 	className = "",
 	color = "Purples",
 	state,
@@ -75,5 +75,3 @@ const MailBallotRejectedChoropleth = ({
 		/>
 	);
 };
-
-export default MailBallotRejectedChoropleth;

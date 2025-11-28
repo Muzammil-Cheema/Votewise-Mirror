@@ -1,9 +1,9 @@
 import { formatNumber, formatPercent } from "@utils";
 import type { EarlyVotingStateComparison } from "../../api/votewise/openAPIDefinition.schemas";
 import states from "../../data/states.json";
-import Card from "../Card";
-import DataGuard from "../DataGuard";
-import Table from "../Table";
+import { Card } from "../Card";
+import { DataGuard } from "../DataGuard";
+import { Table } from "../Table";
 
 interface EarlyVotingComparisonTableProps {
 	className?: string;
@@ -12,7 +12,7 @@ interface EarlyVotingComparisonTableProps {
 	error: unknown;
 }
 
-const EarlyVotingComparisonTable = ({
+export const EarlyVotingComparisonTable = ({
 	className = "",
 	earlyVotingData = [],
 	isLoading,
@@ -80,6 +80,5 @@ const EarlyVotingComparisonTable = ({
 /* EAVS Columns
 F1a: total votes counted
 F1d: mail-in voting (will count as early)
-F1f: In-person early voting 
+F1f: In-person early voting
 */
-export default EarlyVotingComparisonTable;

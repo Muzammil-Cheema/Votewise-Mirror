@@ -1,7 +1,7 @@
 import { Link } from "react-router";
 import states from "../../data/states.json";
-import Card from "../Card";
-import Table from "../Table";
+import { Card } from "../Card";
+import { Table } from "../Table";
 
 interface VotingEquipmentStateTableItem {
 	id: number;
@@ -27,7 +27,7 @@ interface VotingEquipmentStateTableProps {
 	className?: string;
 }
 
-const VotingEquipmentStateTable = ({
+export const VotingEquipmentStateTable = ({
 	className = "",
 }: VotingEquipmentStateTableProps) => {
 	return (
@@ -68,5 +68,3 @@ const VotingEquipmentStateTable = ({
 		/>
 	);
 };
-
-export default VotingEquipmentStateTable;

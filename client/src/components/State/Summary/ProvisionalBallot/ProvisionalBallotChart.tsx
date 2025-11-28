@@ -2,8 +2,8 @@ import { reduceIgnoringNulls } from "@utils";
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetProvisionalBallots } from "../../../../api/votewise/state-controller/state-controller";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
 
 interface ProvisionalBallotChartField {
 	label: string;
@@ -17,7 +17,7 @@ interface ProvisionalBallotChartProps {
 }
 
 // Use case: GUI-3. Provisional ballot bar chart (required)
-const ProvisionalBallotChart = ({
+export const ProvisionalBallotChart = ({
 	className = "",
 	state,
 }: ProvisionalBallotChartProps) => {
@@ -180,5 +180,3 @@ const ProvisionalBallotChart = ({
 		/>
 	);
 };
-
-export default ProvisionalBallotChart;

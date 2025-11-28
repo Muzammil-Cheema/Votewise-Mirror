@@ -1,7 +1,7 @@
 import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import Table from "../../../Table";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { Table } from "../../../Table";
 
 interface ActiveVoterTableProps {
 	className?: string;
@@ -9,7 +9,10 @@ interface ActiveVoterTableProps {
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ActiveVoterTable = ({ className = "", state }: ActiveVoterTableProps) => {
+export const ActiveVoterTable = ({
+	className = "",
+	state,
+}: ActiveVoterTableProps) => {
 	const { data, isLoading, error } = useGetActiveVotersByYear(state, 2024);
 
 	return (
@@ -47,5 +50,3 @@ const ActiveVoterTable = ({ className = "", state }: ActiveVoterTableProps) => {
 		/>
 	);
 };
-
-export default ActiveVoterTable;

@@ -1,6 +1,6 @@
 import { getChoroplethScale } from "@utils/Choropleth";
-import Card from "../Card";
-import InteractiveMap from "../InteractiveMap";
+import { Card } from "../Card";
+import { InteractiveMap } from "../InteractiveMap";
 
 const fakeData = Array.from(
 	{ length: 50 },
@@ -14,7 +14,7 @@ interface VotingEquipmentStateChoroplethProps {
 	className?: string;
 }
 
-const VotingEquipmentStateChoropleth = ({
+export const VotingEquipmentStateChoropleth = ({
 	className = "",
 }: VotingEquipmentStateChoroplethProps) => {
 	const choroplethScale = getChoroplethScale({
@@ -41,5 +41,3 @@ const VotingEquipmentStateChoropleth = ({
 		/>
 	);
 };
-
-export default VotingEquipmentStateChoropleth;

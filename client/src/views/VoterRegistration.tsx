@@ -1,10 +1,10 @@
 import { useState } from "react";
-import VoterRegistrationChoropleth from "../components/VoterRegistration/VoterRegistrationChoropleth";
-import VoterRegistrationComparison from "../components/VoterRegistration/VoterRegistrationComparison";
-import VoterRegistrationList from "../components/VoterRegistration/VoterRegistrationList";
-import VoterRegistrationTable from "../components/VoterRegistration/VoterRegistrationTable";
+import { VoterRegistrationChoropleth } from "../components/VoterRegistration/VoterRegistrationChoropleth";
+import { VoterRegistrationComparison } from "../components/VoterRegistration/VoterRegistrationComparison";
+import { VoterRegistrationList } from "../components/VoterRegistration/VoterRegistrationList";
+import { VoterRegistrationTable } from "../components/VoterRegistration/VoterRegistrationTable";
 
-const VoterRegistration = () => {
+export const VoterRegistration = () => {
 	const [state, setState] = useState<string | null>(null);
 	const [county, setCounty] = useState<string | null>(null);
 
@@ -23,5 +23,3 @@ const VoterRegistration = () => {
 		</div>
 	);
 };
-
-export default VoterRegistration;

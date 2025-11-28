@@ -26,7 +26,7 @@ export interface TableProps<T extends object> {
 	showAllNullColumns?: boolean;
 }
 
-const Table = <T extends object>({
+export const Table = <T extends object>({
 	className = "",
 	fields,
 	headers = {},
@@ -212,5 +212,3 @@ const Table = <T extends object>({
 		</div>
 	);
 };
-
-export default Table;

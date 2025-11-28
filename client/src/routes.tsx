@@ -1,11 +1,11 @@
 import { createBrowserRouter, Outlet } from "react-router-dom";
-import Header from "./components/Header";
-import Intro from "./components/Intro/Intro";
-import HomeView from "./views/Home";
-import StateView from "./views/State";
-import StateComparison from "./views/StateComparison";
-import Voters from "./views/VoterRegistration";
-import VotingEquipment from "./views/VotingEquipment";
+import { Header } from "./components/Header";
+import { Intro } from "./components/Intro/Intro";
+import { HomeView } from "./views/Home";
+import { StateView } from "./views/State";
+import { StateComparison } from "./views/StateComparison";
+import { VoterRegistration as Voters } from "./views/VoterRegistration";
+import { VotingEquipment } from "./views/VotingEquipment";
 
 export const router = createBrowserRouter([
 	{

@@ -1,5 +1,5 @@
-import Card from "../Card";
-import Table from "../Table";
+import { Card } from "../Card";
+import { Table } from "../Table";
 
 type Party = "D" | "R";
 interface VoterRow {
@@ -64,7 +64,7 @@ interface VoterRegistrationListProps {
 	county: string | null;
 }
 
-const VoterRegistrationList = ({
+export const VoterRegistrationList = ({
 	county,
 	state,
 }: VoterRegistrationListProps) => {
@@ -104,5 +104,3 @@ const VoterRegistrationList = ({
 		/>
 	);
 };
-
-export default VoterRegistrationList;

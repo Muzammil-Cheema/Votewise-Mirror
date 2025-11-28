@@ -1,11 +1,11 @@
 import { useGetComparisons } from "../api/votewise/comparison-controller/comparison-controller";
-import DropBoxBubbleChart from "../components/StateComparison/DropBoxBubbleChart";
-import EarlyVotingComparisonTable from "../components/StateComparison/EarlyVotingComparisonTable";
-import VoterRegistrationComparisonTable from "../components/StateComparison/VoterRegistrationComparisonTable";
+import { DropBoxBubbleChart } from "../components/StateComparison/DropBoxBubbleChart";
+import { EarlyVotingComparisonTable } from "../components/StateComparison/EarlyVotingComparisonTable";
+import { VoterRegistrationComparisonTable } from "../components/StateComparison/VoterRegistrationComparisonTable";
 import states from "../data/states.json";
 
 // Use case: GUI-15. Compare Republican and Democratic states (required)
-const StateComparison = () => {
+export const StateComparison = () => {
 	const { data, isLoading, error } = useGetComparisons({
 		state1: states.votingAnalysisRepublican,
 		state2: states.votingAnalysisDemocrat,
@@ -35,5 +35,3 @@ const StateComparison = () => {
 		</div>
 	);
 };
-
-export default StateComparison;

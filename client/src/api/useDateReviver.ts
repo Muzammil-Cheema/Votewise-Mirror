@@ -24,11 +24,9 @@ const updateObject = (obj: unknown): unknown => {
 	return obj;
 };
 
-const useDateReviver = (api: AxiosInstance) => {
+export const useDateReviver = (api: AxiosInstance) => {
 	api.interceptors.response.use((response) => {
 		response.data = updateObject(response.data);
 		return response;
 	});
 };
-
-export default useDateReviver;

@@ -1,5 +1,5 @@
-import Card from "../Card";
-import Table from "../Table";
+import { Card } from "../Card";
+import { Table } from "../Table";
 
 const fakeData = [
 	{
@@ -58,7 +58,7 @@ const fakeData = [
 	},
 ];
 
-const VoterRegistrationTable = () => {
+export const VoterRegistrationTable = () => {
 	return (
 		<Card
 			feature={
@@ -86,5 +86,3 @@ const VoterRegistrationTable = () => {
 		/>
 	);
 };
-
-export default VoterRegistrationTable;

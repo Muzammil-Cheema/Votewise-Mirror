@@ -1,9 +1,9 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
 import { useGetProvisionalBallots } from "../../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import InteractiveMap from "../../../InteractiveMap";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { InteractiveMap } from "../../../InteractiveMap";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;
@@ -13,7 +13,7 @@ interface ProvisionalBallotChoroplethProps {
 }
 
 // Use case: GUI-5. Provisional ballot choropleth map (required)
-const ProvisionalBallotChoropleth = ({
+export const ProvisionalBallotChoropleth = ({
 	className = "",
 	state,
 	buckets = 6,
@@ -71,5 +71,3 @@ const ProvisionalBallotChoropleth = ({
 		/>
 	);
 };
-
-export default ProvisionalBallotChoropleth;

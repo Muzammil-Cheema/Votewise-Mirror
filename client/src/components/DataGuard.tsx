@@ -6,7 +6,7 @@ interface DataGuardProps {
 	children: React.ReactNode;
 }
 
-const DataGuard = ({
+export const DataGuard = ({
 	isLoading = false,
 	error = null,
 	dataLength = 0,
@@ -23,5 +23,3 @@ const DataGuard = ({
 
 	return children;
 };
-
-export default DataGuard;

@@ -1,8 +1,8 @@
 import type { ChartData } from "chart.js";
 import { Line } from "react-chartjs-2";
 import { useGetAllActiveVoters } from "../../../api/votewise/state-controller/state-controller";
-import Card from "../../Card";
-import DataGuard from "../../DataGuard";
+import { Card } from "../../Card";
+import { DataGuard } from "../../DataGuard";
 
 interface RegistrationYearlyTrendsDataPoint {
 	id: number;
@@ -17,7 +17,7 @@ interface RegistrationYearlyTrendsChartProps {
 	state: string;
 }
 
-const RegistrationYearlyTrendsChart = ({
+export const RegistrationYearlyTrendsChart = ({
 	className = "",
 	state,
 }: RegistrationYearlyTrendsChartProps) => {
@@ -149,5 +149,3 @@ const RegistrationYearlyTrendsChart = ({
 		/>
 	);
 };
-
-export default RegistrationYearlyTrendsChart;

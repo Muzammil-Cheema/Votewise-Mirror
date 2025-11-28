@@ -1,9 +1,9 @@
 import { formatNumber, formatPercent } from "@utils";
 import type { VoterRegistrationStateComparison } from "../../api/votewise/openAPIDefinition.schemas.ts";
 import states from "../../data/states.json";
-import Card from "../Card";
-import DataGuard from "../DataGuard.tsx";
-import Table from "../Table";
+import { Card } from "../Card";
+import { DataGuard } from "../DataGuard.tsx";
+import { Table } from "../Table";
 
 interface VoterRegistrationComparisonTableProps {
 	className?: string;
@@ -12,7 +12,7 @@ interface VoterRegistrationComparisonTableProps {
 	error: unknown;
 }
 
-const VoterRegistrationComparisonTable = ({
+export const VoterRegistrationComparisonTable = ({
 	className = "",
 	voterRegistration = [],
 	isLoading,
@@ -92,6 +92,5 @@ F1a: Total votes cast
 A1a: Total registered voters
 
 UF election project
-VEP: 
+VEP:
 */
-export default VoterRegistrationComparisonTable;

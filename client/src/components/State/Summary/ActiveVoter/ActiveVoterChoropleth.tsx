@@ -1,9 +1,9 @@
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
 import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import InteractiveMap from "../../../InteractiveMap";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { InteractiveMap } from "../../../InteractiveMap";
 
 interface ActiveVoterChoroplethProps {
 	className?: string;
@@ -12,7 +12,7 @@ interface ActiveVoterChoroplethProps {
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ActiveVoterChoropleth = ({
+export const ActiveVoterChoropleth = ({
 	className = "",
 	state,
 	color = "YlGnBu",
@@ -67,5 +67,3 @@ const ActiveVoterChoropleth = ({
 		/>
 	);
 };
-
-export default ActiveVoterChoropleth;

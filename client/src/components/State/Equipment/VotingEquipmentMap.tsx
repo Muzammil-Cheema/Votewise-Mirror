@@ -1,6 +1,6 @@
 import { useGeoJSON } from "../../../contexts/GeoJSONContext";
-import Card from "../../Card";
-import InteractiveMap from "../../InteractiveMap";
+import { Card } from "../../Card";
+import { InteractiveMap } from "../../InteractiveMap";
 
 const equipmentTypes = [
 	"DRE w/o VVPAT",
@@ -21,7 +21,7 @@ interface VotingEquipmentMapProps {
 }
 
 // Use case: GUI-10. Display type of voting equipment (preferred)
-const VotingEquipmentMap = ({
+export const VotingEquipmentMap = ({
 	className = "",
 	state,
 }: VotingEquipmentMapProps) => {
@@ -68,5 +68,3 @@ const VotingEquipmentMap = ({
 		/>
 	);
 };
-
-export default VotingEquipmentMap;

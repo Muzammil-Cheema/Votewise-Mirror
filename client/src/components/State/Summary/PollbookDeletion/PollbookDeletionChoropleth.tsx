@@ -4,9 +4,9 @@ import {
 	useGetPollbookDeletions,
 } from "../../../../api/votewise/state-controller/state-controller";
 import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import InteractiveMap from "../../../InteractiveMap";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { InteractiveMap } from "../../../InteractiveMap";
 
 interface PollbookDeletionChoroplethProps {
 	className?: string;
@@ -15,7 +15,7 @@ interface PollbookDeletionChoroplethProps {
 }
 
 // Use case: GUI-8. Display 2024 EAVS pollbook deletions (preferred)
-const PollbookDeletionChoropleth = ({
+export const PollbookDeletionChoropleth = ({
 	className = "",
 	color = "YlGnBu",
 	state,
@@ -73,5 +73,3 @@ const PollbookDeletionChoropleth = ({
 		/>
 	);
 };
-
-export default PollbookDeletionChoropleth;

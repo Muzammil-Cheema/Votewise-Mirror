@@ -1,7 +1,7 @@
 import { useGetMailBallotsRejected } from "../../../../api/votewise/state-controller/state-controller";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
-import Table from "../../../Table";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
+import { Table } from "../../../Table";
 
 interface MailBallotRejectedTableProps {
 	className?: string;
@@ -9,7 +9,7 @@ interface MailBallotRejectedTableProps {
 }
 
 // Use case: GUI-9. Display mail ballots rejected (preferred)
-const MailBallotRejectedTable = ({
+export const MailBallotRejectedTable = ({
 	className = "",
 	state,
 }: MailBallotRejectedTableProps) => {
@@ -81,5 +81,3 @@ const MailBallotRejectedTable = ({
 		/>
 	);
 };
-
-export default MailBallotRejectedTable;

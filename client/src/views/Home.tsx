@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router";
-import InteractiveMap from "../components/InteractiveMap";
+import { InteractiveMap } from "../components/InteractiveMap";
 
-const HomeView = () => {
+export const HomeView = () => {
 	const navigate = useNavigate();
 
 	return (
@@ -12,5 +12,3 @@ const HomeView = () => {
 		/>
 	);
 };
-
-export default HomeView;

@@ -203,7 +203,7 @@ interface InteractiveMapProps {
 	legend?: JSX.Element;
 }
 
-const InteractiveMap = ({
+export const InteractiveMap = ({
 	style,
 	className = "",
 	children,
@@ -284,5 +284,3 @@ const InteractiveMap = ({
 		</div>
 	);
 };
-
-export default InteractiveMap;

@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Bar } from "react-chartjs-2";
 import { useGetActiveVotersByYear } from "../../../../api/votewise/state-controller/state-controller";
-import Card from "../../../Card";
-import DataGuard from "../../../DataGuard";
+import { Card } from "../../../Card";
+import { DataGuard } from "../../../DataGuard";
 
 interface ActiveVoterChartField {
 	label: string;
@@ -16,7 +16,10 @@ interface ActiveVoterChartProps {
 }
 
 // Use case: GUI-7. Display 2024 EAVS active voters (required)
-const ActiveVoterChart = ({ className = "", state }: ActiveVoterChartProps) => {
+export const ActiveVoterChart = ({
+	className = "",
+	state,
+}: ActiveVoterChartProps) => {
 	const { data, isLoading, error } = useGetActiveVotersByYear(state, 2024);
 
 	const fields: ActiveVoterChartField[] = [
@@ -109,5 +112,3 @@ const ActiveVoterChart = ({ className = "", state }: ActiveVoterChartProps) => {
 		/>
 	);
 };
-
-export default ActiveVoterChart;

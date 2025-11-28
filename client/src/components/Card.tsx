@@ -5,7 +5,12 @@ interface CardProps {
 	description?: string | React.ReactNode;
 }
 
-const Card = ({ className = "", feature, title, description }: CardProps) => (
+export const Card = ({
+	className = "",
+	feature,
+	title,
+	description,
+}: CardProps) => (
 	<div className={`card bg-base-200 shadow-sm ${className}`}>
 		{feature && (
 			<figure
@@ -34,5 +39,3 @@ const Card = ({ className = "", feature, title, description }: CardProps) => (
 		)}
 	</div>
 );
-
-export default Card;
