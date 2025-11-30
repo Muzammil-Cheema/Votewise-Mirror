@@ -36,13 +36,16 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 		GeoJsonProperties
 	> | null>(null);
 
-	const { data: stateBoundariesData } = useGetStateBoundaries();
+	const { data } = useGetStateBoundaries();
+	const stateBoundariesData = data as unknown as Feature[];
 	useEffect(() => {
 		if (stateBoundariesData) {
 			const featureCollection: FeatureCollection<Geometry, GeoJsonProperties> =
 				{
 					type: "FeatureCollection",
-					features: stateBoundariesData as unknown as Array<Feature>,
+					features: stateBoundariesData.filter((f) =>
+						Object.keys(states.names).includes(f.properties?.STATE_ABBR ?? ""),
+					) as unknown as Array<Feature>,
 				};
 			setStateData(featureCollection);
 		}
