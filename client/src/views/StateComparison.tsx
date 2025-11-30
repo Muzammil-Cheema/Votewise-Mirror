@@ -25,12 +25,15 @@ export const StateComparison = () => {
 					error={error}
 				/>
 			</div>
-			<div className="flex-1 min-h-0">
+			<div className="flex gap-4 w-full flex-1">
 				<DropBoxBubbleChart
+					className="flex-1"
 					dropBoxData={data?.dropBoxData}
 					isLoading={isLoading}
 					error={error}
 				/>
+				{/* Unsure what use case, This was moved from old voter registration page. Going here for now, can be moved. */}
+				<VoterRegistrationComparisonTable isLoading={isLoading} error={error} />
 			</div>
 		</div>
 	);

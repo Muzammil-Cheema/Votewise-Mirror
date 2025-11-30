@@ -52,7 +52,7 @@ export const GeoJSONProvider = ({ children }: GeoJSONProviderProps) => {
 	}, [stateBoundariesData]);
 
 	const { data: jurisdictionBoundariesData } = useGetJurisdictionBoundaries({
-		stateAbbrs: states.detailedStates.join(","),
+		stateAbbrs: states.detailed.join(","),
 	});
 	useEffect(() => {
 		if (jurisdictionBoundariesData) {

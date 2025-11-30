@@ -1,7 +1,6 @@
 {
-	"blacklist": ["AK", "HI", "PR"],
-	"detailedStates": ["FL", "TX", "MD", "WV"],
-	"voterRegistrationState": "FL",
+	"detailed": ["FL", "TX", "MD", "WV"],
+	"voterRegistration": ["FL"],
 	"votingAnalysisRepublican": "TX",
 	"votingAnalysisDemocrat": "MD",
 	"optOut": "WV",

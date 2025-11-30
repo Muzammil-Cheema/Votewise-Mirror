@@ -129,7 +129,10 @@ export const StateView = () => {
 				},
 			],
 		},
-		{
+	];
+
+	if (states.voterRegistration.includes(state)) {
+		options.push({
 			name: "Registration",
 			children: [
 				{
@@ -158,14 +161,14 @@ export const StateView = () => {
 					component: <RegistrationVoters state={state} />,
 				},
 			],
-		},
-	];
+		});
+	}
 
 	const [selectedTab, setSelectedTab] = useState<Tab | null>(
 		options[0].children?.[0] ?? null,
 	);
 
-	const isDetailedState = states.detailedStates.includes(state);
+	const isDetailedState = states.detailed.includes(state);
 
 	return (
 		<div className="flex h-full w-full items-stretch">

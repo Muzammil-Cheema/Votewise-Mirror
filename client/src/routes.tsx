@@ -4,7 +4,6 @@ import { Intro } from "./components/Intro/Intro";
 import { HomeView } from "./views/Home";
 import { StateView } from "./views/State";
 import { StateComparison } from "./views/StateComparison";
-import { VoterRegistration as Voters } from "./views/VoterRegistration";
 import { VotingEquipment } from "./views/VotingEquipment";
 
 export const router = createBrowserRouter([
@@ -24,8 +23,10 @@ export const router = createBrowserRouter([
 			{ path: "state/:name", element: <StateView /> },
 			{ path: "voting-equipment", element: <VotingEquipment /> },
 			{ path: "state-comparison", element: <StateComparison /> },
-			{ path: "voter-registration", element: <Voters /> },
-			{ path: "*", element: <div>Not Found</div> },
+			{
+				path: "*",
+				element: <div className="p-4 font-bold text-xl">Page not found.</div>,
+			},
 		],
 	},
 ]);

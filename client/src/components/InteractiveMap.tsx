@@ -89,7 +89,7 @@ const StateGeoJSON = ({
 						: 0,
 				) ?? "transparent"
 			);
-		if (states.detailedStates.includes(feature?.properties?.STATE_ABBR || ""))
+		if (states.detailed.includes(feature?.properties?.STATE_ABBR || ""))
 			return "#888888";
 		return "transparent";
 	};

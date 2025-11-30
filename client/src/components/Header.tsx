@@ -14,7 +14,6 @@ export const Header = () => (
 			<Link to="/">Home</Link>
 			<Link to="/state-comparison">State Comparison</Link>
 			<Link to="/voting-equipment">Voting Equipment</Link>
-			<Link to="/voter-registration">Voter Registration</Link>
 		</div>
 		<div className="flex-1 flex justify-end">
 			<ThemeSelector />

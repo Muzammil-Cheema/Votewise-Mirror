@@ -47,7 +47,7 @@ export const DropBoxBubbleChart = ({
 	};
 
 	return (
-		<Card className={`h-full ${className}`}>
+		<Card className={className}>
 			<DataGuard
 				isLoading={isLoading}
 				error={error}
