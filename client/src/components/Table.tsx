@@ -24,6 +24,7 @@ export interface TableProps<T extends object> {
 		>
 	>;
 	showAllNullColumns?: boolean;
+	children?: React.ReactNode;
 }
 
 export const Table = <T extends object>({
@@ -37,6 +38,7 @@ export const Table = <T extends object>({
 	pageSize = 10,
 	renderers = {},
 	showAllNullColumns = false,
+	children,
 }: TableProps<T>) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const tbodyRef = useRef<HTMLTableSectionElement>(null);
@@ -169,6 +171,7 @@ export const Table = <T extends object>({
 			ref={containerRef}
 			className={`flex flex-col w-full h-full ${className}`}
 		>
+			{children && <div className="flex p-2 bg-base-100">{children}</div>}
 			<div className="overflow-x-auto flex-1">
 				<table className="table table-sm table-pin-rows w-full" style={style}>
 					<thead>

@@ -17,9 +17,23 @@ export const RegistrationVoters = ({
 }: RegistrationVotersProps) => {
 	const [county, setCounty] = useState<string | null>(null);
 	const [fipsCode, setFipsCode] = useState<string | null>(null);
+	const [partyFilter, setPartyFilter] = useState<string>("ALL");
+	// const [search, setSearch] = useState<string>("");
 
 	const { isLoading, error, data } = useGetRegisteredVoters(fipsCode ?? "", {
 		query: { enabled: !!fipsCode },
+	});
+
+	const filteredData = data?.filter((voter) => {
+		const matchesParty =
+			partyFilter === "ALL" || voter.partyAffiliation === partyFilter;
+		// const searchLower = search.toLowerCase();
+		// const matchesSearch =
+		// 	!search ||
+		// 	voter.firstName?.toLowerCase().includes(searchLower) ||
+		// 	voter.middleName?.toLowerCase().includes(searchLower) ||
+		// 	voter.lastName?.toLowerCase().includes(searchLower);
+		return matchesParty;
 	});
 
 	return (
@@ -49,7 +63,7 @@ export const RegistrationVoters = ({
 						dataLength={data?.length ?? 0}
 					>
 						<Table
-							data={data ?? []}
+							data={filteredData ?? []}
 							rowKey="id"
 							fields={[
 								"firstName",
@@ -76,7 +90,28 @@ export const RegistrationVoters = ({
 							}}
 							showAllNullColumns
 							pagination
-						/>
+						>
+							{/* <input
+								type="text"
+								className="input input-sm input-bordered"
+								placeholder="Search"
+								value={search}
+								onChange={(e) => setSearch(e.target.value)}
+							/> */}
+							<div className="flex gap-2 items-center ml-auto">
+								<span className="text-sm">Party:</span>
+								<select
+									className="select select-sm select-bordered"
+									value={partyFilter}
+									onChange={(e) => setPartyFilter(e.target.value)}
+								>
+									<option value="ALL">All Parties</option>
+									<option value="DEM">Democrat</option>
+									<option value="REP">Republican</option>
+									<option value="NPA">No Party Affiliation</option>
+								</select>
+							</div>
+						</Table>
 					</DataGuard>
 				)}
 			</Card>
