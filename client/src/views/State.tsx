@@ -129,10 +129,7 @@ export const StateView = () => {
 				},
 			],
 		},
-	];
-
-	if (states.voterRegistration.includes(state)) {
-		options.push({
+		{
 			name: "Registration",
 			children: [
 				{
@@ -145,6 +142,14 @@ export const StateView = () => {
 						/>
 					),
 				},
+			],
+		},
+	];
+
+	if (states.voterRegistration.includes(state)) {
+		options
+			.find((x) => x.name === "Registration")
+			?.children?.push(
 				{
 					// GUI-17
 					name: "Party Breakdown",
@@ -160,8 +165,7 @@ export const StateView = () => {
 					name: "Voters",
 					component: <RegistrationVoters state={state} />,
 				},
-			],
-		});
+			);
 	}
 
 	const [selectedTab, setSelectedTab] = useState<Tab | null>(

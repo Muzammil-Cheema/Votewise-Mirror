@@ -62,6 +62,7 @@ def get_eavs(year: int = 2024):
                 'JurisdictionName': 'Jurisdiction_Name'
             }
             df = df.rename(columns=column_mapping)
+            df['Jurisdiction_Name'] = df['Jurisdiction_Name'].str.replace('/', '', regex=False).str.strip()
 
         # Ensure FIPSCode is always a string and remove any decimal points
         if 'FIPSCode' in df.columns:
