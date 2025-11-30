@@ -1,5 +1,6 @@
 package com.votewise.server.controllers;
 
+import com.votewise.server.dto.RegisteredVoterDTO;
 import com.votewise.server.dto.RegistrationEAVSRegionDTO;
 import com.votewise.server.dto.VoterRegistrationSummaryDTO;
 import org.jooq.DSLContext;
@@ -76,5 +77,37 @@ public class VotingRegistrationController {
                         record.get("dem_count", Integer.class),
                         record.get("npa_count", Integer.class)
                 ));
+    }
+
+    @GetMapping("/Voters/{fipsCode}")
+    @Cacheable(value = "registeredVoters", key="#fipsCode")
+    public List<RegisteredVoterDTO> getRegisteredVoters(@PathVariable String fipsCode) {
+        List<String> parties = List.of("NPA", "DEM", "REP");
+
+        var VR = VOTER_REGISTRATION;
+        var records = this.dsl
+                .select(
+                        VR.NAME_LAST,
+                        VR.NAME_SUFFIX,
+                        VR.NAME_FIRST,
+                        VR.NAME_MIDDLE,
+                        VR.PARTY_AFFILIATION
+                )
+                .from(VR)
+                .where(VR.FIPS_CODE.startsWith(fipsCode))
+                .and(not(VR.REQUESTED_PUBLIC_RECORDS_EXEMPTION))
+                .and(VR.PARTY_AFFILIATION.in(parties))
+                .orderBy(VR.NAME_LAST)
+                .fetch();
+
+        var id = new java.util.concurrent.atomic.AtomicInteger(1);
+        return records.map(record -> new RegisteredVoterDTO(
+                id.getAndIncrement(),
+                record.get(VR.NAME_LAST),
+                record.get(VR.NAME_SUFFIX),
+                record.get(VR.NAME_FIRST),
+                record.get(VR.NAME_MIDDLE),
+                record.get(VR.PARTY_AFFILIATION)
+        ));
     }
 }

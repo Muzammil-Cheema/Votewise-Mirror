@@ -34,7 +34,7 @@ const StateGeoJSON = ({
 	setCounty?: React.Dispatch<React.SetStateAction<string | null>>;
 	stateChoroplethData?: Record<string, number>;
 	stateChoroplethColorScale?: (value: number) => string;
-	onStateClick?: (stateName: string) => void;
+	onStateClick?: (stateProperties: GeoJsonProperties) => void;
 }) => {
 	const map = useMap();
 
@@ -57,7 +57,7 @@ const StateGeoJSON = ({
 		layer.on({
 			click: () => {
 				const stateAbbr = feature.properties?.STATE_ABBR;
-				onStateClick?.(stateAbbr ?? "");
+				onStateClick?.(feature.properties);
 				if (stateAbbr) {
 					setCounty?.(null);
 					setState?.(stateAbbr ?? null);
@@ -131,7 +131,7 @@ const CountyGeoJSON = ({
 	setCounty?: React.Dispatch<React.SetStateAction<string | null>>;
 	countyChoroplethData?: Record<string, number>;
 	countyChoroplethColorScale?: (value: number) => string;
-	onCountyClick?: (countyName: string) => void;
+	onCountyClick?: (countyProperties: GeoJsonProperties) => void;
 }) => {
 	const onEachFeature = (
 		feature: Feature<Geometry, GeoJsonProperties>,
@@ -147,7 +147,7 @@ const CountyGeoJSON = ({
 		layer.on({
 			click: () => {
 				setCounty?.(feature.properties?.NAME ?? null);
-				onCountyClick?.(feature.properties?.NAME ?? "");
+				onCountyClick?.(feature.properties);
 			},
 		});
 	};
@@ -198,8 +198,8 @@ interface InteractiveMapProps {
 	stateChoroplethColorScale?: (value: number) => string;
 	countyChoroplethData?: Record<string, number>;
 	countyChoroplethColorScale?: (value: number) => string;
-	onStateClick?: (stateName: string) => void;
-	onCountyClick?: (countyName: string) => void;
+	onStateClick?: (stateProperties: GeoJsonProperties) => void;
+	onCountyClick?: (countyProperties: GeoJsonProperties) => void;
 	legend?: JSX.Element;
 }
 

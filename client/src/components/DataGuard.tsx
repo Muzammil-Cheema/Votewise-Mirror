@@ -4,6 +4,7 @@ interface DataGuardProps {
 	dataLength?: number;
 	guardNoData?: boolean;
 	children: React.ReactNode;
+	loadingMessage?: string;
 }
 
 export const DataGuard = ({
@@ -12,8 +13,10 @@ export const DataGuard = ({
 	dataLength = 0,
 	guardNoData = true,
 	children,
+	loadingMessage = "Loading...",
 }: DataGuardProps) => {
-	if (isLoading) return <div className="m-auto p-4 italic">Loading...</div>;
+	if (isLoading)
+		return <div className="m-auto p-4 italic">{loadingMessage}</div>;
 
 	if (error)
 		return <div className="m-auto p-4 italic">Error loading data.</div>;

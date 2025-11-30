@@ -67,7 +67,7 @@ export const MailBallotRejectedTable = ({
 						noBallotApplication: "Rejected Because No Ballot Application",
 					}}
 					rowKey="fipsCode"
-					pagination={true}
+					pagination
 					pageSize={5}
 				/>
 			</DataGuard>

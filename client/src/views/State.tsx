@@ -5,6 +5,7 @@ import { VotingEquipmentMap } from "@components/State/Equipment/VotingEquipmentM
 import { VotingEquipmentTable } from "@components/State/Equipment/VotingEquipmentTable";
 import { RegistrationPartyBreakdownChoropleth } from "@components/State/Registration/RegistrationPartyBreakdownChoropleth";
 import { RegistrationPartyBreakdownTable } from "@components/State/Registration/RegistrationPartyBreakdownTable";
+import { RegistrationVoters } from "@components/State/Registration/RegistrationVoters";
 import { RegistrationYearlyTrendsChart } from "@components/State/Registration/RegistrationYearlyTrendsChart";
 import { ActiveVoterChart } from "@components/State/Summary/ActiveVoter/ActiveVoterChart";
 import { ActiveVoterChoropleth } from "@components/State/Summary/ActiveVoter/ActiveVoterChoropleth";
@@ -150,6 +151,11 @@ export const StateView = () => {
 							<RegistrationPartyBreakdownTable state={state} />
 						</>
 					),
+				},
+				{
+					// GUI-19
+					name: "Voters",
+					component: <RegistrationVoters state={state} />,
 				},
 			],
 		},

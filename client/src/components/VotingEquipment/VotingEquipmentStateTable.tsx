@@ -34,7 +34,7 @@ export const VotingEquipmentStateTable = ({
 		<Card className={className}>
 			<Table
 				data={fakeData}
-				pagination={true}
+				pagination
 				pageSize={16}
 				fields={[
 					"state",

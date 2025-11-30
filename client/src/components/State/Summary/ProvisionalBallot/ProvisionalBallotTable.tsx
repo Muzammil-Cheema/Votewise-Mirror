@@ -53,7 +53,7 @@ export const ProvisionalBallotTable = ({
 						voterUsedSdr: "Voter Used SDR",
 					}}
 					rowKey="fipsCode"
-					pagination={true}
+					pagination
 				/>
 			</DataGuard>
 		</Card>

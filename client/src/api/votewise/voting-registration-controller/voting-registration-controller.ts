@@ -19,9 +19,164 @@ import type {
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axiosInstance";
 import type {
+	RegisteredVoterDTO,
 	RegistrationEAVSRegionDTO,
 	VoterRegistrationSummaryDTO,
 } from "../openAPIDefinition.schemas";
+
+export const getRegisteredVoters = (fipsCode: string, signal?: AbortSignal) => {
+	return axiosInstance<RegisteredVoterDTO[]>({
+		url: `/Registration/Voters/${fipsCode}`,
+		method: "GET",
+		signal,
+	});
+};
+
+export const getGetRegisteredVotersQueryKey = (fipsCode?: string) => {
+	return [`/Registration/Voters/${fipsCode}`] as const;
+};
+
+export const getGetRegisteredVotersQueryOptions = <
+	TData = Awaited<ReturnType<typeof getRegisteredVoters>>,
+	TError = unknown,
+>(
+	fipsCode: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegisteredVoters>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
+	const { query: queryOptions } = options ?? {};
+
+	const queryKey =
+		queryOptions?.queryKey ?? getGetRegisteredVotersQueryKey(fipsCode);
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getRegisteredVoters>>
+	> = ({ signal }) => getRegisteredVoters(fipsCode, signal);
+
+	return {
+		queryKey,
+		queryFn,
+		enabled: !!fipsCode,
+		...queryOptions,
+	} as UseQueryOptions<
+		Awaited<ReturnType<typeof getRegisteredVoters>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetRegisteredVotersQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getRegisteredVoters>>
+>;
+export type GetRegisteredVotersQueryError = unknown;
+
+export function useGetRegisteredVoters<
+	TData = Awaited<ReturnType<typeof getRegisteredVoters>>,
+	TError = unknown,
+>(
+	fipsCode: string,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegisteredVoters>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getRegisteredVoters>>,
+					TError,
+					Awaited<ReturnType<typeof getRegisteredVoters>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetRegisteredVoters<
+	TData = Awaited<ReturnType<typeof getRegisteredVoters>>,
+	TError = unknown,
+>(
+	fipsCode: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegisteredVoters>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getRegisteredVoters>>,
+					TError,
+					Awaited<ReturnType<typeof getRegisteredVoters>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetRegisteredVoters<
+	TData = Awaited<ReturnType<typeof getRegisteredVoters>>,
+	TError = unknown,
+>(
+	fipsCode: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegisteredVoters>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+
+export function useGetRegisteredVoters<
+	TData = Awaited<ReturnType<typeof getRegisteredVoters>>,
+	TError = unknown,
+>(
+	fipsCode: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegisteredVoters>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+} {
+	const queryOptions = getGetRegisteredVotersQueryOptions(fipsCode, options);
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+	query.queryKey = queryOptions.queryKey;
+
+	return query;
+}
 
 export const getSummary = (stateAbbr: string, signal?: AbortSignal) => {
 	return axiosInstance<VoterRegistrationSummaryDTO>({

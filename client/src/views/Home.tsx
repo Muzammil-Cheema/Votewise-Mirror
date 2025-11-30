@@ -8,7 +8,7 @@ export const HomeView = () => {
 		<InteractiveMap
 			county={null}
 			state={null}
-			onStateClick={(state) => navigate(`/state/${state}`)}
+			onStateClick={(state) => navigate(`/state/${state?.STATE_ABBR}`)}
 		/>
 	);
 };

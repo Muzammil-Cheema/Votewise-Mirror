@@ -146,7 +146,7 @@ export const Table = <T extends object>({
 
 	const getCellClass = (value: unknown) => {
 		if (value === null || value === undefined)
-			return "text-right italic text-gray-500";
+			return "text-center italic text-gray-500";
 		switch (typeof value) {
 			case "boolean":
 				return "flex justify-center items-center h-full";

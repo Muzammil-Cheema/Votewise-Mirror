@@ -36,7 +36,7 @@ export const ActiveVoterTable = ({
 						other: "Other Voters",
 					}}
 					rowKey="fipsCode"
-					pagination={true}
+					pagination
 					pageSize={10}
 				/>
 			</DataGuard>

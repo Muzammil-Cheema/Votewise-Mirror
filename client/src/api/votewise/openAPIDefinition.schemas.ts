@@ -119,6 +119,15 @@ export interface ActiveVotersDTO {
 	other?: number;
 }
 
+export interface RegisteredVoterDTO {
+	id?: number;
+	lastName?: string;
+	suffix?: string;
+	firstName?: string;
+	middleName?: string;
+	partyAffiliation?: string;
+}
+
 export type VoterRegistrationSummaryDTORegisteredParties = {
 	[key: string]: number;
 };

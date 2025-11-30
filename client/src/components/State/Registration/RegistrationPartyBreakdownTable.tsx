@@ -36,7 +36,7 @@ export const RegistrationPartyBreakdownTable = ({
 						npaCount: "No Party Affiliation",
 					}}
 					rowKey="fipsCode"
-					pagination="auto"
+					pagination
 				/>
 			</DataGuard>
 		</Card>

@@ -34,9 +34,8 @@ class FloridaVoterRegistrationTable(BaseTableCreator):
             'protected': True
         },
         'Requested_Public_Records_Exemption': {
-            'type': 'VARCHAR(1)',
-            'protected': False,
-            'check': "CHECK (Requested_Public_Records_Exemption IN ('N', 'Y'))"
+            'type': 'BOOLEAN',
+            'protected': False
         },
         'Residence_Address_Line_1': {
             'type': 'VARCHAR(50)',
@@ -301,6 +300,9 @@ class FloridaVoterRegistrationTable(BaseTableCreator):
             # Convert date columns from MM/DD/YYYY to YYYY-MM-DD
             for date_col in ['Birth_Date', 'Registration_Date']:
                 df[date_col] = pd.to_datetime(df[date_col], format='%m/%d/%Y', errors='coerce').dt.strftime('%Y-%m-%d')
+
+            # Convert Y/N to boolean
+            df['Requested_Public_Records_Exemption'] = df['Requested_Public_Records_Exemption'].map({'Y': True, 'N': False})
 
             # Replace empty strings with None for proper NULL handling
             df = df.replace('', None)

@@ -74,7 +74,7 @@ export const VoterRegistrationList = ({
 			<Table
 				data={allRows}
 				rowKey="id"
-				pagination={true}
+				pagination
 				pageSize={5}
 				fields={["party", "fullName"]}
 				headers={{ party: "Party", fullName: "Full Name" }}

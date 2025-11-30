@@ -108,7 +108,7 @@ export const VotingEquipmentTable = ({
 					),
 				}}
 				rowKey={"id"}
-				pagination={true}
+				pagination
 			/>
 		</Card>
 	);
