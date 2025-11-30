@@ -3,16 +3,16 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { Table } from "@components/Table";
 
-interface RegistrationEAVSTableProps {
+interface RegistrationPartyBreakdownTableProps {
 	className?: string;
 	state: string;
 }
 
 // GUI-17. Display voter registration data
-export const RegistrationEAVSTable = ({
+export const RegistrationPartyBreakdownTable = ({
 	className = "",
 	state,
-}: RegistrationEAVSTableProps) => {
+}: RegistrationPartyBreakdownTableProps) => {
 	const { data, isLoading, error } = useGetRegistrationEAVSRegions(state);
 
 	return (
