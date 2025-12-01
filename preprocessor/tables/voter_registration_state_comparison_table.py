@@ -2,7 +2,7 @@ from io import StringIO
 from data_injector import DataInjector, download_file
 from create_table import BaseTableCreator
 import pandas as pd
-
+from logger import log
 
 class VoterRegistrationStateComparisonTable(BaseTableCreator):
     columns = {

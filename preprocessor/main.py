@@ -37,6 +37,8 @@ def main():
 
         from tables import active_voters_table
         active_voters_table.main(di)
+        from tables import census_blocks_table
+        census_blocks_table.main(di)
         from tables import cvap_table
         cvap_table.main(di)
         from tables import drop_box_state_comparison_table
