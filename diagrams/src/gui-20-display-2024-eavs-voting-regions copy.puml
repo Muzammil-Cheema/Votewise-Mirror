@@ -23,7 +23,7 @@ activate jOOQ
 
 note over Controller,jOOQ: SpringBoot can cache\nendpoint results, subsequent\ncalls don't hit jOOQ or the DB
 
-jOOQ-->Controller: JurisdictionBoundariesResponse
+jOOQ-->Controller: List<JsonNode>
 deactivate jOOQ
 
 Controller-->Axios: 200 OK + JurisdictionBoundariesResponse JSON
