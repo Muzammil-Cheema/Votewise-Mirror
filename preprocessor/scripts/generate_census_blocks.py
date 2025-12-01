@@ -160,9 +160,12 @@ def parse_census_response(response_text: str) -> dict:
     return results
 
 
-def geocode_batch(df_batch: pd.DataFrame) -> dict:
+MAX_RETRIES = 5
+
+def geocode_batch(df_batch: pd.DataFrame, retry_count: int = 0) -> dict:
     """Send batch to Census API and return results."""
     csv_content = create_batch_csv(df_batch)
+    content_size = len(csv_content.encode('utf-8'))
 
     files = {
         'addressFile': ('addresses.csv', io.StringIO(csv_content), 'text/csv')
@@ -172,7 +175,15 @@ def geocode_batch(df_batch: pd.DataFrame) -> dict:
         'vintage': 'Current_Current'
     }
 
-    response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=300)
+    try:
+        response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=600)
+    except requests.exceptions.Timeout:
+        if retry_count < MAX_RETRIES:
+            log('>', f"Timeout error, retrying ({retry_count + 1}/{MAX_RETRIES})...")
+            time.sleep(5)
+            return geocode_batch(df_batch, retry_count + 1)
+        else:
+            raise
 
     if response.status_code != 200:
         log('-', f"API returned {response.status_code}")

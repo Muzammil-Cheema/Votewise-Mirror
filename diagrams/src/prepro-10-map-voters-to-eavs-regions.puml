@@ -2,151 +2,142 @@
 title Use Case: Prepro-10 Determine EAVS region for each voter in registration dataset (AD)
 
 note right
-  **Target Schema:**
-  - Voter_ID: TEXT PRIMARY KEY
-  - State_Abbr: VARCHAR(2)
-  - FIPS_Code: TEXT (FK → jurisdictions)
+  **Target Schemas:**
+
+  **census_blocks table:**
+  - GEOID: TEXT PRIMARY KEY
   - Year: INTEGER
-  - County_Name: TEXT
-  - Zip_Code: VARCHAR(10)
-  - Address: TEXT
+  - Boundaries: JSONB
+  - Center_Lat: DOUBLE PRECISION
+  - Center_Lng: DOUBLE PRECISION
+
+  **voter_census_blocks table:**
+  - Voter_ID: VARCHAR(10) PRIMARY KEY (FK → voter_registration)
+  - GEOID: TEXT
 end note
 
 start
 
-:Create VoterEAVSRegionMappingTable class;
-note right: Extends BaseTableCreator
-
-:Define table columns;
-note right
-  - Voter_ID (TEXT)
-  - State_Abbr (VARCHAR(2))
-  - FIPS_Code (TEXT)
-  - Year (INTEGER)
-  - County_Name (TEXT)
-  - Zip_Code (VARCHAR(10))
-  - Address (TEXT)
-end note
-
-:Implement get_create_sql();
-note right
-  PRIMARY KEY (Voter_ID)
-  FOREIGN KEY (FIPS_Code, Year)
-    REFERENCES jurisdictions(FIPS_Code, Year)
-end note
-
-partition "insert() function" {
-    :Load voter registration dataset;
+partition "generate_census_blocks.py" {
+    :Fetch voter addresses from database;
     note right
-      di.get_voter_registration_df(state_abbr)
-      Returns DataFrame with voter records
+      Query voter_registration for:
+      - voter_id
+      - residence_address_line_1
+      - residence_address_line_2
+      - residence_city
+      - residence_zipcode
+      WHERE requested_public_records_exemption = False
     end note
 
-    :Load EAVS jurisdictions dataset;
+    :Load existing results from JSON;
     note right
-      di.get_eavs_df(2024)
-      Returns DataFrame with FIPS codes
-      and jurisdiction names
+      ./data/voter_census_blocks.json
+      Allows resuming interrupted runs
     end note
 
-    :Extract geographic identifiers from voters;
-    note right
-      Parse address fields:
-      - County name
-      - Zip code
-      - Full address
-    end note
+    :Filter out already processed voters;
 
-    if (Voter data contains FIPS code?) then (yes)
-        :Use FIPS code directly;
-        note right: voters_df['FIPS_Code']
-    else (no)
-        :Determine EAVS region by matching;
+    repeat
+        :Create batch of 10,000 voters;
+
+        :Sanitize address fields;
         note right
-          Match methods (in order of preference):
-          1. County name match
-          2. Zip code to county lookup
-          3. Address geocoding to county
+          Remove newlines, tabs, backslashes
+          Collapse multiple spaces
         end note
 
-        partition "Geographic Matching" {
-            :Normalize county names;
+        :Build CSV for Census API;
+        note right
+          Format: voter_id, address, city, state, zip
+        end note
+
+        :POST to Census Geocoder API;
+        note right
+          URL: geocoding.geo.census.gov/geocoder/geographies/addressbatch
+          Timeout: 600s
+          Max retries: 5
+        end note
+
+        if (API returns 200?) then (yes)
+            :Parse response CSV;
             note right
-              Remove suffixes like "County", "Parish"
-              Convert to uppercase
-              Strip whitespace
+              Extract for each voter:
+              - Match status
+              - State FIPS (2 digits)
+              - County FIPS (3 digits)
+              - Tract (6 digits)
+              - Block (4 digits)
+              GEOID = state + county + tract + block
             end note
 
-            :Create county name lookup;
+            :Update results dictionary;
             note right
-              eavs_lookup = dict(zip(
-                eavs_df['County_Name_Normalized'],
-                eavs_df['FIPS_Code']
-              ))
+              voter_id → GEOID (or null if no match)
             end note
+        else (no)
+            if (Timeout error?) then (yes)
+                :Retry with backoff;
+            else (no)
+                :Log error and save progress;
+                stop
+            endif
+        endif
 
-            repeat
-                :Take next voter record;
+        :Save results to JSON file;
+        note right: Checkpoint after each batch
 
-                if (County name available?) then (yes)
-                    :Normalize voter county name;
+    repeat while (More voters to process?) is (yes)
+    ->no;
 
-                    if (Matches EAVS jurisdiction?) then (yes)
-                        :Map to FIPS code via county lookup;
-                    else (no)
-                        :Try zip code matching;
-                    endif
-                else (no)
-                    :Try zip code matching;
-                endif
-
-                if (FIPS code still not found?) then (yes)
-                    :Flag as unmatched;
-                    note right: Set FIPS_Code = NULL
-                else (no)
-                    :FIPS code assigned;
-                endif
-
-            repeat while (More voters?) is (yes)
-            ->no;
-        }
-    endif
-
-    :Add Year column;
-    note right: voters_df['Year'] = 2024
-
-    :Select required columns only;
-    note right
-      Keep only:
-      - Voter_ID
-      - State_Abbr
-      - FIPS_Code
-      - Year
-      - County_Name
-      - Zip_Code
-      - Address
-    end note
-
-    :Remove records with NULL FIPS_Code;
-    note right: df.dropna(subset=['FIPS_Code'])
-
-    :Convert dataframe to CSV buffer;
-    note right
-      buffer = StringIO()
-      df.to_csv(buffer, index=False, header=False)
-      buffer.seek(0)
-    end note
-
-    :Bulk COPY into voter_eavs_region_mapping table;
-    note right: cursor.copy_expert("COPY voter_eavs_region_mapping FROM STDIN WITH CSV", buffer)
+    :Final results saved to ./data/voter_census_blocks.json;
 }
 
-:Create boilerplate main function;
-note right
-  if __name__ == "__main__":
-      table = VoterEAVSRegionMappingTable()
-      table.execute()
-end note
+partition "CensusBlocksTable" {
+    :Create census_blocks table;
+    note right: Extends BaseTableCreator
+
+    :Load census block GeoJSON;
+    note right: di.get_census_block_geojson()
+
+    repeat
+        :Extract GEOID from feature properties;
+        note right: feature['properties']['GEOID20']
+
+        :Extract geometry boundaries;
+        note right: JSON geometry for mapping
+
+        :Calculate centroid using Shapely;
+        note right
+          centroid = shape(geometry).centroid
+          Center_Lat = centroid.y
+          Center_Lng = centroid.x
+        end note
+
+        :Append row to DataFrame;
+
+    repeat while (More features?) is (yes)
+    ->no;
+
+    :Bulk COPY into census_blocks table;
+    note right: cursor.copy_expert("COPY ... FROM STDIN WITH CSV", buffer)
+}
+
+partition "VoterCensusBlocksTable" {
+    :Create voter_census_blocks table;
+    note right: Extends BaseTableCreator
+
+    :Load voter→GEOID mapping from JSON;
+    note right: ./data/voter_census_blocks.json
+
+    :Filter out null GEOIDs;
+    note right: Only include successfully matched voters
+
+    :Build DataFrame with Voter_ID, GEOID;
+
+    :Bulk COPY into voter_census_blocks table;
+    note right: cursor.copy_expert("COPY ... FROM STDIN WITH CSV", buffer)
+}
 
 stop
 
