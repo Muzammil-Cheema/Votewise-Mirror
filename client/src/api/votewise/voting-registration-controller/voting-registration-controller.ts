@@ -19,6 +19,7 @@ import type {
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "../../axiosInstance";
 import type {
+	CensusBlockBubbleDTO,
 	RegisteredVoterDTO,
 	RegistrationEAVSRegionDTO,
 	RegistrationEAVSRegionsMapDTO,
@@ -624,6 +625,148 @@ export function useGetRegistrationEAVSRegionsMap<
 		stateAbbr,
 		options,
 	);
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+	query.queryKey = queryOptions.queryKey;
+
+	return query;
+}
+
+export const getCensusBlocksBubbleMap = (signal?: AbortSignal) => {
+	return axiosInstance<CensusBlockBubbleDTO[]>({
+		url: `/Registration/CensusBlocksBubbleMap`,
+		method: "GET",
+		signal,
+	});
+};
+
+export const getGetCensusBlocksBubbleMapQueryKey = () => {
+	return [`/Registration/CensusBlocksBubbleMap`] as const;
+};
+
+export const getGetCensusBlocksBubbleMapQueryOptions = <
+	TData = Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+	TError = unknown,
+>(options?: {
+	query?: Partial<
+		UseQueryOptions<
+			Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+			TError,
+			TData
+		>
+	>;
+}) => {
+	const { query: queryOptions } = options ?? {};
+
+	const queryKey =
+		queryOptions?.queryKey ?? getGetCensusBlocksBubbleMapQueryKey();
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>
+	> = ({ signal }) => getCensusBlocksBubbleMap(signal);
+
+	return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+		Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetCensusBlocksBubbleMapQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>
+>;
+export type GetCensusBlocksBubbleMapQueryError = unknown;
+
+export function useGetCensusBlocksBubbleMap<
+	TData = Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+	TError = unknown,
+>(
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+					TError,
+					Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCensusBlocksBubbleMap<
+	TData = Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+	TError = unknown,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+					TError,
+					Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetCensusBlocksBubbleMap<
+	TData = Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+	TError = unknown,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+
+export function useGetCensusBlocksBubbleMap<
+	TData = Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+	TError = unknown,
+>(
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getCensusBlocksBubbleMap>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+} {
+	const queryOptions = getGetCensusBlocksBubbleMapQueryOptions(options);
 
 	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
 		TData,

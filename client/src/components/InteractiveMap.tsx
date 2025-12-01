@@ -266,6 +266,7 @@ export const InteractiveMap = ({
 						onCountyClick={onCountyClick}
 					/>
 				)}
+				{children}
 				<TileLayer
 					url={
 						theme === "light"
@@ -276,7 +277,6 @@ export const InteractiveMap = ({
 					zIndex={650}
 				/>
 			</MapContainer>
-			{children}
 			{legend && (
 				<div className="card shadow-sm absolute bottom-4 right-4 bg-base-200 p-2 rounded z-445">
 					{legend}

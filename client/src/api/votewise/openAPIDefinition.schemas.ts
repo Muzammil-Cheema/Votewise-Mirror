@@ -154,6 +154,15 @@ export interface RegistrationEAVSRegionsMapDTO {
 	ratio?: number;
 }
 
+export interface CensusBlockBubbleDTO {
+	geoid?: string;
+	repCount?: number;
+	demCount?: number;
+	boundaries?: JsonNode;
+	centerLat?: number;
+	centerLng?: number;
+}
+
 export interface JsonNode {
 	[key: string]: unknown;
 }

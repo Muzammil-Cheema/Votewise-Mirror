@@ -3,6 +3,7 @@ import { EquipmentTrends } from "@components/State/Equipment/EquipmentTrends";
 import { QualityRejectedBallotChart } from "@components/State/Equipment/QualityRejectedBallotChart";
 import { VotingEquipmentMap } from "@components/State/Equipment/VotingEquipmentMap";
 import { VotingEquipmentTable } from "@components/State/Equipment/VotingEquipmentTable";
+import { RegistrationBubbleChart } from "@components/State/Registration/RegistrationBubbleChart";
 import { RegistrationPartyBreakdownChoropleth } from "@components/State/Registration/RegistrationPartyBreakdownChoropleth";
 import { RegistrationPartyBreakdownTable } from "@components/State/Registration/RegistrationPartyBreakdownTable";
 import { RegistrationVoters } from "@components/State/Registration/RegistrationVoters";
@@ -158,6 +159,16 @@ export const StateView = () => {
 							<RegistrationPartyBreakdownChoropleth state={state} />
 							<RegistrationPartyBreakdownTable state={state} />
 						</>
+					),
+				},
+				{
+					// GUI-18
+					name: "Party Dominance",
+					component: (
+						<RegistrationBubbleChart
+							state={state}
+							className="row-span-2 col-span-2"
+						/>
 					),
 				},
 				{
