@@ -11,6 +11,8 @@ import os
 
 CENSUS_API_URL = "https://geocoding.geo.census.gov/geocoder/geographies/addressbatch"
 BATCH_SIZE = 10000
+MIN_BATCH_SIZE = 100
+MAX_BATCH_SIZE = 10000
 OUTPUT_FILE = './data/voter_census_blocks.json'
 
 
@@ -160,9 +162,7 @@ def parse_census_response(response_text: str) -> dict:
     return results
 
 
-MAX_RETRIES = 5
-
-def geocode_batch(df_batch: pd.DataFrame, retry_count: int = 0) -> dict:
+def geocode_batch(df_batch: pd.DataFrame) -> dict:
     """Send batch to Census API and return results."""
     csv_content = create_batch_csv(df_batch)
     content_size = len(csv_content.encode('utf-8'))
@@ -175,15 +175,7 @@ def geocode_batch(df_batch: pd.DataFrame, retry_count: int = 0) -> dict:
         'vintage': 'Current_Current'
     }
 
-    try:
-        response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=600)
-    except requests.exceptions.Timeout:
-        if retry_count < MAX_RETRIES:
-            log('>', f"Timeout error, retrying ({retry_count + 1}/{MAX_RETRIES})...")
-            time.sleep(5)
-            return geocode_batch(df_batch, retry_count + 1)
-        else:
-            raise
+    response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=300)
 
     if response.status_code != 200:
         log('-', f"API returned {response.status_code}")
@@ -221,19 +213,18 @@ def run():
         log('+', "All voters already processed!")
         return results
 
-    # Process in batches
-    batch_num = 0
-    total_batches = (remaining + BATCH_SIZE - 1) // BATCH_SIZE
+    # Adaptive batch size
+    current_batch_size = BATCH_SIZE
+    start_idx = 0
 
-    for start_idx in range(0, remaining, BATCH_SIZE):
-        batch_num += 1
-        end_idx = min(start_idx + BATCH_SIZE, remaining)
+    while start_idx < remaining:
+        end_idx = min(start_idx + current_batch_size, remaining)
         df_batch = df_remaining.iloc[start_idx:end_idx]
 
         processed_so_far = len(results)
         percent = (processed_so_far / total_voters) * 100
 
-        log('>', f"Batch {batch_num}/{total_batches} - Processing {len(df_batch)} records ({percent:.1f}% complete)")
+        log('>', f"Processing {len(df_batch)} records (batch size: {current_batch_size}, {percent:.1f}% complete)")
 
         try:
             batch_results = geocode_batch(df_batch)
@@ -245,8 +236,26 @@ def run():
             # Save after each batch
             save_results(results)
 
+            # Success - try increasing batch size
+            if current_batch_size < MAX_BATCH_SIZE:
+                current_batch_size = min(current_batch_size * 2, MAX_BATCH_SIZE)
+                log('>', f"Increasing batch size to {current_batch_size}")
+
+            start_idx = end_idx
+
             # Be nice to the API
             time.sleep(1)
+
+        except requests.exceptions.Timeout:
+            log('-', f"Timeout with batch size {current_batch_size}")
+            if current_batch_size > MIN_BATCH_SIZE:
+                current_batch_size = max(current_batch_size // 2, MIN_BATCH_SIZE)
+                log('>', f"Reducing batch size to {current_batch_size}, retrying...")
+                time.sleep(5)
+            else:
+                log('-', "Already at minimum batch size, saving and stopping...")
+                save_results(results)
+                break
 
         except requests.RequestException as e:
             log('-', f"API error: {e}")

@@ -38,8 +38,15 @@ partition "generate_census_blocks.py" {
 
     :Filter out already processed voters;
 
+    :Initialize adaptive batch size;
+    note right
+      BATCH_SIZE = 10,000 (initial)
+      MIN_BATCH_SIZE = 100
+      MAX_BATCH_SIZE = 10,000
+    end note
+
     repeat
-        :Create batch of 10,000 voters;
+        :Create batch with current_batch_size;
 
         :Sanitize address fields;
         note right
@@ -55,11 +62,17 @@ partition "generate_census_blocks.py" {
         :POST to Census Geocoder API;
         note right
           URL: geocoding.geo.census.gov/geocoder/geographies/addressbatch
-          Timeout: 600s
-          Max retries: 5
+          Timeout: 300s
         end note
 
-        if (API returns 200?) then (yes)
+        if (Timeout?) then (yes)
+            :Halve batch size;
+            note right
+              current_batch_size /= 2
+              (min: 100)
+            end note
+            :Retry same batch;
+        elseif (API returns 200?) then (yes)
             :Parse response CSV;
             note right
               Extract for each voter:
@@ -75,17 +88,19 @@ partition "generate_census_blocks.py" {
             note right
               voter_id → GEOID (or null if no match)
             end note
-        else (no)
-            if (Timeout error?) then (yes)
-                :Retry with backoff;
-            else (no)
-                :Log error and save progress;
-                stop
-            endif
-        endif
 
-        :Save results to JSON file;
-        note right: Checkpoint after each batch
+            :Save results to JSON file;
+            note right: Checkpoint after each batch
+
+            :Double batch size on success;
+            note right
+              current_batch_size *= 2
+              (max: 10,000)
+            end note
+        else (error)
+            :Log error and save progress;
+            stop
+        endif
 
     repeat while (More voters to process?) is (yes)
     ->no;
