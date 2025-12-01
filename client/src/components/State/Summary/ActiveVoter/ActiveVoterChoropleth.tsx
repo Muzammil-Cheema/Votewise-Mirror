@@ -3,7 +3,6 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
 
 interface ActiveVoterChoroplethProps {
 	className?: string;
@@ -19,24 +18,18 @@ export const ActiveVoterChoropleth = ({
 }: ActiveVoterChoroplethProps) => {
 	const { data, error, isLoading } = useGetActiveVotersByYear(state, 2024);
 
-	const { getCountiesInState } = useGeoJSON();
-
-	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
-		Record<string, number>
-	>((acc, county) => {
-		const match = data?.find(
-			(item) =>
-				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
-		);
-
-		const totalActiveVoters = match?.totalActiveVoters ?? 0;
-		const totalRegisteredVoters = match?.totalRegisteredVoters ?? 0;
-		acc[county.properties?.GEO_ID ?? ""] =
-			totalRegisteredVoters === 0
-				? 0
-				: totalActiveVoters / totalRegisteredVoters;
-		return acc;
-	}, {});
+	const countyChoroplethData = data?.reduce<Record<string, number>>(
+		(acc, region) => {
+			if (region.fipsCode)
+				acc[region.fipsCode.substring(0, 5)] =
+					region.totalRegisteredVoters === 0
+						? 0
+						: (region.totalActiveVoters ?? 0) /
+							(region.totalRegisteredVoters ?? 0);
+			return acc;
+		},
+		{},
+	);
 
 	const choroplethScale = getChoroplethScale({
 		palette: color,

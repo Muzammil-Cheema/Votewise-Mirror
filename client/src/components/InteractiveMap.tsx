@@ -167,15 +167,16 @@ const CountyGeoJSON = ({
 					stateFeature?.properties?.STATE === feature?.properties?.STATE;
 				const isCounty = !!state && feature?.properties?.NAME === county;
 
+				const fips = feature?.properties?.GEO_ID.split("US")[1];
+
 				return {
 					fillColor:
 						countyChoroplethColorScale?.(
 							feature?.properties?.GEO_ID
-								? (countyChoroplethData?.[feature.properties.GEO_ID] ?? 0)
+								? (countyChoroplethData?.[fips] ?? 0)
 								: 0,
 						) ?? "transparent",
-					fillOpacity:
-						countyChoroplethData?.[feature?.properties.GEO_ID] != null ? 1 : 0,
+					fillOpacity: countyChoroplethData?.[fips] != null ? 1 : 0,
 					weight: isState && isCounty ? 5 : 1,
 					color: "#666",
 					outline: "none",

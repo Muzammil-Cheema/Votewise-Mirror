@@ -21,6 +21,7 @@ import { axiosInstance } from "../../axiosInstance";
 import type {
 	RegisteredVoterDTO,
 	RegistrationEAVSRegionDTO,
+	RegistrationEAVSRegionsMapDTO,
 	VoterRegistrationSummaryDTO,
 } from "../openAPIDefinition.schemas";
 
@@ -457,6 +458,169 @@ export function useGetRegistrationEAVSRegions<
 	queryKey: DataTag<QueryKey, TData, TError>;
 } {
 	const queryOptions = getGetRegistrationEAVSRegionsQueryOptions(
+		stateAbbr,
+		options,
+	);
+
+	const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+		TData,
+		TError
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+
+	query.queryKey = queryOptions.queryKey;
+
+	return query;
+}
+
+export const getRegistrationEAVSRegionsMap = (
+	stateAbbr: string,
+	signal?: AbortSignal,
+) => {
+	return axiosInstance<RegistrationEAVSRegionsMapDTO[]>({
+		url: `/Registration/State/${stateAbbr}/EAVSRegionsMap`,
+		method: "GET",
+		signal,
+	});
+};
+
+export const getGetRegistrationEAVSRegionsMapQueryKey = (
+	stateAbbr?: string,
+) => {
+	return [`/Registration/State/${stateAbbr}/EAVSRegionsMap`] as const;
+};
+
+export const getGetRegistrationEAVSRegionsMapQueryOptions = <
+	TData = Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+				TError,
+				TData
+			>
+		>;
+	},
+) => {
+	const { query: queryOptions } = options ?? {};
+
+	const queryKey =
+		queryOptions?.queryKey ??
+		getGetRegistrationEAVSRegionsMapQueryKey(stateAbbr);
+
+	const queryFn: QueryFunction<
+		Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>
+	> = ({ signal }) => getRegistrationEAVSRegionsMap(stateAbbr, signal);
+
+	return {
+		queryKey,
+		queryFn,
+		enabled: !!stateAbbr,
+		...queryOptions,
+	} as UseQueryOptions<
+		Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+		TError,
+		TData
+	> & { queryKey: DataTag<QueryKey, TData, TError> };
+};
+
+export type GetRegistrationEAVSRegionsMapQueryResult = NonNullable<
+	Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>
+>;
+export type GetRegistrationEAVSRegionsMapQueryError = unknown;
+
+export function useGetRegistrationEAVSRegionsMap<
+	TData = Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options: {
+		query: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				DefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+					TError,
+					Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): DefinedUseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetRegistrationEAVSRegionsMap<
+	TData = Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+				TError,
+				TData
+			>
+		> &
+			Pick<
+				UndefinedInitialDataOptions<
+					Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+					TError,
+					Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>
+				>,
+				"initialData"
+			>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+export function useGetRegistrationEAVSRegionsMap<
+	TData = Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+};
+
+export function useGetRegistrationEAVSRegionsMap<
+	TData = Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+	TError = unknown,
+>(
+	stateAbbr: string,
+	options?: {
+		query?: Partial<
+			UseQueryOptions<
+				Awaited<ReturnType<typeof getRegistrationEAVSRegionsMap>>,
+				TError,
+				TData
+			>
+		>;
+	},
+	queryClient?: QueryClient,
+): UseQueryResult<TData, TError> & {
+	queryKey: DataTag<QueryKey, TData, TError>;
+} {
+	const queryOptions = getGetRegistrationEAVSRegionsMapQueryOptions(
 		stateAbbr,
 		options,
 	);

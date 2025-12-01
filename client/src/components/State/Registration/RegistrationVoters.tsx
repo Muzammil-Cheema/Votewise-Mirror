@@ -46,7 +46,6 @@ export const RegistrationVoters = ({
 					onCountyClick={(properties) => {
 						const fips = properties?.GEO_ID?.split("US")[1];
 						setFipsCode(fips ?? null);
-						console.log(fips);
 					}}
 				/>
 			</Card>

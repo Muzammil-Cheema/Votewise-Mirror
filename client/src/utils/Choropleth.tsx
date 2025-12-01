@@ -54,8 +54,10 @@ interface ChoroplethScale {
 	legend: JSX.Element;
 }
 
+export type Palette = BrewerPaletteName | ChromaInput[];
+
 interface ChoroplethScaleOptions {
-	palette: BrewerPaletteName | ChromaInput[];
+	palette: Palette;
 	buckets?: number;
 	min?: number;
 	max?: number;

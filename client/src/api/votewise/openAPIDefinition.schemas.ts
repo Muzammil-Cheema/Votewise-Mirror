@@ -146,6 +146,14 @@ export interface RegistrationEAVSRegionDTO {
 	npaCount?: number;
 }
 
+export interface RegistrationEAVSRegionsMapDTO {
+	fipsCode?: string;
+	jurisdictionName?: string;
+	registeredVoters?: number;
+	cvapEst?: number;
+	ratio?: number;
+}
+
 export interface JsonNode {
 	[key: string]: unknown;
 }

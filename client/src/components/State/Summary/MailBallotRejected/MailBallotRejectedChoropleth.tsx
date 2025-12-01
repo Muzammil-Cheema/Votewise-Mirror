@@ -3,7 +3,6 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
 
 interface MailBallotRejectedChoroplethProps {
 	buckets?: number;
@@ -20,22 +19,18 @@ export const MailBallotRejectedChoropleth = ({
 }: MailBallotRejectedChoroplethProps) => {
 	const { data, error, isLoading } = useGetMailBallotsRejected(state);
 
-	const { getCountiesInState } = useGeoJSON();
-
-	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
-		Record<string, number>
-	>((acc, county) => {
-		const match = data?.find(
-			(item) =>
-				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
-		);
-		const totalReceived =
-			(match?.totalCounted ?? 0) + (match?.totalRejected ?? 0);
-		const totalRejected = match?.totalRejected ?? 0;
-		const percent = totalReceived === 0 ? 0 : totalRejected / totalReceived;
-		acc[county.properties?.GEO_ID ?? ""] = percent;
-		return acc;
-	}, {});
+	const countyChoroplethData = data?.reduce<Record<string, number>>(
+		(acc, item) => {
+			const totalReceived =
+				(item.totalCounted ?? 0) + (item.totalRejected ?? 0);
+			const totalRejected = item.totalRejected ?? 0;
+			if (item.fipsCode)
+				acc[item.fipsCode.substring(0, 5)] =
+					totalReceived === 0 ? 0 : totalRejected / totalReceived;
+			return acc;
+		},
+		{},
+	);
 
 	// Calculate dynamic min/max from actual data
 	const dataValues = Object.values(countyChoroplethData ?? {}).filter(

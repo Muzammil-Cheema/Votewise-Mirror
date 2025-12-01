@@ -6,7 +6,6 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
 
 interface PollbookDeletionChoroplethProps {
 	className?: string;
@@ -23,26 +22,22 @@ export const PollbookDeletionChoropleth = ({
 	const { data, error, isLoading } = useGetPollbookDeletions(state);
 	const activeVoters = useGetActiveVotersByYear(state, 2024);
 
-	const { getCountiesInState } = useGeoJSON();
+	const countyChoroplethData = data?.reduce<Record<string, number>>(
+		(acc, item) => {
+			const fipsCode = item.fipsCode?.substring(0, 5);
+			const activeVotersMatch = activeVoters.data?.find(
+				(item) => item.fipsCode?.slice(0, 5) === fipsCode,
+			);
 
-	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
-		Record<string, number>
-	>((acc, county) => {
-		const match = data?.find(
-			(item) =>
-				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
-		);
-		const activeVotersMatch = activeVoters.data?.find(
-			(item) =>
-				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
-		);
-
-		const totalRemoved = match?.totalRemoved ?? 0;
-		const totalVoters = activeVotersMatch?.totalRegisteredVoters ?? 0;
-		const percent = totalVoters === 0 ? 0 : totalRemoved / totalVoters;
-		acc[county.properties?.GEO_ID ?? ""] = percent;
-		return acc;
-	}, {});
+			const totalRemoved = item.totalRemoved ?? 0;
+			const totalVoters = activeVotersMatch?.totalRegisteredVoters ?? 0;
+			if (item.fipsCode)
+				acc[item.fipsCode.substring(0, 5)] =
+					totalVoters === 0 ? 0 : totalRemoved / totalVoters;
+			return acc;
+		},
+		{},
+	);
 
 	const choroplethScale = getChoroplethScale({
 		palette: color,

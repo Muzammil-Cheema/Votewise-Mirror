@@ -3,7 +3,6 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
-import { useGeoJSON } from "../../../../contexts/GeoJSONContext";
 
 interface ProvisionalBallotChoroplethProps {
 	className?: string;
@@ -21,18 +20,14 @@ export const ProvisionalBallotChoropleth = ({
 }: ProvisionalBallotChoroplethProps) => {
 	const { data, error, isLoading } = useGetProvisionalBallots(state);
 
-	const { getCountiesInState } = useGeoJSON();
-
-	const countyChoroplethData = getCountiesInState(state)?.features.reduce<
-		Record<string, number>
-	>((acc, county) => {
-		const match = data?.find(
-			(item) =>
-				item.fipsCode?.slice(0, 5) === county.properties?.GEO_ID.split("US")[1],
-		);
-		acc[county.properties?.GEO_ID ?? ""] = match?.totalCast ?? 0;
-		return acc;
-	}, {});
+	const countyChoroplethData = data?.reduce<Record<string, number>>(
+		(acc, item) => {
+			if (item.fipsCode)
+				acc[item.fipsCode.substring(0, 5)] = item.totalCast ?? 0;
+			return acc;
+		},
+		{},
+	);
 
 	// Calculate dynamic min/max from actual data
 	const dataValues = Object.values(countyChoroplethData ?? {}).filter(

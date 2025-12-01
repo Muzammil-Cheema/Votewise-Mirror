@@ -2,6 +2,7 @@ package com.votewise.server.controllers;
 
 import com.votewise.server.dto.RegisteredVoterDTO;
 import com.votewise.server.dto.RegistrationEAVSRegionDTO;
+import com.votewise.server.dto.RegistrationEAVSRegionsMapDTO;
 import com.votewise.server.dto.VoterRegistrationSummaryDTO;
 import org.jooq.DSLContext;
 import org.springframework.cache.annotation.Cacheable;
@@ -79,6 +80,47 @@ public class VotingRegistrationController {
                 ));
     }
 
+    @GetMapping("/State/{stateAbbr}/EAVSRegionsMap")
+    @Cacheable(value = "registrationEAVSRegionsMap", key="#stateAbbr")
+    public List<RegistrationEAVSRegionsMapDTO> getRegistrationEAVSRegionsMap(@PathVariable String stateAbbr) {
+        var J = JURISDICTIONS;
+        var VR = VOTER_REGISTRATION;
+
+        var registered = this.dsl
+                .select(VR.FIPS_CODE, count().as("registered_voters"))
+                .from(VR)
+                .groupBy(VR.FIPS_CODE)
+                .asTable("registered");
+
+        var registeredVotersField = coalesce(registered.field("registered_voters", Integer.class), inline(0));
+        var cvapEstField = nullif(CVAP.CVAP_EST, inline(0));
+
+        return this.dsl
+                .select(J.FIPS_CODE, J.JURISDICTION_NAME, registeredVotersField.as("registered_voters"),
+                        CVAP.CVAP_EST,
+                        registeredVotersField
+                                .cast(Double.class)
+                                .div(cvapEstField)
+                                .as("ratio")
+                )
+                .from(JURISDICTIONS)
+                .join(CVAP)
+                .on(CVAP.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
+                .and(CVAP.CATEGORY_NUMBER.eq(1))
+                .join(registered)
+                .on(registered.field("fips_code", String.class)
+                        .eq(JURISDICTIONS.FIPS_CODE))
+                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
+                .and(JURISDICTIONS.YEAR.eq(2024))
+                .fetch(record -> new RegistrationEAVSRegionsMapDTO(
+                        record.get(J.FIPS_CODE),
+                        record.get(J.JURISDICTION_NAME),
+                        record.get("registered_voters", Integer.class),
+                        record.get(CVAP.CVAP_EST),
+                        record.get("ratio", Double.class)
+                ));
+    }
+
     @GetMapping("/Voters/{fipsCode}")
     @Cacheable(value = "registeredVoters", key="#fipsCode")
     public List<RegisteredVoterDTO> getRegisteredVoters(@PathVariable String fipsCode) {
@@ -110,4 +152,5 @@ public class VotingRegistrationController {
                 record.get(VR.PARTY_AFFILIATION)
         ));
     }
+
 }
