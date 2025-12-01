@@ -30,11 +30,14 @@ def main():
 
         # Import and run table creation scripts
         # Create normalized tables first (States -> Jurisdictions -> others)
+
+        # Root normalized tables
         from tables import states_table
         states_table.main(di)
         from tables import jurisdictions_table
         jurisdictions_table.main(di)
 
+        # Layer 1 tables
         from tables import active_voters_table
         active_voters_table.main(di)
         from tables import census_blocks_table
@@ -57,6 +60,10 @@ def main():
         voter_registration_table.main(di)
         from tables import voting_equipment_table
         voting_equipment_table.main(di)
+
+        # Layer 2 tables
+        from tables import voter_census_blocks_table
+        voter_census_blocks_table.main(di)
 
         # Close DI resources
         di.close()

@@ -1,5 +1,8 @@
 package com.votewise.server.controllers;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.votewise.server.dto.CensusBlockBubbleDTO;
 import com.votewise.server.dto.RegisteredVoterDTO;
 import com.votewise.server.dto.RegistrationEAVSRegionDTO;
 import com.votewise.server.dto.RegistrationEAVSRegionsMapDTO;
@@ -12,7 +15,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
-import java.util.Map;
 
 import static com.votewise.jooq.Tables.*;
 import static org.jooq.impl.DSL.*;
@@ -21,8 +23,12 @@ import static org.jooq.impl.DSL.*;
 @RequestMapping("/Registration")
 public class VotingRegistrationController {
     private final DSLContext dsl;
+    private final ObjectMapper objectMapper;
 
-    public VotingRegistrationController(DSLContext dsl) { this.dsl = dsl; }
+    public VotingRegistrationController(DSLContext dsl, ObjectMapper objectMapper) {
+        this.dsl = dsl;
+        this.objectMapper = objectMapper;
+    }
 
     @GetMapping("/State/{stateAbbr}/Summary")
     @Cacheable(value = "registrationSummary", key="#stateAbbr")
@@ -153,4 +159,60 @@ public class VotingRegistrationController {
         ));
     }
 
+    @GetMapping("/CensusBlocksBubbleMap")
+    @Cacheable(value = "censusBlocksBubbleMap")
+    public List<CensusBlockBubbleDTO> getCensusBlocksBubbleMap() {
+        var voterCounts = name("voter_counts").fields("geoid", "rep_count", "dem_count");
+
+        var voterCountsCte =
+                dsl.select(
+                                VOTER_CENSUS_BLOCKS.GEOID,
+                                sum(case_()
+                                        .when(VOTER_REGISTRATION.PARTY_AFFILIATION.eq("REP"), 1)
+                                        .otherwise(0))
+                                        .as("rep_count"),
+                                sum(case_()
+                                        .when(VOTER_REGISTRATION.PARTY_AFFILIATION.eq("DEM"), 1)
+                                        .otherwise(0))
+                                        .as("dem_count")
+                        )
+                        .from(VOTER_CENSUS_BLOCKS)
+                        .leftJoin(VOTER_REGISTRATION)
+                        .on(VOTER_REGISTRATION.VOTER_ID.eq(VOTER_CENSUS_BLOCKS.VOTER_ID))
+                        .groupBy(VOTER_CENSUS_BLOCKS.GEOID);
+
+        var vc = table(name("voter_counts"));
+
+        return dsl.with(voterCounts.as(voterCountsCte))
+                        .select(
+                                field(name("voter_counts", "geoid"), String.class).as("geoid"),
+                                field(name("voter_counts", "rep_count"), Integer.class).as("rep_count"),
+                                field(name("voter_counts", "dem_count"), Integer.class).as("dem_count"),
+                                CENSUS_BLOCKS.BOUNDARIES,
+                                CENSUS_BLOCKS.CENTER_LAT,
+                                CENSUS_BLOCKS.CENTER_LNG
+                        )
+                        .from(vc)
+                        .leftJoin(CENSUS_BLOCKS)
+                        .on(CENSUS_BLOCKS.GEOID.eq(field(name("voter_counts", "geoid"), String.class)))
+                        .fetch(record -> {
+                            JsonNode boundaries = null;
+                            var jsonb = record.get(CENSUS_BLOCKS.BOUNDARIES);
+                            if (jsonb != null) {
+                                try {
+                                    boundaries = objectMapper.readTree(jsonb.data());
+                                } catch (Exception e) {
+                                    throw new RuntimeException("Failed to parse boundary JSON", e);
+                                }
+                            }
+                            return new CensusBlockBubbleDTO(
+                                record.get("geoid", String.class),
+                                record.get("rep_count", Integer.class),
+                                record.get("dem_count", Integer.class),
+                                boundaries,
+                                record.get(CENSUS_BLOCKS.CENTER_LAT),
+                                record.get(CENSUS_BLOCKS.CENTER_LNG)
+                            );
+                        });
+    }
 }

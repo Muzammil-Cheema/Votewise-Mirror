@@ -11,7 +11,7 @@ import os
 
 CENSUS_API_URL = "https://geocoding.geo.census.gov/geocoder/geographies/addressbatch"
 BATCH_SIZE = 10000
-OUTPUT_FILE = './data/census_blocks.json'
+OUTPUT_FILE = './data/voter_census_blocks.json'
 
 
 def get_voter_addresses() -> pd.DataFrame:
@@ -52,17 +52,54 @@ def save_results(results: dict):
         json.dump(results, f, indent=2)
 
 
+def sanitize_field(value) -> str:
+    """Sanitize a field for CSV - remove problematic characters."""
+    if pd.isna(value) or value is None:
+        return ''
+    s = str(value)
+    # Remove newlines, carriage returns, tabs, and backslashes
+    s = s.replace('\n', ' ').replace('\r', ' ').replace('\t', ' ').replace('\\', '')
+    # Collapse multiple spaces
+    s = ' '.join(s.split())
+    return s
+
+
+def vet_batch(df_batch: pd.DataFrame) -> list:
+    """Check batch for problematic data and return list of issues."""
+    issues = []
+    for idx, row in df_batch.iterrows():
+        row_issues = []
+
+        if pd.isna(row['residence_address_line_1']) or not row['residence_address_line_1']:
+            row_issues.append('empty address')
+        if pd.isna(row['residence_city']) or not row['residence_city']:
+            row_issues.append('empty city')
+        if pd.isna(row['residence_zipcode']) or not row['residence_zipcode']:
+            row_issues.append('empty zip')
+
+        for field in ['residence_address_line_1', 'residence_address_line_2', 'residence_city']:
+            val = str(row[field] or '')
+            if '\n' in val or '\r' in val:
+                row_issues.append(f'newline in {field}')
+
+        if row_issues:
+            issues.append((row['voter_id'], row_issues))
+
+    return issues
+
+
 def create_batch_csv(df_batch: pd.DataFrame) -> str:
     """Create CSV string for Census API batch submission (no header)."""
     lines = []
     for _, row in df_batch.iterrows():
         # Combine address lines
-        address = str(row['residence_address_line_1'] or '')
-        if row['residence_address_line_2']:
-            address += ' ' + str(row['residence_address_line_2'])
+        address = sanitize_field(row['residence_address_line_1'])
+        addr2 = sanitize_field(row['residence_address_line_2']) if row['residence_address_line_2'] else ''
+        if addr2:
+            address += ' ' + addr2
 
         # Format: unique_id, street_address, city, state, zip
-        line = f"{row['voter_id']},{address},{row['residence_city']},FL,{row['residence_zipcode']}"
+        line = f"{row['voter_id']},{address},{sanitize_field(row['residence_city'])},FL,{sanitize_field(row['residence_zipcode'])}"
         lines.append(line)
 
     return '\n'.join(lines)
@@ -136,7 +173,17 @@ def geocode_batch(df_batch: pd.DataFrame) -> dict:
     }
 
     response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=300)
-    response.raise_for_status()
+
+    if response.status_code != 200:
+        log('-', f"API returned {response.status_code}")
+        log('-', f"Response body: {response.text[:1000]}")
+        log('-', f"Batch size: {content_size} bytes, {len(df_batch)} records")
+        log('-', f"First few lines of CSV:\n{csv_content[:500]}")
+        # Dump the failing batch for inspection
+        with open('./data/failed_batch.csv', 'w', encoding='utf-8') as f:
+            f.write(csv_content)
+        log('-', f"Wrote failing batch to ./data/failed_batch.csv")
+        response.raise_for_status()
 
     return parse_census_response(response.text)
 
