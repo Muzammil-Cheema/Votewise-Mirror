@@ -1,0 +1,211 @@
+import json
+import io
+import time
+import requests
+import pandas as pd
+from db_config import connect_db
+from logger import log
+import os
+
+# this is just for florida btw
+
+CENSUS_API_URL = "https://geocoding.geo.census.gov/geocoder/geographies/addressbatch"
+BATCH_SIZE = 10000
+OUTPUT_FILE = './data/census_blocks.json'
+
+
+def get_voter_addresses() -> pd.DataFrame:
+    """
+    Query voter addresses for voters who have not requested public records exemption.
+    """
+    query = """
+        SELECT
+            vr.voter_id,
+            vr.residence_address_line_1,
+            vr.residence_address_line_2,
+            vr.residence_city,
+            vr.residence_zipcode
+        FROM voter_registration vr
+        WHERE vr.requested_public_records_exemption = False
+    """
+
+    conn = connect_db()
+    try:
+        df = pd.read_sql_query(query, conn)  # type: ignore
+        return df
+    finally:
+        conn.close()
+
+
+def load_existing_results() -> dict:
+    """Load existing results from JSON file if it exists."""
+    if os.path.exists(OUTPUT_FILE):
+        with open(OUTPUT_FILE, 'r') as f:
+            return json.load(f)
+    return {}
+
+
+def save_results(results: dict):
+    """Save results to JSON file."""
+    os.makedirs(os.path.dirname(OUTPUT_FILE), exist_ok=True)
+    with open(OUTPUT_FILE, 'w') as f:
+        json.dump(results, f, indent=2)
+
+
+def create_batch_csv(df_batch: pd.DataFrame) -> str:
+    """Create CSV string for Census API batch submission (no header)."""
+    lines = []
+    for _, row in df_batch.iterrows():
+        # Combine address lines
+        address = str(row['residence_address_line_1'] or '')
+        if row['residence_address_line_2']:
+            address += ' ' + str(row['residence_address_line_2'])
+
+        # Format: unique_id, street_address, city, state, zip
+        line = f"{row['voter_id']},{address},{row['residence_city']},FL,{row['residence_zipcode']}"
+        lines.append(line)
+
+    return '\n'.join(lines)
+
+
+def parse_census_response(response_text: str) -> dict:
+    """
+    Parse Census API response and extract voter_id -> census_block mapping.
+    Response format (CSV):
+    unique_id, input_address, match_status, match_type, matched_address,
+    coordinates, tiger_line_id, side, state_fips, county_fips, tract, block
+    """
+    results = {}
+
+    for line in response_text.strip().split('\n'):
+        if not line:
+            continue
+
+        # Parse CSV line (handle quoted fields)
+        parts = []
+        current = ''
+        in_quotes = False
+        for char in line:
+            if char == '"':
+                in_quotes = not in_quotes
+            elif char == ',' and not in_quotes:
+                parts.append(current.strip('"'))
+                current = ''
+            else:
+                current += char
+        parts.append(current.strip('"'))
+
+        if len(parts) < 2:
+            continue
+
+        voter_id = parts[0]
+
+        # Check if matched (index 2 is match status)
+        if len(parts) > 2 and parts[2] == 'Match':
+            # Census block is typically the last field (index 11)
+            # Full GEOID = state(2) + county(3) + tract(6) + block(4) = 15 digits
+            if len(parts) >= 12:
+                state_fips = parts[8] if len(parts) > 8 else ''
+                county_fips = parts[9] if len(parts) > 9 else ''
+                tract = parts[10] if len(parts) > 10 else ''
+                block = parts[11] if len(parts) > 11 else ''
+
+                if state_fips and county_fips and tract and block:
+                    census_block = f"{state_fips}{county_fips}{tract}{block}"
+                    results[voter_id] = census_block
+                else:
+                    results[voter_id] = None
+            else:
+                results[voter_id] = None
+        else:
+            results[voter_id] = None
+
+    return results
+
+
+def geocode_batch(df_batch: pd.DataFrame) -> dict:
+    """Send batch to Census API and return results."""
+    csv_content = create_batch_csv(df_batch)
+
+    files = {
+        'addressFile': ('addresses.csv', io.StringIO(csv_content), 'text/csv')
+    }
+    data = {
+        'benchmark': 'Public_AR_Current',
+        'vintage': 'Current_Current'
+    }
+
+    response = requests.post(CENSUS_API_URL, files=files, data=data, timeout=300)
+    response.raise_for_status()
+
+    return parse_census_response(response.text)
+
+
+def run():
+    log('>', "Fetching voter addresses from database...", new_line=True)
+    df = get_voter_addresses()
+    total_voters = len(df)
+    log('+', f"Retrieved {total_voters} voters")
+
+    # Load existing results to resume
+    results = load_existing_results()
+    log('>', f"Loaded {len(results)} existing results")
+
+    # Filter out already processed voter_ids
+    processed_ids = set(results.keys())
+    df['voter_id_str'] = df['voter_id'].astype(str)
+    df_remaining = df[~df['voter_id_str'].isin(processed_ids)]
+
+    remaining = len(df_remaining)
+    log('>', f"Remaining to process: {remaining}")
+
+    if remaining == 0:
+        log('+', "All voters already processed!")
+        return results
+
+    # Process in batches
+    batch_num = 0
+    total_batches = (remaining + BATCH_SIZE - 1) // BATCH_SIZE
+
+    for start_idx in range(0, remaining, BATCH_SIZE):
+        batch_num += 1
+        end_idx = min(start_idx + BATCH_SIZE, remaining)
+        df_batch = df_remaining.iloc[start_idx:end_idx]
+
+        processed_so_far = len(results)
+        percent = (processed_so_far / total_voters) * 100
+
+        log('>', f"Batch {batch_num}/{total_batches} - Processing {len(df_batch)} records ({percent:.1f}% complete)")
+
+        try:
+            batch_results = geocode_batch(df_batch)
+            results.update(batch_results)
+
+            matched = sum(1 for v in batch_results.values() if v is not None)
+            log('+', f"Batch complete: {matched}/{len(batch_results)} matched")
+
+            # Save after each batch
+            save_results(results)
+
+            # Be nice to the API
+            time.sleep(1)
+
+        except requests.RequestException as e:
+            log('-', f"API error: {e}")
+            log('>', "Saving progress and stopping...")
+            save_results(results)
+            break
+
+    # Final stats
+    final_percent = (len(results) / total_voters) * 100
+    matched_count = sum(1 for v in results.values() if v is not None)
+
+    log('+', f"Complete! {len(results)}/{total_voters} processed ({final_percent:.1f}%)")
+    log('+', f"Successfully matched: {matched_count} ({(matched_count/len(results))*100:.1f}% match rate)")
+    log('+', f"Results saved to {OUTPUT_FILE}")
+
+    return results
+
+
+if __name__ == "__main__":
+    run()
