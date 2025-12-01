@@ -216,6 +216,7 @@ def run():
     # Adaptive batch size
     current_batch_size = BATCH_SIZE
     start_idx = 0
+    recent_times = []  # Track recent batch times for ETA
 
     while start_idx < remaining:
         end_idx = min(start_idx + current_batch_size, remaining)
@@ -227,11 +228,33 @@ def run():
         log('>', f"Processing {len(df_batch)} records (batch size: {current_batch_size}, {percent:.1f}% complete)")
 
         try:
+            batch_start = time.time()
             batch_results = geocode_batch(df_batch)
+            batch_elapsed = time.time() - batch_start
             results.update(batch_results)
 
             matched = sum(1 for v in batch_results.values() if v is not None)
-            log('+', f"Batch complete: {matched}/{len(batch_results)} matched")
+            log('+', f"Batch complete: {matched}/{len(batch_results)} matched in {batch_elapsed:.1f}s")
+
+            # Track time per record for ETA calculation
+            time_per_record = batch_elapsed / len(df_batch)
+            recent_times.append(time_per_record)
+            if len(recent_times) > 10:
+                recent_times.pop(0)
+
+            # Calculate ETA
+            avg_time_per_record = sum(recent_times) / len(recent_times)
+            records_remaining = remaining - (start_idx + len(df_batch))
+            eta_seconds = records_remaining * avg_time_per_record
+
+            if eta_seconds > 3600:
+                eta_str = f"{eta_seconds / 3600:.1f} hours"
+            elif eta_seconds > 60:
+                eta_str = f"{eta_seconds / 60:.1f} minutes"
+            else:
+                eta_str = f"{eta_seconds:.0f} seconds"
+
+            log('>', f"ETA: {eta_str} ({records_remaining:,} records remaining)")
 
             # Save after each batch
             save_results(results)
