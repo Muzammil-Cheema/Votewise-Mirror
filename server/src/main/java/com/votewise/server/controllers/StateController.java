@@ -129,31 +129,41 @@ public class StateController {
     }
 
     @GetMapping("/{stateAbbr}/CVAPPercentage")
-    @Cacheable(value = "cvapPercentage", key="#stateAbbr")
-    public double getCVAPPercentage(
-            @PathVariable String stateAbbr
-    ) {
-        var totalRegistered = this.dsl
-                .select(sum(ACTIVE_VOTERS.TOTAL_REGISTERED_VOTERS))
-                .from(JURISDICTIONS)
-                .leftJoin(ACTIVE_VOTERS)
-                .on(ACTIVE_VOTERS.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
-                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
-                .and(JURISDICTIONS.YEAR.eq(ACTIVE_VOTERS.YEAR))
-                .fetchOneInto(Integer.class);
+    @Cacheable(value = "cvapPercentage", key = "#stateAbbr")
+    public double getCVAPPercentage(@PathVariable String stateAbbr) {
+        var j = JURISDICTIONS;
+        var c = CVAP;
+        var av = ACTIVE_VOTERS;
 
-        var totalCvap = this.dsl
-                .select(sum(CVAP.CVAP_EST))
-                .from(JURISDICTIONS)
-                .leftJoin(CVAP)
-                .on(CVAP.FIPS_CODE.eq(JURISDICTIONS.FIPS_CODE))
-                .where(JURISDICTIONS.STATE_ABBR.eq(stateAbbr))
-                .and(JURISDICTIONS.YEAR.eq(2024))
-                .and(CVAP.CATEGORY_NUMBER.eq(1)) // Total
-                .fetchOneInto(Integer.class);
+        var record = this.dsl
+            .select(
+                sum(av.TOTAL_REGISTERED_VOTERS).as("total_registered_voters"),
+                sum(c.CVAP_EST).as("total_cvap")
+            )
+            .from(j)
+            .leftJoin(c)
+            .on(j.FIPS_CODE.eq(c.FIPS_CODE))
+            .and(j.YEAR.eq(c.YEAR))
+            .and(c.CATEGORY_NUMBER.eq(1))
+            .leftJoin(av)
+            .on(j.FIPS_CODE.eq(av.FIPS_CODE))
+            .and(j.YEAR.eq(av.YEAR))
+            .where(j.STATE_ABBR.eq(stateAbbr))
+            .and(j.YEAR.eq(2024))
+            .and(j.BOUNDARIES.isNotNull())
+            .fetchOne();
 
-        if (totalRegistered == null) totalRegistered = 0;
-        if (totalCvap == null || totalCvap == 0) return 0;
+        if (record == null)
+            return 0;
+
+        Integer totalRegistered = record.get(0, Integer.class);
+        Integer totalCvap       = record.get(1, Integer.class);
+
+        if (totalRegistered == null || totalRegistered == 0)
+            return 0;
+
+        if (totalCvap == null || totalCvap == 0)
+            return 0;
 
         return (double) totalRegistered / (double) totalCvap;
     }
