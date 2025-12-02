@@ -1,6 +1,7 @@
 import json
 import io
 import time
+import shutil
 import requests
 import pandas as pd
 from db_config import connect_db
@@ -14,6 +15,8 @@ BATCH_SIZE = 10000
 MIN_BATCH_SIZE = 100
 MAX_BATCH_SIZE = 10000
 OUTPUT_FILE = './data/voter_census_blocks.json'
+BACKUP_FILE = './data/voter_census_blocks.backup.json'
+BACKUP_INTERVAL = 100  # batches between backups
 
 
 def get_voter_addresses() -> pd.DataFrame:
@@ -217,6 +220,7 @@ def run():
     current_batch_size = BATCH_SIZE
     start_idx = 0
     recent_times = []  # Track recent batch times for ETA
+    batch_count = 0
 
     while start_idx < remaining:
         end_idx = min(start_idx + current_batch_size, remaining)
@@ -258,6 +262,12 @@ def run():
 
             # Save after each batch
             save_results(results)
+            batch_count += 1
+
+            # Backup every 10 batches
+            if batch_count % 10 == 0:
+                shutil.copy2(OUTPUT_FILE, './data/voter_census_blocks_backup.json')
+                log('+', f"Backup saved ({batch_count} batches)")
 
             # Success - try increasing batch size
             if current_batch_size < MAX_BATCH_SIZE:
