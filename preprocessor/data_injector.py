@@ -1,6 +1,10 @@
 import os
 import requests
 from logger import log
+from dotenv import load_dotenv
+
+# Load environment variables from .env file in preprocessor directory
+load_dotenv(os.path.join(os.path.dirname(__file__), '.env'))
 
 def download_file(url: str, path: str, folder: str = "data", headers: dict | None = None):
     # Check if filename_or_filepath is an absolute path or just a filename
