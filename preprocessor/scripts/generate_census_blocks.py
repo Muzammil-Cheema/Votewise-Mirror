@@ -266,8 +266,10 @@ def run():
 
             # Backup every 10 batches
             if batch_count % 10 == 0:
-                shutil.copy2(OUTPUT_FILE, './data/voter_census_blocks_backup.json')
-                log('+', f"Backup saved ({batch_count} batches)")
+                timestamp = time.strftime('%Y%m%d_%H%M%S')
+                backup_path = f'./data/voter_census_blocks_backup_{timestamp}.json'
+                shutil.copy2(OUTPUT_FILE, backup_path)
+                log('+', f"Backup saved to {backup_path}")
 
             # Success - try increasing batch size
             if current_batch_size < MAX_BATCH_SIZE:
