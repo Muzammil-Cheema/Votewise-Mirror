@@ -221,6 +221,8 @@ def run():
     start_idx = 0
     recent_times = []  # Track recent batch times for ETA
     batch_count = 0
+    error_retries = 0
+    MAX_ERROR_RETRIES = 3
 
     while start_idx < remaining:
         end_idx = min(start_idx + current_batch_size, remaining)
@@ -292,11 +294,31 @@ def run():
                 save_results(results)
                 break
 
+        except requests.exceptions.HTTPError as e:
+            status_code = e.response.status_code if e.response else None
+            if status_code and status_code >= 500 and error_retries < MAX_ERROR_RETRIES:
+                error_retries += 1
+                log('-', f"Server error {status_code}, retrying ({error_retries}/{MAX_ERROR_RETRIES})...")
+                time.sleep(10)
+                continue
+            log('-', f"HTTP error: {e}")
+            log('>', "Saving progress and stopping...")
+            save_results(results)
+            break
+
         except requests.RequestException as e:
+            if error_retries < MAX_ERROR_RETRIES:
+                error_retries += 1
+                log('-', f"Request error: {e}, retrying ({error_retries}/{MAX_ERROR_RETRIES})...")
+                time.sleep(10)
+                continue
             log('-', f"API error: {e}")
             log('>', "Saving progress and stopping...")
             save_results(results)
             break
+
+        # Reset error retries on success
+        error_retries = 0
 
     # Final stats
     final_percent = (len(results) / total_voters) * 100
