@@ -25,8 +25,10 @@ class VoterCensusBlocksTable(BaseTableCreator):
         """
 
     def insert(self, cursor) -> None:
-        with open('./data/voter_census_blocks.json', 'r') as f:
-            voter_to_block = json.load(f)
+        voter_to_block = self.di.get_voter_census_blocks()
+        if voter_to_block is None:
+            log('-', "No voter census block data available to insert.")
+            return
 
         # Filter out voters with no matched census block
         rows = [

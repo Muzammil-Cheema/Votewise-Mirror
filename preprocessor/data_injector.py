@@ -166,7 +166,7 @@ class DataInjector:
     
     def get_voter_registration(self):
         path = download_github_asset(
-            "Florida.Voter.Registration.Data.zip",
+            "florida_voter_registration_data.zip",
             path="florida_voter_registration.zip",
         )
 
@@ -202,6 +202,20 @@ class DataInjector:
         with open(path, "r") as f:
             boundaries = json.load(f)
         return boundaries
+    
+    def get_voter_census_blocks(self):
+        path = download_github_asset(
+            "voter_census_blocks.json",
+            path="voter_census_blocks.json",
+        )
+
+        if path is None:
+            return None
+        
+        import json
+        with open(path, "r") as f:
+            voter_to_block = json.load(f)
+        return voter_to_block
 
     def get_external_df(self, name: str, loader_func):
         """
