@@ -33,7 +33,7 @@ export const StateComparison = () => {
 					error={error}
 				/>
 				{/* Unsure what use case, This was moved from old voter registration page. Going here for now, can be moved. */}
-				<VoterRegistrationComparisonTable isLoading={isLoading} error={error} />
+				{/* <VoterRegistrationComparisonTable isLoading={isLoading} error={error} /> */}
 			</div>
 		</div>
 	);
