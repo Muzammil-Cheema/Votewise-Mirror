@@ -9,7 +9,10 @@ export const HomeView = () => {
 			county={null}
 			state={null}
 			onStateClick={(state) =>
-				navigate({ to: "/state/$name", params: { name: state?.STATE_ABBR ?? "" } })
+				navigate({
+					to: "/state/$name",
+					params: { name: state?.STATE_ABBR ?? "" },
+				})
 			}
 		/>
 	);

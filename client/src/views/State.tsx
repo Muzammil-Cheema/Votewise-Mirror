@@ -213,7 +213,9 @@ export const StateView = () => {
 								{tab.children?.map((subTab) => (
 									<li key={subTab.name}>
 										<a
-											className={subTab === selectedTab ? "menu-active" : ""}
+											className={
+												subTab.name === selectedTab?.name ? "menu-active" : ""
+											}
 											onClick={() => setSelectedTab(subTab)}
 										>
 											{subTab.name}
