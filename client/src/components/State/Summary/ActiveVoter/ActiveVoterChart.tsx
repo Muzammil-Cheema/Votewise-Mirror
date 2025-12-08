@@ -1,7 +1,7 @@
 import { useGetActiveVotersByYear } from "@api/votewise/state-controller/state-controller";
 import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
-import { useState } from "react";
+import { wrapText } from "@utils";
 import { Bar } from "react-chartjs-2";
 
 interface ActiveVoterChartField {
@@ -57,23 +57,11 @@ export const ActiveVoterChart = ({
 		},
 	];
 
-	const [hoveredField, setHoveredField] =
-		useState<ActiveVoterChartField | null>(null);
-
 	return (
 		<Card
 			className={className}
 			title="Voters by Type"
-			description={
-				!hoveredField ? (
-					"Hover over a quantity to see its description."
-				) : (
-					<>
-						<span className="font-bold">{hoveredField.label}</span>:{" "}
-						{hoveredField.description}
-					</>
-				)
-			}
+			description="Hover over a bar to see its description."
 		>
 			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
 				<Bar
@@ -90,16 +78,19 @@ export const ActiveVoterChart = ({
 					options={{
 						responsive: true,
 						maintainAspectRatio: false,
-						onHover: (_event, chartElement) => {
-							if (chartElement.length > 0) {
-								const index = chartElement[0].index;
-								if (index === undefined || !fields[index]?.description) {
-									setHoveredField(null);
-									return;
-								}
-								if (hoveredField?.label !== fields[index].label)
-									setHoveredField(fields[index]);
-							} else setHoveredField(null);
+						plugins: {
+							tooltip: {
+								position: "nearest",
+								yAlign: "center",
+								callbacks: {
+									afterLabel: (context) => {
+										const index = context.dataIndex;
+										const description = fields[index]?.description;
+										if (!description) return "";
+										return wrapText(description);
+									},
+								},
+							},
 						},
 					}}
 				/>

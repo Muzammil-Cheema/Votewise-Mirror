@@ -1,9 +1,11 @@
+import type { RegisteredVoterDTO } from "@api/votewise/openAPIDefinition.schemas";
 import { useGetRegisteredVoters } from "@api/votewise/voting-registration-controller/voting-registration-controller";
 import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
+import { DataTable } from "@components/DataTable";
 import { InteractiveMap } from "@components/InteractiveMap";
-import { Table } from "@components/Table";
-import { useState } from "react";
+import type { ColumnDef } from "@tanstack/react-table";
+import { useMemo, useState } from "react";
 
 interface RegistrationVotersProps {
 	className?: string;
@@ -36,9 +38,42 @@ export const RegistrationVoters = ({
 		return matchesParty;
 	});
 
+	const columns = useMemo<ColumnDef<RegisteredVoterDTO>[]>(
+		() => [
+			{
+				accessorKey: "firstName",
+				header: "First Name",
+			},
+			{
+				accessorKey: "middleName",
+				header: "Middle Name",
+			},
+			{
+				accessorKey: "lastName",
+				header: "Last Name",
+			},
+			{
+				accessorKey: "suffix",
+				header: "Suffix",
+			},
+			{
+				accessorKey: "partyAffiliation",
+				header: "Party",
+				cell: (info) => {
+					const party = info.getValue() as string | null;
+					if (party === "DEM") return <span className="text-blue-600">D</span>;
+					if (party === "REP") return <span className="text-red-600">R</span>;
+					if (party === "NPA") return null;
+					return party;
+				},
+			},
+		],
+		[],
+	);
+
 	return (
 		<>
-			<Card className={className}>
+			<Card className={`flex-1 ${className}`}>
 				<InteractiveMap
 					state={state}
 					county={county}
@@ -49,7 +84,7 @@ export const RegistrationVoters = ({
 					}}
 				/>
 			</Card>
-			<Card className={`overflow-auto ${className}`}>
+			<Card className={`flex-1 overflow-auto ${className}`}>
 				{!county ? (
 					<div className="flex h-full items-center">
 						Please select a county on the map.
@@ -61,43 +96,8 @@ export const RegistrationVoters = ({
 						error={error}
 						dataLength={data?.length ?? 0}
 					>
-						<Table
-							data={filteredData ?? []}
-							rowKey="id"
-							fields={[
-								"firstName",
-								"middleName",
-								"lastName",
-								"suffix",
-								"partyAffiliation",
-							]}
-							headers={{
-								firstName: "First Name",
-								middleName: "Middle Name",
-								lastName: "Last Name",
-								suffix: "Suffix",
-								partyAffiliation: "Party",
-							}}
-							renderers={{
-								partyAffiliation: (party) => {
-									if (party === "DEM")
-										return <span className="text-blue-600">D</span>;
-									if (party === "REP")
-										return <span className="text-red-600">R</span>;
-									if (party === "NPA") return null;
-								},
-							}}
-							showAllNullColumns
-							pagination
-						>
-							{/* <input
-								type="text"
-								className="input input-sm input-bordered"
-								placeholder="Search"
-								value={search}
-								onChange={(e) => setSearch(e.target.value)}
-							/> */}
-							<div className="flex gap-2 items-center ml-auto">
+						<div className="flex flex-col w-full h-full">
+							<div className="flex gap-2 p-4 items-center bg-base-100">
 								<span className="text-sm">Party:</span>
 								<select
 									className="select select-sm select-bordered"
@@ -110,7 +110,12 @@ export const RegistrationVoters = ({
 									<option value="NPA">No Party Affiliation</option>
 								</select>
 							</div>
-						</Table>
+							<DataTable
+								data={filteredData ?? []}
+								columns={columns}
+								globalFilter
+							/>
+						</div>
 					</DataGuard>
 				)}
 			</Card>

@@ -1,7 +1,7 @@
 import { useGetPollbookDeletions } from "@api/votewise/state-controller/state-controller";
 import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
-import { useState } from "react";
+import { wrapText } from "@utils";
 import { Bar } from "react-chartjs-2";
 
 interface PollbookDeletionChartField {
@@ -81,23 +81,11 @@ export const PollbookDeletionChart = ({
 			fields.reduce((acc, curr) => acc + curr.value, 0),
 	});
 
-	const [hoveredField, setHoveredField] =
-		useState<PollbookDeletionChartField | null>(null);
-
 	return (
 		<Card
 			className={className}
 			title="Pollbook Deletions by Type"
-			description={
-				!hoveredField ? (
-					"Reasons why voters were removed from registration rolls (pollbook deletions). Hover over a quantity to see its description."
-				) : (
-					<>
-						<span className="font-bold">{hoveredField.label}</span>:{" "}
-						{hoveredField.description}
-					</>
-				)
-			}
+			description="Reasons why voters were removed from registration rolls (pollbook deletions). Hover over a bar to see its description."
 		>
 			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
 				<Bar
@@ -114,16 +102,19 @@ export const PollbookDeletionChart = ({
 					options={{
 						responsive: true,
 						maintainAspectRatio: false,
-						onHover: (_event, chartElement) => {
-							if (chartElement.length > 0) {
-								const index = chartElement[0].index;
-								if (index === undefined || !fields[index]?.description) {
-									setHoveredField(null);
-									return;
-								}
-								if (hoveredField?.label !== fields[index].label)
-									setHoveredField(fields[index]);
-							} else setHoveredField(null);
+						plugins: {
+							tooltip: {
+								position: "nearest",
+								yAlign: "center",
+								callbacks: {
+									afterLabel: (context) => {
+										const index = context.dataIndex;
+										const description = fields[index]?.description;
+										if (!description) return "";
+										return wrapText(description);
+									},
+								},
+							},
 						},
 					}}
 				/>

@@ -1,5 +1,7 @@
 import { Card } from "@components/Card";
-import { Table } from "@components/Table";
+import { DataTable } from "@components/DataTable";
+import type { ColumnDef } from "@tanstack/react-table";
+import { useMemo } from "react";
 import { Link } from "react-router";
 import states from "../../data/states.json";
 
@@ -30,38 +32,43 @@ interface VotingEquipmentStateTableProps {
 export const VotingEquipmentStateTable = ({
 	className = "",
 }: VotingEquipmentStateTableProps) => {
+	const columns = useMemo<ColumnDef<VotingEquipmentStateTableItem>[]>(
+		() => [
+			{
+				accessorKey: "state",
+				header: "State",
+				cell: (info) => (
+					<Link
+						className="link link-hover link-primary"
+						to={`/state/${encodeURIComponent(info.getValue() as string)}?tab=Models`}
+					>
+						{info.getValue() as string}
+					</Link>
+				),
+			},
+			{
+				accessorKey: "DREWithoutVVPAT",
+				header: "DRE w/o VVPAT",
+			},
+			{
+				accessorKey: "DREWithVVPAT",
+				header: "DRE w/ VVPAT",
+			},
+			{
+				accessorKey: "ballotMarkingDevice",
+				header: "Ballot Marking Device",
+			},
+			{
+				accessorKey: "scanner",
+				header: "Scanner",
+			},
+		],
+		[],
+	);
+
 	return (
 		<Card className={className}>
-			<Table
-				data={fakeData}
-				pagination
-				pageSize={16}
-				fields={[
-					"state",
-					"DREWithoutVVPAT",
-					"DREWithVVPAT",
-					"ballotMarkingDevice",
-					"scanner",
-				]}
-				rowKey={"id"}
-				headers={{
-					state: "State",
-					DREWithoutVVPAT: "DRE w/o VVPAT",
-					DREWithVVPAT: "DRE w/ VVPAT",
-					ballotMarkingDevice: "Ballot Marking Device",
-					scanner: "Scanner",
-				}}
-				renderers={{
-					state: (value: unknown) => (
-						<Link
-							className="link link-hover link-primary"
-							to={`/state/${encodeURIComponent(value as string)}?tab=Models`}
-						>
-							{value as string}
-						</Link>
-					),
-				}}
-			/>
+			<DataTable data={fakeData} columns={columns} />
 		</Card>
 	);
 };

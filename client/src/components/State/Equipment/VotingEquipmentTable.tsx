@@ -1,7 +1,9 @@
 // GUI-6. State voting equipment summary (required)
 
 import { Card } from "@components/Card";
-import { Table } from "@components/Table";
+import { DataTable } from "@components/DataTable";
+import type { ColumnDef } from "@tanstack/react-table";
+import { useMemo } from "react";
 
 type CertificationType =
 	| "VVSG 2.0 Certified"
@@ -59,57 +61,80 @@ const fakeData: VotingEquipmentTableItem[] = Array.from(
 interface VotingEquipmentTableProps {
 	className?: string;
 }
+
 export const VotingEquipmentTable = ({
 	className = "",
 }: VotingEquipmentTableProps) => {
+	const columns = useMemo<ColumnDef<VotingEquipmentTableItem>[]>(
+		() => [
+			{
+				accessorKey: "make",
+				header: "Make",
+				cell: (info) => {
+					const row = info.row.original;
+					return (
+						<b className={!row.available ? "text-red-500" : ""}>
+							{info.getValue() as string}
+						</b>
+					);
+				},
+			},
+			{
+				accessorKey: "model",
+				header: "Model",
+				cell: (info) => {
+					const row = info.row.original;
+					return (
+						<b className={!row.available ? "text-red-500" : ""}>
+							{info.getValue() as string}
+						</b>
+					);
+				},
+			},
+			{
+				accessorKey: "qty",
+				header: "Quantity",
+			},
+			{
+				accessorKey: "equipmentType",
+				header: "Type",
+			},
+			{
+				accessorKey: "description",
+				header: "Description",
+			},
+			{
+				accessorKey: "age",
+				header: "Age (years)",
+			},
+			{
+				accessorKey: "os",
+				header: "Operating System",
+			},
+			{
+				accessorKey: "scanRate",
+				header: "Scan Rate",
+			},
+			{
+				accessorKey: "errorRate",
+				header: "Error Rate",
+				cell: (info) => `${((info.getValue() as number) * 100).toFixed(2)}%`,
+			},
+			{
+				accessorKey: "reliability",
+				header: "Reliability",
+			},
+			{
+				accessorKey: "certification",
+				header: "Certification",
+			},
+		],
+		[],
+	);
+
 	return (
-		<Card className={`overflow-auto ${className}`}>
-			<Table
-				className="h-full"
-				data={fakeData}
-				headers={{
-					age: "Age (years)",
-					certification: "Certification",
-					description: "Description",
-					equipmentType: "Type",
-					errorRate: "Error Rate",
-					id: "ID",
-					make: "Make",
-					model: "Model",
-					os: "Operating System",
-					qty: "Quantity",
-					reliability: "Reliability",
-					scanRate: "Scan Rate",
-				}}
-				fields={[
-					"make",
-					"model",
-					"qty",
-					"equipmentType",
-					"description",
-					"age",
-					"os",
-					"scanRate",
-					"errorRate",
-					"reliability",
-					"certification",
-				]}
-				renderers={{
-					errorRate: (value) => `${((value as number) * 100).toFixed(2)}%`,
-					make: (value, row) => (
-						<b className={!row.available ? "text-red-500" : ""}>
-							{value as string}
-						</b>
-					),
-					model: (value, row) => (
-						<b className={!row.available ? "text-red-500" : ""}>
-							{value as string}
-						</b>
-					),
-				}}
-				rowKey={"id"}
-				pagination
-			/>
+		<Card className={className}>
+			<DataTable className="h-full" data={fakeData} columns={columns} />
 		</Card>
 	);
 };

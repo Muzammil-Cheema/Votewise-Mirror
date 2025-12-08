@@ -1,12 +1,23 @@
 import { useGetRegistrationEAVSRegions } from "@api/votewise/voting-registration-controller/voting-registration-controller";
 import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
-import { Table } from "@components/Table";
+import { DataTable } from "@components/DataTable";
+import type { ColumnDef } from "@tanstack/react-table";
+import { useMemo } from "react";
 
 interface RegistrationPartyBreakdownTableProps {
 	className?: string;
 	state: string;
 }
+
+type PartyBreakdownData = {
+	jurisdictionName: string | null;
+	totalVoters: number | null;
+	demCount: number | null;
+	repCount: number | null;
+	npaCount: number | null;
+	fipsCode: string;
+};
 
 // GUI-17. Display voter registration data
 export const RegistrationPartyBreakdownTable = ({
@@ -15,28 +26,39 @@ export const RegistrationPartyBreakdownTable = ({
 }: RegistrationPartyBreakdownTableProps) => {
 	const { data, isLoading, error } = useGetRegistrationEAVSRegions(state);
 
+	const columns = useMemo<ColumnDef<PartyBreakdownData>[]>(
+		() => [
+			{
+				accessorKey: "jurisdictionName",
+				header: "Jurisdiction",
+			},
+			{
+				accessorKey: "totalVoters",
+				header: "Total Voters",
+			},
+			{
+				accessorKey: "demCount",
+				header: "Democrats",
+			},
+			{
+				accessorKey: "repCount",
+				header: "Republicans",
+			},
+			{
+				accessorKey: "npaCount",
+				header: "No Party Affiliation",
+			},
+		],
+		[],
+	);
+
 	return (
-		<Card className={`overflow-auto ${className}`}>
+		<Card className={className}>
 			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
-				<Table
+				<DataTable
 					className="h-full"
-					data={data ?? []}
-					fields={[
-						"jurisdictionName",
-						"totalVoters",
-						"demCount",
-						"repCount",
-						"npaCount",
-					]}
-					headers={{
-						jurisdictionName: "Jurisdiction",
-						totalVoters: "Total Voters",
-						demCount: "Democrats",
-						repCount: "Republicans",
-						npaCount: "No Party Affiliation",
-					}}
-					rowKey="fipsCode"
-					pagination
+					data={(data ?? []) as PartyBreakdownData[]}
+					columns={columns}
 				/>
 			</DataGuard>
 		</Card>

@@ -1,8 +1,4 @@
 import { useGetCVAPPercentage } from "@api/votewise/state-controller/state-controller";
-import { EquipmentTrends } from "@components/State/Equipment/EquipmentTrends";
-import { QualityRejectedBallotChart } from "@components/State/Equipment/QualityRejectedBallotChart";
-import { VotingEquipmentMap } from "@components/State/Equipment/VotingEquipmentMap";
-import { VotingEquipmentTable } from "@components/State/Equipment/VotingEquipmentTable";
 import { RegistrationBubbleChart } from "@components/State/Registration/RegistrationBubbleChart";
 import { RegistrationPartyBreakdownChoropleth } from "@components/State/Registration/RegistrationPartyBreakdownChoropleth";
 import { RegistrationPartyBreakdownTable } from "@components/State/Registration/RegistrationPartyBreakdownTable";
@@ -48,10 +44,15 @@ export const StateView = () => {
 						<>
 							<ProvisionalBallotChoropleth
 								state={state}
-								className="row-span-2"
+								className="flex-1 min-w-0"
 							/>
-							<ProvisionalBallotChart state={state} />
-							<ProvisionalBallotTable state={state} />
+							<div className="flex-1 flex flex-col gap-4 min-w-0">
+								<ProvisionalBallotChart state={state} className="h-96" />
+								<ProvisionalBallotTable
+									state={state}
+									className="flex-1 overflow-auto"
+								/>
+							</div>
 						</>
 					),
 				},
@@ -60,9 +61,14 @@ export const StateView = () => {
 					name: "Active Voters",
 					component: (
 						<>
-							<ActiveVoterChoropleth state={state} className="row-span-2" />
-							<ActiveVoterChart state={state} />
-							<ActiveVoterTable state={state} />
+							<ActiveVoterChoropleth state={state} className="flex-1 min-w-0" />
+							<div className="flex-1 flex flex-col gap-4 min-w-0">
+								<ActiveVoterChart state={state} className="h-96" />
+								<ActiveVoterTable
+									state={state}
+									className="flex-1 overflow-auto"
+								/>
+							</div>
 						</>
 					),
 				},
@@ -73,10 +79,15 @@ export const StateView = () => {
 						<>
 							<PollbookDeletionChoropleth
 								state={state}
-								className="row-span-2"
+								className="flex-1 min-w-0"
 							/>
-							<PollbookDeletionChart state={state} />
-							<ActiveVoterTable state={state} />
+							<div className="flex-1 flex flex-col gap-4 min-w-0">
+								<PollbookDeletionChart state={state} className="h-96" />
+								<ActiveVoterTable
+									state={state}
+									className="flex-1 overflow-auto"
+								/>
+							</div>
 						</>
 					),
 				},
@@ -87,49 +98,54 @@ export const StateView = () => {
 						<>
 							<MailBallotRejectedChoropleth
 								state={state}
-								className="row-span-2"
+								className="flex-1 min-w-0"
 							/>
-							<MailBallotRejectedChart state={state} />
-							<MailBallotRejectedTable state={state} />
+							<div className="flex-1 flex flex-col gap-4 min-w-0">
+								<MailBallotRejectedChart state={state} className="h-96" />
+								<MailBallotRejectedTable
+									state={state}
+									className="flex-1 overflow-auto"
+								/>
+							</div>
 						</>
 					),
 				},
 			],
 		},
-		{
-			name: "Equipment",
-			children: [
-				{
-					// GUI-6
-					name: "Models",
-					component: <VotingEquipmentTable className="row-span-2 col-span-2" />,
-				},
-				{
-					// GUI-10
-					name: "Map",
-					component: (
-						<VotingEquipmentMap
-							className="row-span-2 col-span-2"
-							state={state}
-						/>
-					),
-				},
-				{
-					// GUI-14
-					name: "Equipment Trends",
-					component: (
-						<EquipmentTrends className="row-span-2 col-span-2" state={state} />
-					),
-				},
-				{
-					// GUI-25
-					name: "Quality & Rejected Ballots",
-					component: (
-						<QualityRejectedBallotChart className="row-span-2 col-span-2" />
-					),
-				},
-			],
-		},
+		// {
+		// 	name: "Equipment",
+		// 	children: [
+		// 		{
+		// 			// GUI-6
+		// 			name: "Models",
+		// 			component: <VotingEquipmentTable className="flex-1" />,
+		// 		},
+		// 		{
+		// 			// GUI-10
+		// 			name: "Map",
+		// 			component: (
+		// 				<VotingEquipmentMap
+		// 					className="flex-1"
+		// 					state={state}
+		// 				/>
+		// 			),
+		// 		},
+		// 		{
+		// 			// GUI-14
+		// 			name: "Equipment Trends",
+		// 			component: (
+		// 				<EquipmentTrends className="flex-1" state={state} />
+		// 			),
+		// 		},
+		// 		{
+		// 			// GUI-25
+		// 			name: "Quality & Rejected Ballots",
+		// 			component: (
+		// 				<QualityRejectedBallotChart className="flex-1" />
+		// 			),
+		// 		},
+		// 	],
+		// },
 		{
 			name: "Registration",
 			children: [
@@ -137,10 +153,7 @@ export const StateView = () => {
 					// GUI-16
 					name: "Yearly Trends",
 					component: (
-						<RegistrationYearlyTrendsChart
-							className="col-span-2"
-							state={state}
-						/>
+						<RegistrationYearlyTrendsChart className="flex-1" state={state} />
 					),
 				},
 			],
@@ -156,8 +169,14 @@ export const StateView = () => {
 					name: "Party Breakdown",
 					component: (
 						<>
-							<RegistrationPartyBreakdownChoropleth state={state} />
-							<RegistrationPartyBreakdownTable state={state} />
+							<RegistrationPartyBreakdownChoropleth
+								state={state}
+								className="flex-1 min-w-0"
+							/>
+							<RegistrationPartyBreakdownTable
+								state={state}
+								className="flex-1 min-w-0"
+							/>
 						</>
 					),
 				},
@@ -165,10 +184,7 @@ export const StateView = () => {
 					// GUI-18
 					name: "Party Dominance",
 					component: (
-						<RegistrationBubbleChart
-							state={state}
-							className="row-span-2 col-span-2"
-						/>
+						<RegistrationBubbleChart state={state} className="flex-1" />
 					),
 				},
 				{
@@ -215,7 +231,7 @@ export const StateView = () => {
 					</div>
 				)}
 			</div>
-			<div className="p-4 flex-1 grid grid-cols-2 gap-4 overflow-auto">
+			<div className="p-4 flex-1 flex gap-4 overflow-hidden">
 				{selectedTab?.component ?? <div>Please select a tab.</div>}
 			</div>
 		</div>
