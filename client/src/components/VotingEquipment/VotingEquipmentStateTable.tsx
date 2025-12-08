@@ -1,8 +1,8 @@
 import { Card } from "@components/Card";
 import { DataTable } from "@components/DataTable";
+import { Link } from "@tanstack/react-router";
 import type { ColumnDef } from "@tanstack/react-table";
 import { useMemo } from "react";
-import { Link } from "react-router";
 import states from "../../data/states.json";
 
 interface VotingEquipmentStateTableItem {
@@ -40,7 +40,9 @@ export const VotingEquipmentStateTable = ({
 				cell: (info) => (
 					<Link
 						className="link link-hover link-primary"
-						to={`/state/${encodeURIComponent(info.getValue() as string)}?tab=Models`}
+						to="/state/$name"
+						params={{ name: info.getValue() as string }}
+						search={{ tab: "Models" }}
 					>
 						{info.getValue() as string}
 					</Link>

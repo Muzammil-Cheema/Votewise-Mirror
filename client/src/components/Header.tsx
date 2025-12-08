@@ -1,5 +1,5 @@
+import { Link } from "@tanstack/react-router";
 import { Scale } from "lucide-react";
-import { Link } from "react-router";
 import { ThemeSelector } from "./ThemeSelector";
 
 export const Header = () => (

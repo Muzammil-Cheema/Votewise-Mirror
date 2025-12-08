@@ -15,8 +15,8 @@ import { PollbookDeletionChoropleth } from "@components/State/Summary/PollbookDe
 import { ProvisionalBallotChart } from "@components/State/Summary/ProvisionalBallot/ProvisionalBallotChart";
 import { ProvisionalBallotChoropleth } from "@components/State/Summary/ProvisionalBallot/ProvisionalBallotChoropleth";
 import { ProvisionalBallotTable } from "@components/State/Summary/ProvisionalBallot/ProvisionalBallotTable";
+import { useParams } from "@tanstack/react-router";
 import { useState } from "react";
-import { useParams } from "react-router";
 import states from "../data/states.json";
 
 interface Tab {
@@ -26,8 +26,8 @@ interface Tab {
 }
 
 export const StateView = () => {
-	const { name } = useParams();
-	const state = decodeURIComponent(name || "");
+	const { name } = useParams({ from: "/state/$name" });
+	const state = decodeURIComponent(name);
 	const fullStateName =
 		states.names[state as keyof typeof states.names] ?? "Unknown State";
 

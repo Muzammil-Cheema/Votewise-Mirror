@@ -1,5 +1,5 @@
 import { InteractiveMap } from "@components/InteractiveMap";
-import { useNavigate } from "react-router";
+import { useNavigate } from "@tanstack/react-router";
 
 export const HomeView = () => {
 	const navigate = useNavigate();
@@ -8,7 +8,9 @@ export const HomeView = () => {
 		<InteractiveMap
 			county={null}
 			state={null}
-			onStateClick={(state) => navigate(`/state/${state?.STATE_ABBR}`)}
+			onStateClick={(state) =>
+				navigate({ to: "/state/$name", params: { name: state?.STATE_ABBR ?? "" } })
+			}
 		/>
 	);
 };

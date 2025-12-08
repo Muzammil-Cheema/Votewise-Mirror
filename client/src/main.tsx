@@ -2,6 +2,7 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import "./index.css";
 import { QueryClientProvider } from "@tanstack/react-query";
+import { RouterProvider } from "@tanstack/react-router";
 import {
 	BarElement,
 	BubbleController,
@@ -15,7 +16,6 @@ import {
 	Title,
 	Tooltip,
 } from "chart.js";
-import { RouterProvider } from "react-router-dom";
 import { queryClient } from "./api/queryClient";
 import { GeoJSONProvider } from "./contexts/GeoJSONContext";
 import { ThemeProvider } from "./contexts/ThemeContext";
