@@ -158,7 +158,6 @@ export interface CensusBlockBubbleDTO {
 	geoid?: string;
 	repCount?: number;
 	demCount?: number;
-	boundaries?: JsonNode;
 	centerLat?: number;
 	centerLng?: number;
 }
