@@ -56,11 +56,11 @@ export const DataTable = <T extends object>({
 		}
 		if (size.height > 0) {
 			// Estimated heights (adjust these based on your actual styling):
-			const headerHeight = 48; // Height of the table header
-			const paginationHeight = 52; // Height of the pagination footer
-			const rowHeight = 48; // Approximate height of each table row
+			const headerHeight =
+				ref.current?.querySelector("thead")?.clientHeight ?? 41; // Height of the table header
+			const rowHeight = 35; // Approximate height of each table row
 
-			const availableHeight = size.height - headerHeight - paginationHeight;
+			const availableHeight = size.height - headerHeight;
 			const calculatedPageSize = Math.max(
 				1,
 				Math.floor(availableHeight / rowHeight),
@@ -71,7 +71,7 @@ export const DataTable = <T extends object>({
 				pageSize: calculatedPageSize,
 			}));
 		}
-	}, [size.height, data.length, pagination]);
+	}, [size.height, data.length, pagination, ref]);
 
 	const table = useReactTable({
 		data,
@@ -127,11 +127,11 @@ export const DataTable = <T extends object>({
 	};
 
 	return (
-		<div className="flex flex-col w-full h-full" ref={ref}>
+		<div className="flex flex-col w-full h-full">
 			{/* Header + Scrollable Body */}
-			<div className="flex-1 overflow-auto">
+			<div className="flex-1 overflow-auto" ref={ref}>
 				<table
-					className={`table table-zebra table-pin-rows w-full ${className}`}
+					className={`table table-zebra table-sm table-pin-rows w-full ${className}`}
 				>
 					<thead>
 						{table.getHeaderGroups().map((hg) => (
