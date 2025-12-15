@@ -1,6 +1,7 @@
 import { useGetComparisons } from "@api/votewise/comparison-controller/comparison-controller";
 import { DropBoxBubbleChart } from "@components/StateComparison/DropBoxBubbleChart";
 import { EarlyVotingComparisonTable } from "@components/StateComparison/EarlyVotingComparisonTable";
+import { GeneralStateComparisonTable } from "@components/StateComparison/GeneralStateComparisonTable";
 import { VoterRegistrationComparisonTable } from "@components/StateComparison/VoterRegistrationComparisonTable";
 import states from "../data/states.json";
 
@@ -13,6 +14,13 @@ export const StateComparison = () => {
 
 	return (
 		<div className="p-4 flex gap-4 flex-col h-full">
+			<div>
+				<GeneralStateComparisonTable
+					generalStateComparisonData={data?.generalComparison}
+					isLoading={isLoading}
+					error={error}
+				/>
+			</div>
 			<div className="flex gap-4">
 				<VoterRegistrationComparisonTable
 					voterRegistration={data?.voterRegistration}
