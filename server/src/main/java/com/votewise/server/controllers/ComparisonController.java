@@ -2,9 +2,12 @@ package com.votewise.server.controllers;
 
 import com.votewise.jooq.tables.pojos.DropBoxStateComparison;
 import com.votewise.jooq.tables.pojos.EarlyVotingStateComparison;
+import com.votewise.jooq.tables.pojos.FelonyVotingRights;
+import com.votewise.jooq.tables.pojos.GeneralStateComparison;
 import com.votewise.jooq.tables.pojos.Jurisdictions;
 import com.votewise.jooq.tables.pojos.VoterRegistrationStateComparison;
 import com.votewise.server.dto.DropBoxStateComparisonDTO;
+import com.votewise.server.dto.GeneralStateComparisonDTO;
 import com.votewise.server.dto.StateComparisonDTO;
 import org.jooq.DSLContext;
 import org.springframework.cache.annotation.Cacheable;
@@ -13,10 +16,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+
 import java.util.List;
 
 import static com.votewise.jooq.Tables.DROP_BOX_STATE_COMPARISON;
 import static com.votewise.jooq.Tables.EARLY_VOTING_STATE_COMPARISON;
+import static com.votewise.jooq.Tables.FELONY_VOTING_RIGHTS;
+import static com.votewise.jooq.Tables.GENERAL_STATE_COMPARISON;
 import static com.votewise.jooq.Tables.JURISDICTIONS;
 import static com.votewise.jooq.Tables.VOTER_REGISTRATION_STATE_COMPARISON;
 
@@ -58,6 +64,19 @@ public class ComparisonController {
                 .where(VOTER_REGISTRATION_STATE_COMPARISON.STATE_ABBR.in(state1, state2))
                 .fetchInto(VoterRegistrationStateComparison.class);
 
-        return new StateComparisonDTO(earlyVoting, dropBoxes, voterRegistration);
+        List<GeneralStateComparisonDTO> generalComparison = this.dsl
+                .select(GENERAL_STATE_COMPARISON.fields())
+                .select(FELONY_VOTING_RIGHTS.fields())
+                .from(GENERAL_STATE_COMPARISON)
+                .join(FELONY_VOTING_RIGHTS)
+                .on(GENERAL_STATE_COMPARISON.STATE_ABBR
+                        .eq(FELONY_VOTING_RIGHTS.STATE_ABBR))
+                .where(GENERAL_STATE_COMPARISON.STATE_ABBR.in(state1, state2))
+                .fetch(record -> GeneralStateComparisonDTO.from(
+                        record.into(GENERAL_STATE_COMPARISON).into(GeneralStateComparison.class),
+                        record.into(FELONY_VOTING_RIGHTS).into(FelonyVotingRights.class)
+                ));
+
+        return new StateComparisonDTO(earlyVoting, dropBoxes, voterRegistration, generalComparison);
     }
 }
