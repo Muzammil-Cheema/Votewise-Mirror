@@ -8,5 +8,6 @@ import java.util.List;
 public record StateComparisonDTO(
     List<EarlyVotingStateComparison> earlyVotingData,
     List<DropBoxStateComparisonDTO> dropBoxData,
-    List<VoterRegistrationStateComparison> voterRegistration
+    List<VoterRegistrationStateComparison> voterRegistration,
+    List<GeneralStateComparisonDTO> generalComparison
 ) {}
