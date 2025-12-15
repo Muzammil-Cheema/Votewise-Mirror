@@ -32,10 +32,30 @@ export interface EarlyVotingStateComparison {
 	mailInVoters?: number;
 }
 
+export type GeneralStateComparisonDTOFelonyVotingRights =
+	(typeof GeneralStateComparisonDTOFelonyVotingRights)[keyof typeof GeneralStateComparisonDTOFelonyVotingRights];
+
+// eslint-disable-next-line @typescript-eslint/no-redeclare
+export const GeneralStateComparisonDTOFelonyVotingRights = {
+	NO_RESTRICTIONS: "NO_RESTRICTIONS",
+	PRISON_ONLY: "PRISON_ONLY",
+	PRISON_PAROLE_PROBATION: "PRISON_PAROLE_PROBATION",
+	POST_SENTENCE: "POST_SENTENCE",
+} as const;
+
+export interface GeneralStateComparisonDTO {
+	stateAbbr?: string;
+	mailVoterRate?: number;
+	dropBoxRate?: number;
+	felonyVotingRights?: GeneralStateComparisonDTOFelonyVotingRights;
+	totalDisenfranchisedVoters?: number;
+}
+
 export interface StateComparisonDTO {
 	earlyVotingData?: EarlyVotingStateComparison[];
 	dropBoxData?: DropBoxStateComparisonDTO[];
 	voterRegistration?: VoterRegistrationStateComparison[];
+	generalComparison?: GeneralStateComparisonDTO[];
 }
 
 export interface VoterRegistrationStateComparison {
