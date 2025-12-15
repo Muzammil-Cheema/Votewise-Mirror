@@ -214,8 +214,45 @@ class DataInjector:
         
         import json
         with open(path, "r") as f:
+            print("Loading JSON")
             voter_to_block = json.load(f)
         return voter_to_block
+
+    def get_felony_voting_rights_df(self):
+        path = download_github_asset(
+            "felony_voting_rights_2024.csv",
+            path="felony_voting_rights_2024.csv",
+        )
+
+        if path is None:
+            return None
+
+        if "felony_voting_rights" not in self._extras:
+            log('>', "Loading felony voting rights data...")
+            import pandas as pd
+            self._extras["felony_voting_rights"] = pd.read_csv(path)
+            log('+', "Felony voting rights data loaded and cached")
+
+        # # Rename columns
+        # self._extras['felony_voting_rights'].rename(columns={
+        #     'state_abbr': 'State_Abbr',
+        #     'felony_voting_rights': 'Felony_Voting_Rights',
+        #     'total_disenfranchised_felons': 'Total_Disenfranchised_Voters'
+        # }, inplace=True)
+        #
+        # # Enumeration for voting rights column
+        # ENUM_MAP = {
+        #     "No Restrictions": "NO_RESTRICTIONS",
+        #     "Prison Only": "PRISON_ONLY",
+        #     "Prison, Parole, And Probation": "PRISON_PAROLE_PROBATION",
+        #     "Prison, Parole, Probation, And Post-Sentence": "POST_SENTENCE"
+        # }
+        # VALID_ENUMS = set(ENUM_MAP.values())
+        #
+        # self._extras['felony_voting_rights']["Felony_Voting_Rights"] = (
+        #     self._extras['felony_voting_rights']["Felony_Voting_Rights"].map(ENUM_MAP))
+
+        return self._extras["felony_voting_rights"]
 
     def get_external_df(self, name: str, loader_func):
         """
