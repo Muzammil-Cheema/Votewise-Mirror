@@ -3,6 +3,8 @@ from psycopg2 import sql
 from db_config import load_config, connect_db
 from logger import log
 
+REBUILD_TABLES = False
+
 def recreate_db():
     conn = connect_db(root=True)
     db_name = load_config()["dbname"]
@@ -22,51 +24,56 @@ def main():
         if args.recreate_db:
             recreate_db()
 
-        print()
+        if REBUILD_TABLES:
+            print()
 
-        # Create DI container
-        from data_injector import DataInjector
-        di = DataInjector()
+            # Create DI container
+            from data_injector import DataInjector
+            di = DataInjector()
 
-        # Import and run table creation scripts
-        # Create normalized tables first (States -> Jurisdictions -> others)
+            # Import and run table creation scripts
+            # Create normalized tables first (States -> Jurisdictions -> others)
 
-        # Root normalized tables
-        from tables import states_table
-        states_table.main(di)
-        from tables import jurisdictions_table
-        jurisdictions_table.main(di)
+            # Root normalized tables
+            from tables import states_table
+            states_table.main(di)
+            from tables import jurisdictions_table
+            jurisdictions_table.main(di)
 
-        # Layer 1 tables
-        from tables import active_voters_table
-        active_voters_table.main(di)
-        from tables import census_blocks_table
-        census_blocks_table.main(di)
-        from tables import cvap_table
-        cvap_table.main(di)
-        from tables import drop_box_state_comparison_table
-        drop_box_state_comparison_table.main(di)
-        from tables import early_voting_state_comparison_table
-        early_voting_state_comparison_table.main(di)
-        from tables import mail_ballots_rejected_table
-        mail_ballots_rejected_table.main(di)
-        from tables import pollbook_deletions_table
-        pollbook_deletions_table.main(di)
-        from tables import provisional_ballots_table
-        provisional_ballots_table.main(di)
-        from tables import voter_registration_state_comparison_table
-        voter_registration_state_comparison_table.main(di)
-        from tables import voter_registration_table
-        voter_registration_table.main(di)
-        from tables import voting_equipment_table
-        voting_equipment_table.main(di)
+            # Layer 1 tables
+            from tables import active_voters_table
+            active_voters_table.main(di)
+            from tables import census_blocks_table
+            census_blocks_table.main(di)
+            from tables import cvap_table
+            cvap_table.main(di)
+            from tables import drop_box_state_comparison_table
+            drop_box_state_comparison_table.main(di)
+            from tables import early_voting_state_comparison_table
+            early_voting_state_comparison_table.main(di)
+            from tables import felony_voting_rights_table
+            felony_voting_rights_table.main(di)
+            from tables import mail_ballots_rejected_table
+            mail_ballots_rejected_table.main(di)
+            from tables import pollbook_deletions_table
+            pollbook_deletions_table.main(di)
+            from tables import provisional_ballots_table
+            provisional_ballots_table.main(di)
+            from tables import voter_registration_state_comparison_table
+            voter_registration_state_comparison_table.main(di)
+            from tables import voter_registration_table
+            voter_registration_table.main(di)
+            from tables import voting_equipment_table
+            voting_equipment_table.main(di)
 
-        # Layer 2 tables
-        from tables import voter_census_blocks_table
-        voter_census_blocks_table.main(di)
+            # Layer 2 tables
+            from tables import voter_census_blocks_table
+            voter_census_blocks_table.main(di)
 
-        # Close DI resources
-        di.close()
+            # Close DI resources
+            di.close()
+        else:
+            log('!', "Table recreation skipped")
 
         # Run jOOQ code generation via gradle
         from scripts import generate_jooq
