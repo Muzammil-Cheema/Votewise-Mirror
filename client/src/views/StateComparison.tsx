@@ -10,6 +10,7 @@ export const StateComparison = () => {
 	const { data, isLoading, error } = useGetComparisons({
 		state1: states.votingAnalysisRepublican,
 		state2: states.votingAnalysisDemocrat,
+		state3: states.DropBoxFallback,
 	});
 
 	return (

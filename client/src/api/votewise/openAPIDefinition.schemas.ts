@@ -189,6 +189,7 @@ export interface JsonNode {
 export type GetComparisonsParams = {
 	state1: string;
 	state2: string;
+	state3: string;
 };
 
 export type GetJurisdictionBoundariesParams = {

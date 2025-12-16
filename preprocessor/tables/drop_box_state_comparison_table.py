@@ -61,25 +61,31 @@ def merger(eavs_df: pd.DataFrame, election_2024_df: pd.DataFrame) -> pd.DataFram
     eavs_df['F1a'] = pd.to_numeric(eavs_df['F1a'], errors='coerce').fillna(0)
     election_2024_df['per_gop'] = pd.to_numeric(election_2024_df['per_gop'], errors='coerce').fillna(0)
 
-    # Filter to Maryland only
-    eavs_md = eavs_df[eavs_df['State_Abbr'] == 'MD'].copy()
-    election_2024_md = election_2024_df[election_2024_df['state_name'] == "Maryland"].copy()
+    # State mapping
+    STATES = {
+        'MD': 'Maryland',
+        'FL': 'Florida'
+    }
+
+    # Filter EAVS + election data
+    eavs_filtered = eavs_df[eavs_df['State_Abbr'].isin(STATES.keys())].copy()
+    election_filtered = election_2024_df[election_2024_df['state_name'].isin(STATES.values())].copy()
 
     # Normalize FIPS formats
-    eavs_md['FIPS_Code'] = (
-        eavs_md['FIPSCode']
+    eavs_filtered['FIPS_Code'] = (
+        eavs_filtered['FIPSCode']
         .astype(str)
         .str.ljust(10, "0")
     )
 
-    election_2024_md['FIPS_Code'] = (
-        election_2024_md['county_fips']
+    election_filtered['FIPS_Code'] = (
+        election_filtered['county_fips']
         .astype(str)
         .str.ljust(10, "0")
     )
 
     # Merge
-    merged_df = eavs_md.merge(election_2024_md[['FIPS_Code', 'per_gop']], on='FIPS_Code', how='left')
+    merged_df = eavs_filtered.merge(election_filtered[['FIPS_Code', 'per_gop']], on='FIPS_Code', how='left')
 
     # GOP %
     merged_df['Republican_Voting_Rate'] = (
