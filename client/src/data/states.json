@@ -3,6 +3,7 @@
 	"voterRegistration": ["FL"],
 	"votingAnalysisRepublican": "TX",
 	"votingAnalysisDemocrat": "MD",
+	"DropBoxFallback": "FL",
 	"optOut": "WV",
 	"optOutSDR": "MD",
 	"optIn": "FL",

@@ -18,6 +18,7 @@ export const DropBoxBubbleChart = ({
 	isLoading,
 	error,
 }: DropBoxBubbleChartProps) => {
+	console.log(dropBoxData);
 	const bubbles =
 		dropBoxData?.map((unit) => {
 			const isRep = (unit.republicanVotingRate ?? 0) > 0.5;
@@ -61,7 +62,7 @@ export const DropBoxBubbleChart = ({
 						plugins: {
 							title: {
 								display: true,
-								text: "Republican Votes vs. Drop Box Votes (Maryland, 2024)",
+								text: "Republican Votes vs. Drop Box Votes (Maryland, Florida, 2024)",
 							},
 							tooltip: {
 								callbacks: {
