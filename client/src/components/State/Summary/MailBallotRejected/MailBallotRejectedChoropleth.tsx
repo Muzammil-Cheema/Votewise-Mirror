@@ -3,6 +3,7 @@ import { Card } from "@components/Card";
 import { DataGuard } from "@components/DataGuard";
 import { InteractiveMap } from "@components/InteractiveMap";
 import { type BrewerPaletteName, getChoroplethScale } from "@utils/Choropleth";
+import states from "../../../../data/states.json";
 
 interface MailBallotRejectedChoroplethProps {
 	buckets?: number;
@@ -49,6 +50,8 @@ export const MailBallotRejectedChoropleth = ({
 		label: (num) => `${(num * 100).toFixed(1)}%`,
 	});
 
+	const isDetailedState = states.detailed.includes(state);
+
 	return (
 		<Card className={className}>
 			<DataGuard isLoading={isLoading} error={error} dataLength={data?.length}>
@@ -57,7 +60,7 @@ export const MailBallotRejectedChoropleth = ({
 					state={state}
 					countyChoroplethData={countyChoroplethData}
 					countyChoroplethColorScale={choroplethScale.apply}
-					legend={choroplethScale.legend}
+					legend={isDetailedState ? choroplethScale.legend : undefined}
 				/>
 			</DataGuard>
 		</Card>
