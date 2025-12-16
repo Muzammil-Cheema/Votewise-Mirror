@@ -58,7 +58,7 @@ export const DataTable = <T extends object>({
 			// Estimated heights (adjust these based on your actual styling):
 			const headerHeight =
 				ref.current?.querySelector("thead")?.clientHeight ?? 41; // Height of the table header
-			const rowHeight = 35; // Approximate height of each table row
+			const rowHeight = 48; // Approximate height of each table row
 
 			const availableHeight = size.height - headerHeight;
 			const calculatedPageSize = Math.max(
@@ -131,7 +131,7 @@ export const DataTable = <T extends object>({
 			{/* Header + Scrollable Body */}
 			<div className="flex-1 overflow-auto" ref={ref}>
 				<table
-					className={`table table-zebra table-sm table-pin-rows w-full ${className}`}
+					className={`table table-zebra table-pin-rows w-full text-base ${className}`}
 				>
 					<thead>
 						{table.getHeaderGroups().map((hg) => (
