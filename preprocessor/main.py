@@ -4,6 +4,8 @@ from db_config import load_config, connect_db
 from logger import log
 
 REBUILD_TABLES = False
+GENERATE_JOOQ = True
+GENERATE_ER = False
 
 def recreate_db():
     conn = connect_db(root=True)
@@ -76,12 +78,19 @@ def main():
             log('!', "Table recreation skipped")
 
         # Run jOOQ code generation via gradle
-        from scripts import generate_jooq
-        generate_jooq.run()
+        if GENERATE_JOOQ:
+            from scripts import generate_jooq
+            generate_jooq.run()
+        else:
+            log('!', "JOOQ code generation skipped")
 
         # Generate ER diagram
-        from scripts import generate_er_diagram
-        generate_er_diagram.run()
+        if GENERATE_ER:
+            from scripts import generate_er_diagram
+            generate_er_diagram.run()
+        else:
+            print()
+            log('!', "ER code generation skipped")
 
     except Exception as e:
         log('-', f"Database operation failed: {e}")
